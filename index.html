@@ -381,7 +381,26 @@ footer .flogo{font-size:19px;font-weight:900;color:#fff;margin-bottom:6px}
 .hist-ico{margin-left:auto;flex:none;font-size:17px;padding:2px 4px}
 .sky2{height:218px;border-radius:16px;background:radial-gradient(120% 100% at 50% 110%,#164e7b,#0b2a5b 55%,#071a3d);position:relative;overflow:hidden;border:1px solid rgba(120,170,255,.3)}
 .sky2 .star{position:absolute;color:#fff;opacity:.75;font-size:10px}
-.sky2 svg{position:absolute;inset:0;width:100%;height:100%}
+.sky2 svg{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.sky2.aviator-sky{background:#050508 !important;border:1px solid rgba(255,255,255,.12)}
+.sunburst-bg{position:absolute;left:-60%;bottom:-60%;width:220%;height:220%;z-index:0;pointer-events:none;
+  background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,255,255,.065) 0deg 8deg,transparent 8deg 18deg);
+  transform-origin:50% 50%;animation:sunSpin 26s linear infinite;opacity:.85}
+.sky2.paused-rays .sunburst-bg{animation-play-state:paused;opacity:.55}
+@keyframes sunSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.axis-y{position:absolute;left:5px;top:10px;bottom:14px;width:4px;z-index:1;pointer-events:none;
+  background:radial-gradient(circle,#3b82f6 1.6px,transparent 2px) 0 0/4px 18px repeat-y;opacity:.7}
+.axis-x{position:absolute;left:14px;right:10px;bottom:5px;height:4px;z-index:1;pointer-events:none;
+  background:radial-gradient(circle,#cbd5e1 1.5px,transparent 2px) 0 0/22px 4px repeat-x;opacity:.65}
+.sky2 .sky-msg{z-index:4}
+.sky2 .sky-mult{font-size:56px;font-weight:900;letter-spacing:-1px;color:#fff;text-shadow:0 4px 20px rgba(0,0,0,.85)}
+.sky2 .sky-mult.crashed{color:#ff1e4d;text-shadow:0 0 22px rgba(255,30,77,.65)}
+.aviator-plane{position:absolute;width:62px;height:36px;z-index:3;pointer-events:none;
+  transform-origin:18% 68%;transition:transform .08s linear,opacity .25s;filter:drop-shadow(0 0 10px rgba(255,30,77,.55))}
+.aviator-plane.fly-away{transition:left .65s cubic-bezier(.4,0,.2,1),bottom .65s cubic-bezier(.4,0,.2,1),transform .65s ease-out,opacity .6s ease-in !important}
+.aviator-plane svg{width:100%;height:100%;display:block;overflow:visible}
+.prop-blur{transform-origin:52px 20px;animation:propPulse .11s linear infinite}
+@keyframes propPulse{0%,100%{transform:scaleY(1);opacity:.95}50%{transform:scaleY(.28);opacity:.55}}
 .plane{position:absolute;font-size:44px;left:4%;bottom:6%;filter:drop-shadow(0 6px 10px rgba(0,0,0,.55));z-index:3;transition:opacity .3s}
 .plane.waiting{animation:propSpin 1.1s linear infinite}
 @keyframes propSpin{0%{transform:rotate(0)}50%{transform:rotate(14deg) translateY(-5px)}100%{transform:rotate(0)}}
@@ -2801,12 +2820,25 @@ ENGINES.crash={
       '<div class="crash-head"><span>'+th.headIcon+'</span><span class="nm">'+g.name+'</span>'+
         '<span class="vc">🪙 <span id="crashBal">'+fmt(balance)+'</span> কয়েন</span></div>'+
       '<div class="hist-row" id="histRow"></div>'+
-      '<div class="sky2'+th.skyCls+'" id="sky2"'+(th.skyStyle?' style="'+th.skyStyle+'"':"")+'>'+stars+
-        '<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path id="flightPath" d="M4,94 Q40,90 55,55 T92,12" fill="none" stroke="'+th.path+'" stroke-width="1.6" stroke-dasharray="3 3" opacity="0"/></svg>'+
+      '<div class="sky2 aviator-sky paused-rays" id="sky2">'+
+        '<div class="sunburst-bg"></div>'+
+        '<div class="axis-y"></div><div class="axis-x"></div>'+
+        '<svg viewBox="0 0 100 100" preserveAspectRatio="none">'+
+          '<defs><linearGradient id="aviatorFillGrad" x1="0" y1="0" x2="0" y2="1">'+
+            '<stop offset="0%" stop-color="#ff1e4d" stop-opacity="0.48"/>'+
+            '<stop offset="100%" stop-color="#ff1e4d" stop-opacity="0.06"/>'+
+          '</linearGradient></defs>'+
+          '<path id="flightArea" d="M0,100 L0,100 Z" fill="url(#aviatorFillGrad)" opacity="0"/>'+
+          '<path id="flightPath" d="M0,100 Q0,100 0,100" fill="none" stroke="#ff1e4d" stroke-width="2.1" stroke-linecap="round" opacity="0"/>'+
+        '</svg>'+
         '<div class="sky-msg"><div class="sky-sub" id="skySub">পরের রাউন্ডের অপেক্ষা…</div>'+
           '<div class="sky-mult" id="skyMult" style="display:none">1.00x</div>'+
           '<div class="count-bar" id="countBar"><i id="countFill" style="width:100%"></i></div></div>'+
-        '<div class="plane waiting" id="plane">'+th.vehicle+'</div></div>'+
+        '<div class="plane waiting aviator-plane" id="plane" style="left:3%;bottom:5%">'+
+          (g.id==="rocket"
+            ? '<svg viewBox="0 0 64 36" fill="none"><path d="M8 22 L2 14 L9 15 L14 20 L48 16 C51 16 53 18 53 20 C53 22 51 24 48 24 L14 27 L8 22 Z" fill="#e50938"/><path d="M22 18 L34 6 L40 7 L31 18 Z" fill="#ff2e55"/><path d="M20 26 L31 32 L36 31 L29 25 Z" fill="#b30529"/><path d="M40 16 C43 13 48 14 49 17 L40 18 Z" fill="#ffd23f" opacity=".88"/><ellipse cx="54" cy="20" rx="2.4" ry="12" fill="#ffe4e6" class="prop-blur"/><circle cx="53.5" cy="20" r="2.2" fill="#fff"/></svg>'
+            : '<span style="font-size:34px;line-height:1;display:block">'+th.vehicle+'</span>')+
+        '</div></div>'+
       '<div class="bet-panels">'+panelHTML(1)+panelHTML(2)+'</div>'+
       '<div class="crash-tabs"><button id="ctAll" class="on">সকল বাজি</button><button id="ctMine">আমার</button><button id="ctTop">শীর্ষ</button></div>'+
       '<div class="bets-list" id="betsList"></div></div>';
@@ -2817,7 +2849,14 @@ ENGINES.crash={
       history:[1.24,2.27,5.61,1.08,3.42,12.75,1.86,2.04,7.19,1.53], mine:[],fake:[],
       panels:[null,{n:1,auto:false,placed:0,cashed:false},{n:2,auto:false,placed:0,cashed:false}]};
     crashState=st;
-    var FAKE_NAMES=["র***ম","স***ন","আ***ফ","ত***র","ন***ম","হ***ন","ম***দ","ক***র"];
+    var FAKE_NAMES=[
+      "has***san","rak***ib","tan***vir","saj***id","fah***im","mah***mud","ash***raf","sha***riar",
+      "sam***ir","raf***i","na***im","kam***al","jub***ayer","meh***edi","im***ran","ar***if",
+      "sum***on","riy***ad","sal***im","shu***vo","nir***ob","al***ex","da***vid","jo***hn",
+      "ma***rk","ri***yan","za***id","fa***ris","om***ar","bi***lal","ad***am","li***am",
+      "no***ah","le***o","em***il","to***ny","ch***ris","ra***yan","sa***kib","ta***mi",
+      "na***bil","ab***ir","tu***shar","mo***hin","sh***ahin","ra***sel","so***hel","ru***bel"
+    ];
     function pillCls(v){ return v<2?"blue":v<5?"purple":"pink"; }
     function renderHist(){
       $("histRow").innerHTML=st.history.slice(-12).map(function(v){
@@ -2826,10 +2865,17 @@ ENGINES.crash={
       var row=$("histRow"); row.scrollLeft=row.scrollWidth;
     }
     function genFake(){
-      st.fake=FAKE_NAMES.map(function(nm){
+      var pool=FAKE_NAMES.slice();
+      for(var i=pool.length-1;i>0;i--){
+        var j=Math.floor(Math.random()*(i+1));
+        var tmp=pool[i]; pool[i]=pool[j]; pool[j]=tmp;
+      }
+      var count=8+Math.floor(Math.random()*3); // 8–10 নতুন প্লেয়ার প্রতি রাউন্ডে
+      st.fake=pool.slice(0,count).map(function(nm){
+        var tag=Math.random()<0.35?String(10+Math.floor(Math.random()*89)):"";
         var betAmt=[20,50,100,200,500,1000][Math.floor(Math.random()*6)];
         var cash=Math.random()<0.62?Math.round((1.1+Math.random()*4.5)*100)/100:0;
-        return {name:nm,bet:betAmt,cash:cash,win:cash?Math.round(betAmt*cash):0};
+        return {name:nm+tag,bet:betAmt,cash:cash,win:cash?Math.round(betAmt*cash):0};
       });
     }
     function renderList(){
@@ -2900,9 +2946,14 @@ ENGINES.crash={
       st.phase="waiting"; st.mult=1; st.count=5;
       st.panels.forEach(function(p){ if(p){ p.placed=0; p.cashed=false; } });
       genFake(); renderList(); renderHist();
-      var plane=$("plane"); plane.textContent=th.vehicle; plane.className="plane waiting";
-      plane.style.left="4%"; plane.style.bottom="6%"; plane.style.transform=""; plane.style.opacity="1";
-      $("flightPath").setAttribute("opacity","0"); $("skyMult").style.display="none";
+      var sky=$("sky2"); if(sky) sky.classList.add("paused-rays");
+      var plane=$("plane");
+      plane.className="plane waiting aviator-plane";
+      plane.style.left="3%"; plane.style.bottom="5%"; plane.style.transform="rotate(0deg)"; plane.style.opacity="1";
+      var fp=$("flightPath"), fa=$("flightArea");
+      if(fp){ fp.setAttribute("opacity","0"); fp.setAttribute("d","M0,100 Q0,100 0,100"); }
+      if(fa){ fa.setAttribute("opacity","0"); fa.setAttribute("d","M0,100 L0,100 Z"); }
+      $("skyMult").style.display="none";
       var sub=$("skySub"); sub.className="sky-sub"; sub.textContent="পরের রাউন্ডের অপেক্ষা… বাজি ধরো!";
       $("countBar").style.display=""; renderPanels();
       [1,2].forEach(function(n){ var p=st.panels[n]; if(p.auto&&p.placed===0) placeBet(p,true); });
@@ -2914,9 +2965,17 @@ ENGINES.crash={
         if(st.count<=0){ clearInterval(iv); startFlight(); }
       },100);
     }
+    function drawAviatorCurve(xPct, yPct){
+      var fp=$("flightPath"), fa=$("flightArea");
+      var endX=xPct, endY=100-yPct;
+      var ctrlX=endX*0.58, ctrlY=100-(yPct*0.16);
+      var curve="M0,100 Q"+ctrlX.toFixed(2)+","+ctrlY.toFixed(2)+" "+endX.toFixed(2)+","+endY.toFixed(2);
+      if(fp){ fp.setAttribute("d",curve); fp.setAttribute("opacity","1"); }
+      if(fa){ fa.setAttribute("d",curve+" L"+endX.toFixed(2)+",100 L0,100 Z"); fa.setAttribute("opacity","1"); }
+    }
     function startFlight(){
       if(!st.alive) return;
-      st.phase="flying"; st.mult=1;
+      st.phase="flying"; st.mult=1; st.tick=0;
       var gCtrl=gameStatuses[g.id]||{};
       var fixedX=Number(gCtrl.crashMultiplier);
       if(fixedX>=1.01){
@@ -2925,18 +2984,30 @@ ENGINES.crash={
         var r=Math.random();
         st.crashAt=Math.min(100,Math.max(1.01,Math.floor((0.97/(1-r))*100)/100));
       }
-      var plane=$("plane"); plane.className="plane";
-      $("flightPath").setAttribute("opacity","0.85"); $("countBar").style.display="none";
+      var sky=$("sky2"); if(sky) sky.classList.remove("paused-rays");
+      var plane=$("plane"); plane.className="plane aviator-plane"; plane.style.opacity="1";
+      $("countBar").style.display="none";
       $("skySub").textContent="";
       var m=$("skyMult"); m.style.display=""; m.className="sky-mult"; m.textContent="1.00x";
       beep(300,.35,"sawtooth"); beep(520,.3,"sawtooth",.12); renderPanels();
       var iv=every(function(){
         if(!st.alive){ clearInterval(iv); return; }
-        st.mult*=1.0115;
+        st.tick++;
+        st.mult*=1.0108;
         var mm=$("skyMult"); if(mm) mm.textContent=st.mult.toFixed(2)+"x";
-        var pr=Math.min(1,Math.log(st.mult)/Math.log(14));
+        var pr=Math.min(1,Math.log(st.mult)/Math.log(5.5));
+        var ease=1-Math.pow(1-pr,2.1);
+        var hover=pr>=0.92 ? Math.sin(st.tick*0.18)*6.5 : 0;
+        var xPct=3 + ease*68 + (pr>=0.92 ? Math.cos(st.tick*0.11)*2.5 : 0);
+        var yPct=6 + ease*62 + hover;
+        var tilt=pr>=0.92 ? (-6 + Math.cos(st.tick*0.18)*5) : (-4 - ease*18);
         var pl=$("plane");
-        if(pl){ pl.style.left=(4+pr*76)+"%"; pl.style.bottom=(6+pr*64)+"%"; pl.style.transform="rotate("+(-8-pr*30)+"deg)"; }
+        if(pl){
+          pl.style.left=xPct.toFixed(2)+"%";
+          pl.style.bottom=yPct.toFixed(2)+"%";
+          pl.style.transform="rotate("+tilt.toFixed(1)+"deg)";
+        }
+        drawAviatorCurve(xPct+1.5, yPct+3.5);
         [1,2].forEach(function(n){
           var p=st.panels[n];
           if(p.auto&&p.placed>0&&!p.cashed){
@@ -2946,15 +3017,26 @@ ENGINES.crash={
         });
         renderPanels();
         if(st.mult>=st.crashAt){ clearInterval(iv); doCrash(); }
-      },80);
+      },70);
     }
     function doCrash(){
       if(!st.alive) return;
       st.phase="crashed";
       var cp=st.crashAt; st.history.push(cp); renderHist();
-      $("plane").textContent="💥";
+      var sky=$("sky2"); if(sky) sky.classList.add("paused-rays");
+      var fp=$("flightPath"), fa=$("flightArea");
+      if(fp) fp.setAttribute("opacity","0");
+      if(fa) fa.setAttribute("opacity","0");
+      var pl=$("plane");
+      if(pl){
+        pl.classList.add("fly-away");
+        pl.style.left="118%";
+        pl.style.bottom="112%";
+        pl.style.transform="rotate(-26deg) scale(.85)";
+        pl.style.opacity="0";
+      }
       var m=$("skyMult"); m.textContent=cp.toFixed(2)+"x"; m.classList.add("crashed");
-      var sub=$("skySub"); sub.className="sky-sub red"; sub.textContent=th.crashMsg;
+      var sub=$("skySub"); sub.className="sky-sub red"; sub.textContent="উড়ে গেছে!";
       sndCrash();
       var lost=[];
       [1,2].forEach(function(n){
@@ -2966,8 +3048,7 @@ ENGINES.crash={
       renderPanels(); renderList(); renderBalance();
       later(function(){
         if(!st.alive) return;
-        var pl=$("plane"); if(pl) pl.style.opacity="0";
-        later(startWaiting,450);
+        later(startWaiting,900);
       },2600);
     }
     [1,2].forEach(function(n){
