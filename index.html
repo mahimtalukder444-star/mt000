@@ -151,6 +151,10 @@ footer .flogo{font-size:19px;font-weight:900;color:#fff;margin-bottom:6px}
 .drawer nav button:active{background:var(--card)}
 .drawer nav button .arr{margin-left:auto;color:var(--muted)}
 .drawer nav button.dep-nav-btn{background:linear-gradient(90deg,rgba(226,19,110,.26),rgba(255,122,0,.22));border:1px solid rgba(255,210,63,.35);color:var(--gold);margin-bottom:4px}
+.drawer nav button.wd-nav-btn{background:linear-gradient(90deg,rgba(46,230,168,.18),rgba(14,116,144,.26));border:1px solid rgba(46,230,168,.38);color:#b7f9e2;margin-bottom:4px}
+.wd-bal-chip{background:rgba(0,0,0,.35);border:1px solid rgba(255,210,63,.35);border-radius:12px;padding:9px 12px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;font-size:13.5px}
+.wd-bal-chip b{font-size:17px;color:var(--gold)}
+.dep-method-card.selected{outline:2.5px solid var(--gold);box-shadow:0 0 0 3px rgba(255,210,63,.28),0 10px 22px rgba(0,0,0,.4)}
 .drawer .close-x{position:absolute;top:10px;right:10px;width:40px;height:40px;font-size:18px;color:var(--muted)}
 
 /* ---------- auth modal & general modals ---------- */
@@ -701,6 +705,7 @@ footer .flogo{font-size:19px;font-weight:900;color:#fff;margin-bottom:6px}
   <nav>
     <button id="drawerAuth">🔐 লগইন / রেজিস্ট্রেশন <span class="arr">›</span></button>
     <button id="drawerDeposit" class="dep-nav-btn">💰 ডিপোজিট <span class="arr">›</span></button>
+    <button id="drawerWithdraw" class="wd-nav-btn">💸 উইথড্র <span class="arr">›</span></button>
     <button id="drawerBonus">🎁 দৈনিক বোনাস <span class="arr">›</span></button>
     <button id="drawerMission">🎯 মিশন <span class="arr">›</span></button>
     <button id="drawerVip">👑 VIP <span class="arr">›</span></button>
@@ -837,6 +842,56 @@ footer .flogo{font-size:19px;font-weight:900;color:#fff;margin-bottom:6px}
   </div>
 </div>
 
+<!-- withdraw modal -->
+<div class="auth-overlay" id="withdrawModal" role="dialog" aria-modal="true" aria-labelledby="wdModalTitle">
+  <div class="auth-card">
+    <button class="auth-close" id="wdClose" aria-label="বন্ধ করো">✕</button>
+    <div class="auth-logo" id="wdModalTitle"><span class="sonar">উইথ</span><span class="coin">ড্র</span></div>
+    <p class="auth-sub">টাকা তোলার মাধ্যম সিলেক্ট করে আপনার নম্বর ও পরিমাণ দিন</p>
+
+    <div class="wd-bal-chip">
+      <span>আপনার বর্তমান ব্যালেন্স</span>
+      <b id="wdAvailBal">🪙 0</b>
+    </div>
+
+    <div class="dep-methods" id="wdMethodPicker">
+      <button type="button" class="dep-method-card bkash selected" data-wd-method="bKash" id="wdPickBkash">
+        <span class="m-ic">💗</span>
+        <span class="m-name">বিকাশ</span>
+        <span class="m-en">bKash</span>
+      </button>
+      <button type="button" class="dep-method-card nagad" data-wd-method="Nagad" id="wdPickNagad">
+        <span class="m-ic">🧡</span>
+        <span class="m-name">নগদ</span>
+        <span class="m-en">Nagad</span>
+      </button>
+      <button type="button" class="dep-method-card rocket" data-wd-method="Rocket" id="wdPickRocket">
+        <span class="m-ic">💜</span>
+        <span class="m-name">রকেট</span>
+        <span class="m-en">Rocket</span>
+      </button>
+    </div>
+
+    <form id="withdrawForm">
+      <div class="auth-field">
+        <label for="wdNumber" id="wdNumberLabel">আপনার বিকাশ নম্বর</label>
+        <input id="wdNumber" type="tel" inputmode="tel" placeholder="01XXXXXXXXX" required />
+      </div>
+      <div class="auth-field">
+        <label for="wdAmount">উইথড্র পরিমাণ (সর্বনিম্ন <span id="wdMinAmt">100</span>৳)</label>
+        <input id="wdAmount" type="number" inputmode="numeric" placeholder="যেমন: 500" min="1" required />
+      </div>
+      <div class="auth-err" id="wdErr"></div>
+      <button type="submit" class="auth-submit" id="wdSubmit">উইথড্র রিকোয়েস্ট পাঠান</button>
+    </form>
+
+    <div class="dep-hist-title">
+      <span>🧾 আমার উইথড্র হিস্ট্রি</span>
+    </div>
+    <div class="dep-hist" id="wdHistList"></div>
+  </div>
+</div>
+
 <!-- floating arrow dock (home page only, logged in) -->
 <div class="float-dock" id="floatDock">
   <button class="float-arrow" id="floatArrowBtn" aria-label="সাপোর্ট মেনু">‹</button>
@@ -915,7 +970,8 @@ var paymentSettings = {
   nagadType: "ক্যাশআউট (এজেন্ট)",
   rocketNumber: "",
   rocketType: "সেন্ড মানি",
-  minDeposit: 100
+  minDeposit: 100,
+  minWithdraw: 100
 };
 var DEP_METHODS = {
   bKash:  { key: "bKash",  cls: "bkash",  icon: "💗", bn: "বিকাশ", en: "bKash",  numKey: "bkashNumber",  typeKey: "bkashType" },
@@ -925,6 +981,9 @@ var DEP_METHODS = {
 var selectedDepMethod = null;
 var myDepositRequests = [];
 var depUnsub = null;
+var myWithdrawRequests = [];
+var wdUnsub = null;
+var selectedWdMethod = "bKash";
 
 function logPrizeEvent(gameName, betAmt, resultText, winAmt){
   if(!currentUser) return;
@@ -1137,6 +1196,7 @@ $("authForm").addEventListener("submit", async function(e){
       toast("✅ লগইন সফল হয়েছে! ID: " + u.uid);
     }
     loadLocalDeposits();
+  loadLocalWithdraws();
     closeAuthModal();
     renderUserUI();
     if(pendingGameId){
@@ -1200,6 +1260,7 @@ if(fbReady){
   auth.onAuthStateChanged(function(user){
     currentUser = user;
     if(depUnsub){ depUnsub(); depUnsub = null; }
+    if(wdUnsub){ wdUnsub(); wdUnsub = null; }
     if(user && db){
       db.collection("users").doc(user.uid).onSnapshot(function(doc){
         if(doc.exists){
@@ -1224,10 +1285,27 @@ if(fbReady){
           });
           renderDepositUI();
         }, function(){});
+
+      // ইউজারের উইথড্র রিকোয়েস্ট লাইভ লিসেনার
+      wdUnsub = db.collection("withdrawRequests")
+        .where("uid", "==", user.uid)
+        .onSnapshot(function(snap){
+          myWithdrawRequests = [];
+          snap.forEach(function(d){
+            var data = d.data();
+            data._id = d.id;
+            myWithdrawRequests.push(data);
+          });
+          myWithdrawRequests.sort(function(a,b){
+            return (Number(b.timeMs)||0) - (Number(a.timeMs)||0);
+          });
+          renderWithdrawUI();
+        }, function(){});
     }else{
       userProfile = null;
       balance = 0;
       myDepositRequests = [];
+      myWithdrawRequests = [];
       renderUserUI();
     }
   });
@@ -1259,7 +1337,9 @@ if(fbReady){
       paymentSettings.rocketNumber = String(d.rocketNumber || "").trim();
       paymentSettings.rocketType = String(d.rocketType || "সেন্ড মানি").trim();
       paymentSettings.minDeposit = Math.max(1, Number(d.minDeposit || 100));
+      paymentSettings.minWithdraw = Math.max(1, Number(d.minWithdraw || 100));
       renderDepositUI();
+      renderWithdrawUI();
     }
   }, function(){});
 }else{
@@ -1289,6 +1369,9 @@ if(fbReady){
     : "সেন্ড মানি";
   paymentSettings.minDeposit = savedSettings.minDeposit !== undefined
     ? Math.max(1, Number(savedSettings.minDeposit || 100))
+    : 100;
+  paymentSettings.minWithdraw = savedSettings.minWithdraw !== undefined
+    ? Math.max(1, Number(savedSettings.minWithdraw || 100))
     : 100;
 
   var savedEmail = store.get("localUserEmail", TEST_ACCOUNT.email);
@@ -1323,10 +1406,15 @@ if(fbReady){
       if(stg.rocketNumber !== undefined) paymentSettings.rocketNumber = String(stg.rocketNumber || "").trim();
       if(stg.rocketType !== undefined) paymentSettings.rocketType = String(stg.rocketType || "সেন্ড মানি").trim();
       if(stg.minDeposit !== undefined) paymentSettings.minDeposit = Math.max(1, Number(stg.minDeposit || 100));
+      if(stg.minWithdraw !== undefined) paymentSettings.minWithdraw = Math.max(1, Number(stg.minWithdraw || 100));
       renderDepositUI();
+      renderWithdrawUI();
     }else if(ev.key === "sonarcoin_depositRequests"){
       loadLocalDeposits();
       renderDepositUI();
+    }else if(ev.key === "sonarcoin_withdrawRequests"){
+      loadLocalWithdraws();
+      renderWithdrawUI();
     }else if(ev.key === "sonarcoin_notifications"){
       var nList = store.get("notifications", []);
       if(nList.length){
@@ -1574,6 +1662,162 @@ $("depositForm").addEventListener("submit", function(e){
     btn.textContent = "ডিপোজিট রিকোয়েস্ট পাঠান";
     sndWin();
     toast("✅ ডিপোজিট রিকোয়েস্ট পাঠানো হয়েছে! অ্যাডমিন যাচাই করে অনুমোদন দেবেন।");
+  }
+});
+
+/* ================= Withdraw logic ================= */
+function loadLocalWithdraws(){
+  if(!currentUser){ myWithdrawRequests = []; return; }
+  var all = store.get("withdrawRequests", []);
+  myWithdrawRequests = all.filter(function(r){ return r.uid === currentUser.uid; });
+  myWithdrawRequests.sort(function(a,b){ return (Number(b.timeMs)||0) - (Number(a.timeMs)||0); });
+}
+
+function renderWithdrawUI(){
+  var balEl = $("wdAvailBal");
+  var minEl = $("wdMinAmt");
+  var lblEl = $("wdNumberLabel");
+  var histEl = $("wdHistList");
+  if(!balEl) return;
+
+  var m = DEP_METHODS[selectedWdMethod] || DEP_METHODS.bKash;
+  var minWd = paymentSettings.minWithdraw || 100;
+  balEl.textContent = "🪙 " + fmt(balance);
+  if(minEl) minEl.textContent = fmt(minWd);
+  if(lblEl) lblEl.textContent = "আপনার " + m.bn + " নম্বর";
+
+  ["wdPickBkash","wdPickNagad","wdPickRocket"].forEach(function(id){
+    var el = $(id);
+    if(el) el.classList.toggle("selected", el.getAttribute("data-wd-method") === selectedWdMethod);
+  });
+
+  if(histEl){
+    if(!currentUser){
+      histEl.innerHTML = '<div style="text-align:center;color:var(--muted);font-size:12.5px;padding:10px">লগইন করে উইথড্র হিস্ট্রি দেখুন।</div>';
+    }else if(!myWithdrawRequests.length){
+      histEl.innerHTML = '<div style="text-align:center;color:var(--muted);font-size:12.5px;padding:10px">এখনো কোনো উইথড্র রিকোয়েস্ট পাঠাননি।</div>';
+    }else{
+      histEl.innerHTML = myWithdrawRequests.slice(0, 15).map(function(r){
+        var st = String(r.status || "pending").toLowerCase();
+        var stLabel = st === "approved" ? "✅ পেমেন্ট সম্পন্ন" : (st === "rejected" ? "❌ বাতিল (রিফান্ড)" : "⏳ অপেক্ষমাণ");
+        var cls = st === "approved" ? "approved" : (st === "rejected" ? "rejected" : "pending");
+        var mKey = r.method && DEP_METHODS[r.method] ? r.method : "bKash";
+        var mBn = DEP_METHODS[mKey].bn;
+        return '<div class="dep-item">'+
+          '<div class="dep-item-top">'+
+            '<span class="dep-item-amt"><span class="dep-method-pill '+mKey+'">'+mBn+'</span>🪙 '+fmt(r.amount)+'৳</span>'+
+            '<span class="dep-status '+cls+'">'+stLabel+'</span>'+
+          '</div>'+
+          '<div class="dep-item-meta">নম্বর: '+escapeHtml(r.accountNumber || "")+'</div>'+
+          '<div class="dep-item-meta">'+escapeHtml(r.timeText || "")+'</div>'+
+        '</div>';
+      }).join("");
+    }
+  }
+}
+
+function openWithdrawModal(){
+  closeAll();
+  if(!requireLogin(null)) return;
+  $("wdErr").textContent = "";
+  if(!fbReady) loadLocalWithdraws();
+  renderWithdrawUI();
+  $("withdrawModal").classList.add("show");
+  sndClick();
+}
+
+function closeWithdrawModal(){
+  $("withdrawModal").classList.remove("show");
+  $("wdErr").textContent = "";
+}
+
+$("wdClose").onclick = closeWithdrawModal;
+$("withdrawModal").addEventListener("click", function(e){
+  if(e.target === $("withdrawModal")) closeWithdrawModal();
+});
+$("wdMethodPicker").addEventListener("click", function(e){
+  var btn = e.target.closest("[data-wd-method]");
+  if(!btn) return;
+  selectedWdMethod = btn.getAttribute("data-wd-method");
+  $("wdErr").textContent = "";
+  renderWithdrawUI();
+  sndClick();
+});
+
+$("withdrawForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  if(!requireLogin(null)) return;
+  var errEl = $("wdErr");
+  var btn = $("wdSubmit");
+  errEl.textContent = "";
+
+  var m = DEP_METHODS[selectedWdMethod] || DEP_METHODS.bKash;
+  var accNum = $("wdNumber").value.trim();
+  var amt = Math.round(Number($("wdAmount").value));
+  var minWd = paymentSettings.minWithdraw || 100;
+
+  if(accNum.length < 11){
+    errEl.textContent = "সঠিক " + m.bn + " নম্বর দিন (১১ ডিজিট)।";
+    return;
+  }
+  if(isNaN(amt) || amt < minWd){
+    errEl.textContent = "সর্বনিম্ন উইথড্র " + fmt(minWd) + "৳ হতে হবে।";
+    return;
+  }
+  if(amt > balance){
+    errEl.textContent = "আপনার ব্যালেন্স পর্যাপ্ত নয়! বর্তমান ব্যালেন্স: " + fmt(balance) + " কয়েন।";
+    return;
+  }
+
+  var reqData = {
+    uid: currentUser.uid,
+    name: (userProfile && userProfile.name) || currentUser.displayName || currentUser.email,
+    email: currentUser.email || "",
+    method: m.key,
+    accountNumber: accNum,
+    amount: amt,
+    status: "pending",
+    timeText: new Date().toLocaleString("bn-BD"),
+    timeMs: Date.now()
+  };
+
+  btn.disabled = true;
+  btn.textContent = "প্রসেস হচ্ছে…";
+
+  if(fbReady && db){
+    reqData.createdAt = firebase.firestore.FieldValue.serverTimestamp();
+    var userRef = db.collection("users").doc(currentUser.uid);
+    userRef.update({
+      balance: firebase.firestore.FieldValue.increment(-amt),
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+    }).then(function(){
+      return db.collection("withdrawRequests").add(reqData);
+    }).then(function(){
+      $("withdrawForm").reset();
+      sndWin();
+      toast("✅ উইথড্র রিকোয়েস্ট পাঠানো হয়েছে! " + fmt(amt) + " কয়েন কেটে নেওয়া হয়েছে।");
+    }).catch(function(err){
+      console.warn("Withdraw error:", err);
+      errEl.textContent = "উইথড্র রিকোয়েস্ট পাঠানো যায়নি। আবার চেষ্টা করুন।";
+    }).finally(function(){
+      btn.disabled = false;
+      btn.textContent = "উইথড্র রিকোয়েস্ট পাঠান";
+    });
+  }else{
+    balance = Math.max(0, balance - amt);
+    saveBalance();
+    renderBalance();
+    var all = store.get("withdrawRequests", []);
+    reqData._id = "WD-" + Date.now();
+    all.unshift(reqData);
+    store.set("withdrawRequests", all.slice(0, 100));
+    loadLocalWithdraws();
+    renderWithdrawUI();
+    $("withdrawForm").reset();
+    btn.disabled = false;
+    btn.textContent = "উইথড্র রিকোয়েস্ট পাঠান";
+    sndWin();
+    toast("✅ উইথড্র রিকোয়েস্ট পাঠানো হয়েছে! " + fmt(amt) + " কয়েন কেটে নেওয়া হয়েছে।");
   }
 });
 
@@ -3238,6 +3482,7 @@ $("stripAuthBtn").onclick=function(){
 };
 $("drawerAuth").onclick=function(){ closeAll(); openAuthModal("login", null); };
 $("drawerDeposit").onclick=openDepositModal;
+$("drawerWithdraw").onclick=openWithdrawModal;
 $("drawerLogout").onclick=function(){
   if(fbReady && auth){
     auth.signOut().then(function(){
