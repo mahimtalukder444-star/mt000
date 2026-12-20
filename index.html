@@ -649,7 +649,7 @@ footer .flogo{font-size:19px;font-weight:900;color:#fff;margin-bottom:6px}
       <div class="amount" id="balanceTop">0</div>
     </div>
     <button class="bonus-btn" id="bonusBtn">
-      🎁 দৈনিক বোনাস<small>+৫০০ কয়েন বোনাস</small>
+      🎁 দৈনিক বোনাস<small>+500 কয়েন বোনাস</small>
     </button>
   </div>
 
@@ -1317,6 +1317,7 @@ if(fbReady){
       gameStatuses[doc.id] = doc.data();
     });
     renderSections();
+    renderHero();
   }, function(){});
 
   db.collection("settings").doc("bonus").onSnapshot(function(doc){
@@ -1347,6 +1348,7 @@ if(fbReady){
   var savedSettings = store.get("settings", {});
   if(savedSettings.dailyBonus !== undefined){
     dailyBonusAmount = Number(savedSettings.dailyBonus);
+    syncBonusTexts();
   }
   // লোকাল প্রিভিউর জন্য ডেমো নম্বর (অ্যাডমিন প্যানেল থেকে বদলে যাবে)
   paymentSettings.bkashNumber = savedSettings.bkashNumber !== undefined
@@ -1387,6 +1389,7 @@ if(fbReady){
     if(ev.key === "sonarcoin_gameControls"){
       gameStatuses = store.get("gameControls", {});
       renderSections();
+      renderHero();
     }else if(ev.key === "sonarcoin_localUsers" && currentUser && currentUser.email){
       var uMap = getLocalUsers();
       if(uMap[currentUser.email]){
@@ -1931,6 +1934,11 @@ SECTIONS.forEach(function(s){ s.games.forEach(function(g){ ALL_GAMES[g.id]=g; })
 function isGameDisabled(id){
   return gameStatuses[id] && gameStatuses[id].enabled === false;
 }
+function getGameName(g){
+  if(!g) return "";
+  var c = gameStatuses[g.id];
+  return (c && c.name && String(c.name).trim()) ? String(c.name).trim() : g.name;
+}
 
 /* ================= render home ================= */
 function tileHTML(g){
@@ -1944,7 +1952,7 @@ function tileHTML(g){
     '<button class="tile'+(disabled?' locked-game':'')+'" data-play="'+g.id+'" aria-label="'+g.name+' খেলো">'+
     '<span class="hot-badge'+(disabled?' off':'')+'">'+(disabled?'বন্ধ':'HOT')+'</span>'+
     artHTML+
-    '<span class="name" style="display:block">'+g.name+(g.sub?'<span class="sub" style="display:block">'+g.sub+'</span>':'')+'</span>'+
+    '<span class="name" style="display:block">'+escapeHtml(getGameName(g))+(g.sub?'<span class="sub" style="display:block">'+g.sub+'</span>':'')+'</span>'+
     '</button>'+
     '<button class="fav-btn'+(fav?' on':'')+'" data-fav="'+g.id+'" aria-label="প্রিয়তে রাখো">'+(fav?'★':'☆')+'</button>'+
     '</div>';
@@ -1988,8 +1996,15 @@ var SLIDES=[
 ];
 var slideIdx=0, slideTimer=null;
 function renderHero(){
+  syncBonusTexts();
   $("slides").innerHTML=SLIDES.map(function(s,i){
-    return '<button class="slide '+s.cls+(i===0?' active':'')+'" data-slide="'+s.act+'"><h2>'+s.h+'</h2><p>'+s.p+'</p><span class="cta">'+s.cta+'</span><span class="big">'+s.emo+'</span></button>';
+    var gObj = (s.act && s.act !== "bonus") ? ALL_GAMES[s.act] : null;
+    var ctrl = (gObj && gameStatuses[gObj.id]) ? gameStatuses[gObj.id] : null;
+    var titleText = (ctrl && ctrl.name && String(ctrl.name).trim()) ? String(ctrl.name).trim() : s.h;
+    var mediaHTML = (ctrl && ctrl.image)
+      ? '<span class="big" style="width:88px;height:88px;border-radius:18px;overflow:hidden;border:2px solid rgba(255,255,255,.35);box-shadow:0 6px 16px rgba(0,0,0,.35);display:block"><img src="'+String(ctrl.image)+'" alt="'+escapeHtml(titleText)+'" style="width:100%;height:100%;object-fit:cover;display:block" /></span>'
+      : '<span class="big">'+s.emo+'</span>';
+    return '<button class="slide '+s.cls+(i===slideIdx?' active':'')+'" data-slide="'+s.act+'"><h2>'+escapeHtml(titleText)+'</h2><p>'+s.p+'</p><span class="cta">'+s.cta+'</span>'+mediaHTML+'</button>';
   }).join("");
   $("dots").innerHTML=SLIDES.map(function(_,i){
     return '<button data-dot="'+i+'" class="'+(i===0?'on':'')+'" aria-label="স্লাইড '+(i+1)+'"><span></span></button>';
@@ -2045,6 +2060,17 @@ function bonusClaimedToday(){
   if(userProfile && userProfile.lastBonusDate) return userProfile.lastBonusDate === todayStr();
   return store.get("bonusDate","") === todayStr();
 }
+function syncBonusTexts(){
+  var bTxt = fmt(dailyBonusAmount);
+  if(typeof SLIDES !== "undefined" && SLIDES[0]){
+    SLIDES[0].h = "প্রতিদিন " + bTxt + " কয়েন বোনাস!";
+    var firstH2 = document.querySelector("#slides .slide h2");
+    if(firstH2) firstH2.textContent = SLIDES[0].h;
+  }
+  if(typeof LOBBY_TIPS !== "undefined" && LOBBY_TIPS[0]){
+    LOBBY_TIPS[0] = "টিপস: প্রতিদিনের " + bTxt + " কয়েন বোনাস নিতে ভুলো না 🎁";
+  }
+}
 function renderBonus(){
   var b=$("bonusBtn");
   if(currentUser && bonusClaimedToday()){
@@ -2056,6 +2082,7 @@ function renderBonus(){
     b.innerHTML="🎁 দৈনিক বোনাস<small>+"+fmt(dailyBonusAmount)+" কয়েন বোনাস</small>";
     $("giftDot").style.display="";
   }
+  syncBonusTexts();
 }
 function claimBonus(){
   if(!requireLogin(null)) return;
@@ -2216,8 +2243,10 @@ function openGame(id){
   var engineSub={crash:"ক্র্যাশ গেম",plinko:"মিনি গেম",wheel:"ভাগ্যের চাকা",dice:"ছোট না বড়",fish:"কামান-শুটার",hilo:"বড় না ছোট"};
 
   var html=
-    '<div class="lobby-icon" style="background:'+g.grad+'">'+g.emo+'</div>'+
-    '<h2>'+g.name+'</h2>'+
+    (gameStatuses[g.id] && gameStatuses[g.id].image
+      ? '<div class="lobby-icon" style="background:'+g.grad+';padding:0;overflow:hidden"><img src="'+String(gameStatuses[g.id].image)+'" alt="'+g.name+'" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit" /></div>'
+      : '<div class="lobby-icon" style="background:'+g.grad+'">'+g.emo+'</div>')+
+    '<h2>'+escapeHtml(getGameName(g))+'</h2>'+
     '<div class="lobby-sub">'+(isAce?stheme.lobbySub:((g.sub?g.sub+" • ":"")+(engineSub[g.engine]||"কয়েন গেম")))+'</div>';
 
   if(isAce){
