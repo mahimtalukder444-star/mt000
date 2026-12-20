@@ -1,0 +1,3500 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>সোনারকয়েন প্লে</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#04231e;
+  --bg2:#07332b;
+  --card:#0a3d33;
+  --card2:#0d4a3e;
+  --orange:#ff7a00;
+  --orange2:#ffa200;
+  --gold:#ffd23f;
+  --red:#e63946;
+  --text:#ffffff;
+  --muted:#9fc6bb;
+  --line:rgba(255,255,255,.09);
+  --grad-orange:linear-gradient(135deg,#ff7a00,#ffa200);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:#021713;color:var(--text);
+  font-family:"Hind Siliguri","Noto Sans Bengali","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;min-height:36px}
+.app{max-width:480px;margin:0 auto;background:linear-gradient(180deg,var(--bg2),var(--bg) 340px);min-height:100dvh;position:relative;box-shadow:0 0 40px rgba(0,0,0,.55)}
+
+/* ---------- top strip ---------- */
+.top-strip{display:flex;align-items:center;gap:8px;background:linear-gradient(90deg,#b34700,#ff7a00,#b34700);padding:7px 10px;font-size:13px;font-weight:600}
+.top-strip p{flex:1;margin:0;line-height:1.35}
+.top-strip .dl{background:#fff;color:#b34700;font-weight:800;border-radius:999px;padding:6px 14px;font-size:13px;min-height:36px}
+.top-strip .x{font-size:16px;padding:6px 8px;min-width:36px}
+
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:6px;background:rgba(4,35,30,.96);backdrop-filter:blur(6px);padding:8px 10px;border-bottom:1px solid var(--line)}
+.icon-btn{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:20px;position:relative;flex:none}
+.icon-btn:active{background:var(--card)}
+.burger{color:var(--orange2);font-size:24px;font-weight:900}
+.logo{flex:1;text-align:center;font-size:23px;font-weight:900;letter-spacing:.2px;line-height:1;user-select:none}
+.logo .sonar{color:var(--gold)}
+.logo .coin{color:#2ee6a8}
+.logo .play{display:block;font-size:10px;letter-spacing:6px;color:var(--muted);font-weight:700;margin-top:2px}
+.dot{position:absolute;top:7px;right:7px;width:10px;height:10px;border-radius:50%;background:var(--red);border:2px solid var(--bg)}
+
+/* ---------- ticker ---------- */
+.ticker{display:flex;align-items:center;gap:9px;padding:9px 14px;background:rgba(0,0,0,.22);font-size:13.5px}
+.ticker .msg{flex:1;color:#d9f2e9;transition:opacity .35s;line-height:1.4}
+.ticker .msg.fade{opacity:0}
+.ticker .mail{position:relative;font-size:18px;padding:4px;min-width:36px}
+
+/* ---------- coin bar ---------- */
+.coin-bar{display:grid;grid-template-columns:1fr 1.15fr;gap:10px;padding:12px 14px 4px}
+.balance-card{background:linear-gradient(135deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:10px 12px}
+.balance-card .label{font-size:12px;color:var(--muted)}
+.balance-card .amount{font-size:24px;font-weight:900;color:var(--gold);line-height:1.25}
+.bonus-btn{background:var(--grad-orange);border-radius:16px;color:#fff;font-weight:800;font-size:15px;line-height:1.35;padding:10px 12px;box-shadow:0 6px 18px rgba(255,122,0,.35);text-align:center}
+.bonus-btn small{display:block;font-size:12px;font-weight:600;opacity:.92}
+.bonus-btn:disabled{background:#14532d;box-shadow:none;color:#b7e4c7;cursor:default}
+.bonus-btn.pulse{animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+
+/* ---------- category rail ---------- */
+.rail{display:flex;gap:10px;overflow-x:auto;padding:14px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail button{flex:none;width:74px;height:72px;border-radius:16px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
+.rail button .ic{font-size:25px;line-height:1}
+.rail button.active{background:var(--grad-orange);color:#fff;border-color:transparent;box-shadow:0 6px 16px rgba(255,122,0,.35)}
+
+/* ---------- hero carousel ---------- */
+.hero{margin:2px 14px 6px;border-radius:20px;overflow:hidden;position:relative}
+.slides{position:relative}
+.slide{display:none;min-height:168px;padding:20px 18px;position:relative;flex-direction:column;justify-content:center;gap:5px;text-align:left;width:100%}
+.slide.active{display:flex;animation:slideIn .45s ease}
+@keyframes slideIn{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+.slide h2{margin:0;font-size:26px;font-weight:900;line-height:1.2;max-width:75%}
+.slide p{margin:0;font-size:14px;color:rgba(255,255,255,.88);max-width:72%}
+.slide .cta{margin-top:8px;align-self:flex-start;background:#fff;color:#7a3200;font-weight:800;border-radius:999px;padding:8px 18px;font-size:14px}
+.slide .big{position:absolute;right:8px;bottom:2px;font-size:96px;line-height:1;filter:drop-shadow(0 10px 16px rgba(0,0,0,.4));transform:rotate(-8deg)}
+.s1{background:linear-gradient(120deg,#065f46,#0a3d33 60%,#04231e)}
+.s2{background:linear-gradient(120deg,#5b21b6,#7c2d12 75%)}
+.s3{background:linear-gradient(120deg,#9a3412,#ff7a00 80%)}
+.dots{position:absolute;top:8px;right:14px;display:flex;gap:6px;z-index:2}
+.dots button{width:22px;height:22px;min-height:22px;padding:0;display:grid;place-items:center}
+.dots span{width:8px;height:8px;border-radius:99px;background:rgba(255,255,255,.45);display:block;transition:all .3s}
+.dots button.on span{width:22px;background:var(--gold)}
+
+/* ---------- sections & tiles ---------- */
+section{padding:14px 14px 2px;scroll-margin-top:70px}
+.sec-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:11px}
+.sec-head h2{margin:0;font-size:19px;font-weight:900}
+.sec-head .all{color:var(--orange2);font-weight:700;font-size:14px;padding:8px 4px;min-width:44px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.tile{position:relative;border-radius:16px;overflow:hidden;padding:0;text-align:center;border:1px solid rgba(255,255,255,.12);display:block;width:100%}
+.tile .art.has-img{padding:0;overflow:hidden}
+.tile .art .custom-thumb{width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit}
+.tile .art{position:relative;display:grid;place-items:center}
+.tile .art::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 25% 20%,rgba(255,255,255,.35),transparent 45%),radial-gradient(circle at 82% 88%,rgba(0,0,0,.35),transparent 55%)}
+.tile .emo{position:relative;font-size:56px;line-height:1;filter:drop-shadow(0 8px 12px rgba(0,0,0,.45))}
+.grid3 .art{aspect-ratio:3/3.4}
+.grid2 .art{aspect-ratio:16/10.5}
+.grid2 .emo{font-size:64px}
+.tile .name{background:rgba(2,20,16,.88);padding:7px 6px 8px;font-weight:800;font-size:14.5px;line-height:1.3}
+.tile .sub{font-size:11.5px;color:var(--muted);font-weight:600}
+.tile:active{transform:scale(.97)}
+.tile.locked-game{opacity:.6;filter:grayscale(.45)}
+.hot-badge{position:absolute;top:7px;left:7px;z-index:3;background:linear-gradient(135deg,#e63946,#ff7a00);color:#fff;font-size:10.5px;font-weight:900;letter-spacing:.6px;padding:3px 8px;border-radius:999px;box-shadow:0 3px 8px rgba(0,0,0,.35)}
+.hot-badge.off{background:#475569}
+.fav-btn{position:absolute;top:2px;right:2px;z-index:3;width:38px;height:38px;font-size:21px;color:rgba(255,255,255,.85);text-shadow:0 2px 6px rgba(0,0,0,.6);display:grid;place-items:center}
+.fav-btn.on{color:var(--gold)}
+.empty-hint{background:var(--card);border:1px dashed rgba(255,255,255,.2);border-radius:16px;padding:16px;text-align:center;color:var(--muted);font-size:14px;line-height:1.5}
+
+/* ---------- big wins ---------- */
+.wins{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+.wins::-webkit-scrollbar{display:none}
+.win-card{flex:none;width:150px;background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid rgba(255,210,63,.35);border-radius:16px;padding:13px;text-align:center}
+.win-card .emo{font-size:34px}
+.win-card .who{font-size:13px;color:var(--muted);margin-top:4px}
+.win-card .amt{font-size:19px;font-weight:900;color:var(--gold)}
+.win-card .game{font-size:12px;color:#d9f2e9}
+
+/* ---------- footer ---------- */
+footer{padding:22px 18px 110px;text-align:center;color:var(--muted);font-size:13px;line-height:1.65}
+footer .flogo{font-size:19px;font-weight:900;color:#fff;margin-bottom:6px}
+
+/* ---------- bottom nav ---------- */
+.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);z-index:40;background:rgba(3,28,23,.98);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px calc(6px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.bottom-nav button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:700;color:var(--muted);padding:6px 2px;border-radius:12px;min-height:52px}
+.bottom-nav button .ic{font-size:22px;line-height:1}
+.bottom-nav button.active{color:var(--orange2)}
+
+/* ---------- drawer ---------- */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:50;opacity:0;pointer-events:none;transition:opacity .3s}
+.overlay.show{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;bottom:0;left:max(0px,calc(50% - 240px));width:min(320px,86vw);z-index:60;background:#063028;transform:translateX(-105%);visibility:hidden;transition:transform .32s ease,visibility 0s .32s;padding:20px 16px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));overflow-y:auto}
+.drawer.show{transform:translateX(0);visibility:visible;transition:transform .32s ease}
+.drawer .profile{display:flex;align-items:center;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.avatar{width:56px;height:56px;border-radius:50%;background:var(--grad-orange);display:grid;place-items:center;font-size:30px;flex:none}
+.drawer .profile h3{margin:0;font-size:18px}
+.drawer .profile p{margin:2px 0 0;color:var(--gold);font-weight:800;font-size:14px}
+.drawer .profile .uid-line{margin:2px 0 0;color:var(--muted);font-size:11.5px;font-weight:600;word-break:break-all}
+.drawer nav{margin-top:10px;display:flex;flex-direction:column}
+.drawer nav button{display:flex;align-items:center;gap:12px;text-align:left;padding:13px 10px;font-size:16px;font-weight:700;border-radius:12px;min-height:50px}
+.drawer nav button:active{background:var(--card)}
+.drawer nav button .arr{margin-left:auto;color:var(--muted)}
+.drawer nav button.dep-nav-btn{background:linear-gradient(90deg,rgba(226,19,110,.26),rgba(255,122,0,.22));border:1px solid rgba(255,210,63,.35);color:var(--gold);margin-bottom:4px}
+.drawer .close-x{position:absolute;top:10px;right:10px;width:40px;height:40px;font-size:18px;color:var(--muted)}
+
+/* ---------- auth modal & general modals ---------- */
+.auth-overlay{position:fixed;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(5px);z-index:95;display:none;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
+.auth-overlay.show{display:flex}
+.auth-card{width:min(410px,100%);max-height:92dvh;overflow-y:auto;background:linear-gradient(180deg,#0c4a3c,#062b23);border:1.5px solid rgba(255,210,63,.45);border-radius:22px;padding:22px 18px 20px;box-shadow:0 24px 60px rgba(0,0,0,.6);position:relative;animation:authPop .25s ease}
+@keyframes authPop{from{opacity:0;transform:scale(.92) translateY(14px)}to{opacity:1;transform:none}}
+.auth-close{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.35);color:#fff;font-size:16px;display:grid;place-items:center}
+.auth-logo{text-align:center;font-size:24px;font-weight:900;margin-bottom:4px}
+.auth-logo .sonar{color:var(--gold)}
+.auth-logo .coin{color:#2ee6a8}
+.auth-sub{text-align:center;color:var(--muted);font-size:13.5px;margin:0 0 14px}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;background:rgba(0,0,0,.35);border-radius:999px;padding:4px;margin-bottom:14px}
+.auth-tabs button{border-radius:999px;padding:8px;font-size:14.5px;font-weight:800;color:var(--muted);min-height:38px}
+.auth-tabs button.on{background:var(--grad-orange);color:#fff}
+.auth-field{margin-bottom:11px}
+.auth-field label{display:block;font-size:13px;font-weight:700;color:#d9f2e9;margin-bottom:4px}
+.auth-field input{width:100%;background:rgba(0,0,0,.4);border:1.5px solid rgba(255,255,255,.18);border-radius:12px;padding:11px 13px;color:#fff;font-family:inherit;font-size:15px;outline:none}
+.auth-field input:focus{border-color:var(--gold)}
+.auth-err{min-height:20px;color:#ff8fa3;font-size:13px;font-weight:700;margin:4px 0 8px;text-align:center}
+.auth-submit{width:100%;background:var(--grad-orange);color:#fff;font-size:16.5px;font-weight:900;border-radius:14px;padding:13px;box-shadow:0 8px 20px rgba(255,122,0,.35)}
+.auth-submit:disabled{opacity:.55;box-shadow:none}
+.auth-note{margin-top:10px;text-align:center;font-size:12px;color:var(--muted);line-height:1.45}
+
+/* ---------- deposit modal ---------- */
+.dep-methods{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0 14px}
+.dep-method-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px 8px;border-radius:16px;border:1.5px solid rgba(255,255,255,.28);color:#fff;font-weight:900;text-align:center;box-shadow:0 8px 18px rgba(0,0,0,.32);transition:transform .12s,box-shadow .15s;min-height:112px}
+.dep-method-card:active{transform:scale(.95)}
+.dep-method-card.bkash{background:linear-gradient(145deg,#e2136e,#9d0d4d)}
+.dep-method-card.nagad{background:linear-gradient(145deg,#f26522,#c71e2b)}
+.dep-method-card.rocket{background:linear-gradient(145deg,#8c3494,#561a5e)}
+.dep-method-card .m-ic{font-size:28px;line-height:1}
+.dep-method-card .m-name{font-size:15px;line-height:1.15}
+.dep-method-card .m-en{font-size:11px;font-weight:700;opacity:.88;letter-spacing:.3px}
+.dep-method-card .m-type{font-size:10px;font-weight:800;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.32);padding:2px 7px;border-radius:999px;margin-top:2px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.dep-method-card.unset{opacity:.68;filter:grayscale(.2)}
+.dep-back-btn{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:13px;font-weight:800;color:#d9f2e9;margin-bottom:10px;min-height:36px}
+.dep-back-btn:active{background:rgba(255,255,255,.15)}
+.dep-box{background:linear-gradient(135deg,#e2136e,#9d0d4d);border:1.5px solid rgba(255,210,63,.55);border-radius:16px;padding:13px 12px;margin-bottom:14px;box-shadow:0 8px 22px rgba(226,19,110,.32)}
+.dep-box.nagad{background:linear-gradient(135deg,#f26522,#c71e2b);box-shadow:0 8px 22px rgba(242,101,34,.32)}
+.dep-box.rocket{background:linear-gradient(135deg,#8c3494,#561a5e);box-shadow:0 8px 22px rgba(140,52,148,.35)}
+.dep-box.nagad .dep-copy-btn{color:#c71e2b}
+.dep-box.rocket .dep-copy-btn{color:#6e2276}
+.dep-method-pill{font-size:10.5px;font-weight:900;padding:2px 7px;border-radius:999px;color:#fff;margin-right:5px}
+.dep-method-pill.bKash{background:#e2136e}
+.dep-method-pill.Nagad{background:#f26522}
+.dep-method-pill.Rocket{background:#8c3494}
+.dep-box-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.dep-brand{font-size:16px;font-weight:900;color:#fff;display:flex;align-items:center;gap:6px}
+.dep-type-badge{background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.45);color:#fff;font-size:12px;font-weight:900;padding:3px 10px;border-radius:999px}
+.dep-num-row{display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:8px 10px}
+.dep-num{flex:1;font-size:20px;font-weight:900;letter-spacing:.8px;color:var(--gold);word-break:break-all}
+.dep-copy-btn{flex:none;background:#fff;color:#b80f58;font-weight:900;font-size:13.5px;border-radius:10px;padding:7px 12px;min-height:36px;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+.dep-copy-btn:active{transform:scale(.95)}
+.dep-tip{margin:8px 0 0;font-size:12.5px;line-height:1.45;color:#ffe4f0}
+.dep-hist-title{font-size:14px;font-weight:900;color:var(--gold);margin:14px 0 8px;display:flex;align-items:center;justify-content:space-between}
+.dep-hist{display:flex;flex-direction:column;gap:8px;max-height:180px;overflow-y:auto}
+.dep-item{background:rgba(0,0,0,.32);border:1px solid var(--line);border-radius:12px;padding:9px 11px;font-size:12.5px;line-height:1.45}
+.dep-item-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:3px}
+.dep-item-amt{font-size:15px;font-weight:900;color:#fff}
+.dep-status{font-size:11px;font-weight:900;padding:2px 9px;border-radius:999px}
+.dep-status.pending{background:rgba(255,162,0,.22);color:var(--gold);border:1px solid rgba(255,210,63,.4)}
+.dep-status.approved{background:rgba(46,230,168,.2);color:#2ee6a8;border:1px solid rgba(46,230,168,.45)}
+.dep-status.rejected{background:rgba(230,57,70,.22);color:#ff8fa3;border:1px solid rgba(230,57,70,.45)}
+.dep-item-meta{color:var(--muted);font-size:11.5px;word-break:break-all}
+
+/* ---------- game sheet ---------- */
+.sheet{position:fixed;left:50%;top:0;bottom:0;transform:translate(-50%,105%);width:min(480px,100%);height:100dvh;overflow-y:auto;z-index:70;background:linear-gradient(180deg,#0a4436,#052a22);visibility:hidden;transition:transform .35s ease,visibility 0s .35s;padding:12px 14px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.sheet.show{transform:translate(-50%,0);visibility:visible;transition:transform .35s ease}
+.sheet-head{display:flex;align-items:center;gap:10px}
+.sheet-head h2{flex:1;margin:0;font-size:21px;font-weight:900}
+.sheet-head .bal{background:rgba(0,0,0,.3);border:1px solid rgba(255,210,63,.4);color:var(--gold);font-weight:900;border-radius:999px;padding:7px 13px;font-size:14px}
+.sheet .close-x{width:40px;height:40px;font-size:18px;background:rgba(0,0,0,.3);border-radius:50%;flex:none}
+.bet-row{display:flex;align-items:center;gap:7px;margin:16px 0 4px;flex-wrap:wrap}
+.bet-row .lbl{font-weight:800;font-size:14px;color:var(--muted)}
+.chip{background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:9px 12px;font-weight:900;font-size:14px;min-height:42px;white-space:nowrap}
+.chip.on{background:var(--grad-orange);border-color:transparent;color:#fff}
+.chip:disabled{opacity:.45}
+.stage{margin-top:14px;background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:20px;padding:18px 14px;text-align:center;position:relative;overflow:hidden;min-height:230px}
+.result{min-height:30px;font-size:17px;font-weight:900;margin-top:14px;line-height:1.45}
+.result.win{color:var(--gold)} .result.lose{color:#ff8fa3}
+.big-btn{display:block;width:100%;margin-top:12px;background:var(--grad-orange);color:#fff;font-size:18px;font-weight:900;border-radius:16px;padding:15px;box-shadow:0 8px 20px rgba(255,122,0,.35)}
+.big-btn:disabled{opacity:.5;box-shadow:none}
+.big-btn.green{background:linear-gradient(135deg,#059669,#2ee6a8);color:#04301f;box-shadow:0 8px 20px rgba(46,230,168,.3)}
+.choice-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.choice{background:var(--card2);border:1.5px solid var(--line);border-radius:16px;padding:14px;font-size:17px;font-weight:900;min-height:56px}
+.choice.on{border-color:var(--gold);background:#14532d;color:var(--gold)}
+.choice:disabled{opacity:.5}
+.paytable{font-size:13px;color:var(--muted);line-height:1.6;margin-top:12px}
+
+/* wheel */
+.wheel-wrap{position:relative;width:250px;height:250px;margin:4px auto}
+.pointer{position:absolute;top:-8px;left:50%;transform:translateX(-50%);font-size:30px;z-index:3;color:var(--gold);text-shadow:0 3px 6px rgba(0,0,0,.5)}
+.wheel{width:250px;height:250px;border-radius:50%;border:8px solid #b45309;position:relative;box-shadow:0 14px 30px rgba(0,0,0,.45)}
+.wheel .seg{position:absolute;inset:0;display:flex;justify-content:center;padding-top:16px;font-weight:900;font-size:17px;text-shadow:0 2px 4px rgba(0,0,0,.55)}
+.wheel .hub{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:var(--grad-orange);display:grid;place-items:center;font-size:28px;border:4px solid #fff3;z-index:2}
+
+/* dice & cards */
+.dice-face{font-size:96px;line-height:1.15;min-height:122px;display:grid;place-items:center}
+.dice-box{width:112px;height:112px;background:linear-gradient(160deg,#ffffff,#e2e8f0);border-radius:22px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:16px;box-shadow:0 14px 28px rgba(0,0,0,.4)}
+.dice-box i{width:20px;height:20px;border-radius:50%;background:#16202a;place-self:center;visibility:hidden}
+.dice-box i.on{visibility:visible}
+.dice-box i.red{background:#d90429}
+.playing-card{width:118px;height:164px;margin:4px auto;background:linear-gradient(160deg,#ffffff,#e8eef2);border-radius:16px;color:#16202a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 14px 28px rgba(0,0,0,.4)}
+.playing-card .rank{font-size:52px;font-weight:900;line-height:1}
+.playing-card .suit{font-size:44px;line-height:1}
+.playing-card.red{color:#d90429}
+.flip{animation:flip .45s ease}
+@keyframes flip{0%{transform:rotateY(90deg) scale(.9)}100%{transform:rotateY(0) scale(1)}}
+
+/* sonar ace card slot */
+.ace-panel{background:radial-gradient(120% 90% at 50% 0%,#0d5c43,#063d2c 55%,#042a1f);border:2px solid #d4a017;border-radius:18px;padding:10px 9px 11px;box-shadow:inset 0 0 0 2px rgba(255,210,63,.25),inset 0 0 34px rgba(0,0,0,.5),0 10px 24px rgba(0,0,0,.4)}
+.ace-top{display:flex;align-items:center;gap:8px}
+.ace-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;text-align:left;font-size:14.5px;white-space:nowrap;font-weight:900;color:var(--gold);text-shadow:0 2px 0 rgba(0,0,0,.45);line-height:1.15}
+.ace-title small{display:block;font-size:10px;letter-spacing:2px;color:#ffe9a8;font-weight:700;overflow:hidden;text-overflow:ellipsis}
+.ace-icon-btn{width:36px;height:36px;flex:none;border-radius:50%;background:rgba(0,0,0,.35);border:1.5px solid rgba(255,210,63,.6);font-size:18px;display:grid;place-items:center}
+.ace-buy{flex:none;background:linear-gradient(180deg,#ffe066,#f59e0b);color:#5b2d00;font-weight:900;font-size:12px;line-height:1.25;border-radius:12px;padding:6px 9px;border:1.5px solid #fff2b0;box-shadow:0 4px 12px rgba(245,158,11,.45)}
+.ace-buy small{display:block;font-size:11px}
+.ace-buy:disabled{opacity:.45;box-shadow:none}
+.ace-steps{display:flex;justify-content:center;gap:8px;margin:8px 0 8px}
+.ace-step{min-width:52px;padding:3px 0;border-radius:999px;background:rgba(0,0,0,.4);border:1.5px solid rgba(255,255,255,.22);color:#cfe8de;font-weight:900;font-size:16px;transition:all .25s}
+.ace-step.on{background:linear-gradient(180deg,#ffe066,#f59e0b);color:#5b2d00;border-color:#fff2b0;box-shadow:0 0 16px rgba(255,210,63,.75);transform:scale(1.12)}
+.ace-free{display:none;margin:0 0 10px;background:linear-gradient(90deg,#7c2d12,#db2777,#7c2d12);border:1.5px solid var(--gold);color:#fff;font-weight:900;font-size:15px;border-radius:12px;padding:8px 10px;line-height:1.4}
+.ace-free.show{display:block}
+.ace-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.ace-card{position:relative;aspect-ratio:3/3.38;border-radius:9px;background:linear-gradient(165deg,#fffdf4,#f7ecd2 70%,#efdfba);border:1.5px solid #c9a227;box-shadow:0 3px 7px rgba(0,0,0,.4),inset 0 0 0 2px rgba(255,255,255,.65);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#14213d;overflow:hidden}
+.ace-card .rk{font-family:Georgia,"Times New Roman",serif;font-weight:900;font-size:clamp(24px,8.5vw,38px);line-height:1}
+.ace-card .st{font-size:clamp(15px,5vw,22px);line-height:1.15}
+.ace-card.red{color:#c81e2b}
+.ace-card .corner{position:absolute;top:3px;left:5px;font-family:Georgia,serif;font-weight:900;font-size:11px;line-height:1.1;text-align:center}
+.ace-card .corner.b{top:auto;left:auto;bottom:3px;right:5px;transform:rotate(180deg)}
+.ace-card.golden{background:linear-gradient(160deg,#fff3b0,#ffd23f 45%,#e8a00c);border-color:#fff2b0;color:#6b3a00}
+.ace-card.golden .crown{font-size:clamp(13px,4.5vw,19px);line-height:1}
+.ace-card.wild{background:linear-gradient(160deg,#a4133c,#5b0a2e 70%);border-color:var(--gold);color:#ffe066}
+.ace-card.wild .rk{font-family:inherit;font-size:clamp(14px,4.6vw,20px);letter-spacing:.5px;text-shadow:0 2px 0 rgba(0,0,0,.5)}
+.ace-card.scatter{background:radial-gradient(circle at 50% 38%,#fff3b0,#ffd23f 55%,#d97706);border-color:#fff2b0;color:#6b3a00}
+.ace-card.scatter .coin{width:72%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff8d6,#ffd23f 55%,#b45309);border:2px dashed #92400e;display:grid;place-items:center;font-size:clamp(20px,7vw,32px);box-shadow:0 4px 10px rgba(0,0,0,.35)}
+.ace-card.scatter .rk{font-family:inherit;font-size:clamp(9px,3vw,12px);letter-spacing:1px;margin-top:3px}
+.ace-card.win{outline:3px solid var(--gold);outline-offset:-1px;z-index:2;animation:aceWin .45s ease-in-out infinite alternate}
+@keyframes aceWin{from{transform:scale(1);filter:brightness(1)}to{transform:scale(1.09);filter:brightness(1.28)}}
+.ace-card.fresh{animation:aceDrop .42s cubic-bezier(.2,.9,.3,1.25)}
+@keyframes aceDrop{from{transform:translateY(-46px);opacity:0}to{transform:translateY(0);opacity:1}}
+.ace-hud{display:grid;grid-template-columns:1fr 1.25fr;gap:8px;margin-top:9px}
+.ace-box{background:rgba(0,0,0,.42);border:1.5px solid rgba(255,210,63,.45);border-radius:13px;padding:6px 10px;text-align:center}
+.ace-box .lb{font-size:11px;font-weight:900;letter-spacing:2px;color:#ffe9a8}
+.ace-box .vl{font-size:18px;font-weight:900;color:#fff;line-height:1.25}
+.ace-box.winbox .vl{color:var(--gold)}
+.ace-bet-ctl{display:flex;align-items:center;justify-content:center;gap:8px}
+.ace-pm{width:36px;height:36px;flex:none;border-radius:50%;background:linear-gradient(180deg,#ffe066,#f59e0b);color:#5b2d00;font-size:21px;font-weight:900;display:grid;place-items:center}
+.ace-pm:disabled{opacity:.4}
+.ace-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;padding:0 2px}
+.ace-side{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11.5px;font-weight:800;color:#ffe9a8}
+.ace-round{width:50px;height:50px;border-radius:50%;background:rgba(0,0,0,.42);border:2px solid rgba(255,210,63,.65);font-size:23px;display:grid;place-items:center;color:#fff}
+.ace-round.on{background:linear-gradient(180deg,#2ee6a8,#059669);color:#04301f;border-color:#b7e4c7;box-shadow:0 0 16px rgba(46,230,168,.7)}
+.ace-spin{width:80px;height:80px;flex:none;border-radius:50%;background:radial-gradient(circle at 35% 28%,#fff3b0,#ffd23f 42%,#f59e0b 72%,#b45309);border:4px solid #fff2b0;color:#5b2d00;font-weight:900;font-size:17px;line-height:1.2;box-shadow:0 10px 24px rgba(245,158,11,.5),inset 0 -6px 0 rgba(0,0,0,.18)}
+.ace-spin small{display:block;font-size:11px}
+.ace-spin:active{transform:scale(.96)}
+.ace-spin:disabled{opacity:.55}
+.ace-spin.spinning{animation:acePulse .6s ease-in-out infinite alternate}
+@keyframes acePulse{from{transform:scale(1)}to{transform:scale(1.06)}}
+.ace-bal{margin-top:6px;font-size:13.5px;font-weight:800;color:#d9f2e9}
+.ace-bal b{color:var(--gold)}
+.ace-info{display:none;margin-top:11px;background:rgba(0,0,0,.45);border:1.5px solid rgba(255,210,63,.5);border-radius:14px;padding:12px 14px;text-align:left;font-size:13.5px;line-height:1.65;color:#eafff5}
+.ace-info.show{display:block}
+.ace-info table{width:100%;border-collapse:collapse;margin:6px 0}
+.ace-info th,.ace-info td{padding:4px 6px;text-align:center;border-bottom:1px solid rgba(255,255,255,.14)}
+.ace-info th{color:#ffe9a8}
+.ace-info .rk2{font-family:Georgia,serif;font-weight:900;font-size:16px}
+
+/* ---------- waiting lobby / loading ---------- */
+.lobby{position:fixed;top:0;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);z-index:85;background:radial-gradient(130% 80% at 50% 0%,#0d5c43,#04231e 62%,#021713);visibility:hidden;opacity:0;transition:opacity .3s,visibility 0s .3s;overflow-y:auto;padding:16px 20px calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));text-align:center}
+.lobby.show{visibility:visible;opacity:1;transition:opacity .3s}
+.lobby-back{position:absolute;top:14px;left:14px;width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.4);border:1.5px solid rgba(255,255,255,.25);font-size:19px;display:grid;place-items:center;z-index:2}
+.lobby-mute{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.4);border:1.5px solid rgba(255,255,255,.25);font-size:19px;display:grid;place-items:center;z-index:2}
+.lobby-icon{width:132px;height:132px;margin:52px auto 14px;border-radius:34px;display:grid;place-items:center;font-size:76px;border:2px solid rgba(255,210,63,.55);box-shadow:0 18px 40px rgba(0,0,0,.5),inset 0 0 0 3px rgba(255,255,255,.12);position:relative;overflow:hidden}
+.lobby-icon::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 28% 18%,rgba(255,255,255,.4),transparent 48%)}
+.lobby h2{margin:0;font-size:31px;font-weight:900;line-height:1.25}
+.lobby .lobby-sub{color:var(--gold);font-weight:800;letter-spacing:3px;font-size:12px;margin-top:4px}
+.lobby .lobby-rule{color:#d9f2e9;font-size:15px;line-height:1.6;margin:14px auto 0;max-width:360px}
+.lobby-progress{margin:28px auto 0;max-width:360px}
+.lobby-bar{height:16px;border-radius:99px;background:rgba(0,0,0,.5);border:1.5px solid rgba(255,210,63,.5);overflow:hidden}
+.lobby-bar i{display:block;height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#ff7a00,#ffd23f);transition:width .12s linear}
+.lobby-pct{font-weight:900;color:var(--gold);font-size:16px;margin-top:8px}
+.lobby-tip{color:var(--muted);font-size:13.5px;margin-top:16px;line-height:1.55;min-height:42px}
+.lobby-play{display:none;width:min(320px,88%);margin:24px auto 0;background:linear-gradient(180deg,#ffa200,#ff7a00);color:#fff;font-size:26px;font-weight:900;letter-spacing:2px;border-radius:20px;padding:17px;box-shadow:0 12px 30px rgba(255,122,0,.5),inset 0 -5px 0 rgba(0,0,0,.2)}
+.lobby-play.show{display:block}
+.lobby-play:active{transform:scale(.97)}
+.lobby-continue{display:none;width:min(320px,88%);margin:22px auto 0;background:linear-gradient(180deg,#2ee6a8,#059669);color:#04301f;font-size:21px;font-weight:900;border-radius:18px;padding:15px;box-shadow:0 10px 26px rgba(46,230,168,.4)}
+.lobby-continue.show{display:block}
+.lobby-coins{margin-top:18px;color:#d9f2e9;font-weight:800;font-size:14px}
+.lobby-coins b{color:var(--gold)}
+
+/* ace tutorial slides */
+.tuto{margin:20px auto 0;max-width:380px;background:rgba(0,0,0,.38);border:1.5px solid rgba(255,210,63,.5);border-radius:20px;padding:18px 16px 12px;position:relative;touch-action:pan-y}
+.tuto-slide{display:none}
+.tuto-slide.on{display:block;animation:slideIn .35s ease}
+.tuto-cards{display:flex;justify-content:center;gap:8px;margin-bottom:12px}
+.tuto-card{width:58px;height:78px;border-radius:9px;background:linear-gradient(165deg,#fffdf4,#f7ecd2);border:1.5px solid #c9a227;color:#14213d;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Georgia,serif;font-weight:900;font-size:27px;box-shadow:0 5px 12px rgba(0,0,0,.4)}
+.tuto-card small{font-size:16px}
+.tuto-card.red{color:#c81e2b}
+.tuto-card.golden{background:linear-gradient(160deg,#fff3b0,#ffd23f 45%,#e8a00c);color:#6b3a00}
+.tuto-card.wild{background:linear-gradient(160deg,#a4133c,#5b0a2e);color:#ffe066;font-family:inherit;font-size:15px}
+.tuto-card.scatter{background:radial-gradient(circle at 50% 38%,#fff3b0,#ffd23f 55%,#d97706);color:#6b3a00;font-size:32px}
+.tuto h3{margin:0 0 6px;font-size:18px;color:var(--gold)}
+.tuto p{margin:0;color:#eafff5;font-size:14.5px;line-height:1.6;min-height:46px}
+.tuto-nav{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+.tuto-arrow{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.12);font-size:20px;display:grid;place-items:center}
+.tuto-dots{display:flex;gap:7px}
+.tuto-dots span{width:9px;height:9px;border-radius:99px;background:rgba(255,255,255,.35);transition:all .3s}
+.tuto-dots span.on{width:24px;background:var(--gold)}
+.risk-row{margin-top:16px;font-weight:800;color:#d9f2e9;font-size:14.5px}
+.risk-row .chili{font-size:21px;letter-spacing:3px}
+.risk-row .dim{opacity:.28;filter:grayscale(1)}
+
+/* ---------- crash (aviator style) ---------- */
+.crash-wrap{background:linear-gradient(180deg,#0a1730,#0d2149 55%,#0a1730);border:1.5px solid rgba(120,170,255,.35);border-radius:18px;padding:10px 9px 11px}
+.crash-head{display:flex;align-items:center;gap:8px;font-size:13px}
+.crash-head .nm{font-weight:900;font-size:16px}
+.crash-head .vc{margin-left:auto;background:rgba(0,0,0,.4);border:1px solid rgba(255,210,63,.5);color:var(--gold);font-weight:900;border-radius:999px;padding:4px 10px;font-size:12.5px}
+.hist-row{display:flex;gap:6px;overflow-x:auto;padding:10px 2px 4px;scrollbar-width:none;align-items:center}
+.hist-row::-webkit-scrollbar{display:none}
+.hist-pill{flex:none;font-weight:900;font-size:12.5px;border-radius:999px;padding:4px 11px;color:#fff}
+.hist-pill.blue{background:#2563eb}.hist-pill.purple{background:#9333ea}.hist-pill.pink{background:#db2777}
+.hist-ico{margin-left:auto;flex:none;font-size:17px;padding:2px 4px}
+.sky2{height:218px;border-radius:16px;background:radial-gradient(120% 100% at 50% 110%,#164e7b,#0b2a5b 55%,#071a3d);position:relative;overflow:hidden;border:1px solid rgba(120,170,255,.3)}
+.sky2 .star{position:absolute;color:#fff;opacity:.75;font-size:10px}
+.sky2 svg{position:absolute;inset:0;width:100%;height:100%}
+.plane{position:absolute;font-size:44px;left:4%;bottom:6%;filter:drop-shadow(0 6px 10px rgba(0,0,0,.55));z-index:3;transition:opacity .3s}
+.plane.waiting{animation:propSpin 1.1s linear infinite}
+@keyframes propSpin{0%{transform:rotate(0)}50%{transform:rotate(14deg) translateY(-5px)}100%{transform:rotate(0)}}
+.sky-msg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2;text-align:center;padding:0 12px}
+.sky-mult{font-size:54px;font-weight:900;text-shadow:0 4px 20px rgba(0,0,0,.65);line-height:1.1}
+.sky-mult.crashed{color:#ff5d73}
+.sky-sub{font-size:16px;font-weight:800;color:#cfe4ff}
+.sky-sub.red{color:#ff5d73;font-size:21px}
+.count-bar{width:72%;height:9px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden;margin-top:12px}
+.count-bar i{display:block;height:100%;background:linear-gradient(90deg,#2ee6a8,#ffd23f);border-radius:99px}
+.bet-panels{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:11px}
+.bet-panel{background:rgba(0,0,0,.35);border:2px solid rgba(255,255,255,.14);border-radius:16px;padding:9px 8px 10px;text-align:center;transition:border-color .25s}
+.bet-panel.placed{border-color:#ff3b30;box-shadow:0 0 14px rgba(255,59,48,.35)}
+.bp-tabs{display:grid;grid-template-columns:1fr 1fr;background:rgba(255,255,255,.1);border-radius:999px;padding:3px;margin-bottom:9px}
+.bp-tabs button{border-radius:999px;font-size:12.5px;font-weight:800;color:#cfe4ff;padding:6px 2px;min-height:32px}
+.bp-tabs button.on{background:#1d4ed8;color:#fff}
+.amt-row{display:flex;align-items:center;justify-content:center;gap:5px}
+.amt-row .pm{width:34px;height:34px;flex:none;border-radius:50%;background:rgba(255,255,255,.14);font-size:19px;font-weight:900;display:grid;place-items:center}
+.amt-row input{width:64px;text-align:center;background:rgba(0,0,0,.5);border:1.5px solid rgba(255,255,255,.25);color:#fff;font-weight:900;font-size:16px;border-radius:10px;padding:7px 2px;font-family:inherit}
+.bp-chips{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.bp-chips button{background:rgba(255,255,255,.12);border-radius:999px;font-weight:800;font-size:13px;padding:7px 2px;min-height:34px}
+.bp-chips button:active{background:#1d4ed8}
+.auto-row{display:none;align-items:center;justify-content:center;gap:6px;margin-top:9px;font-size:12.5px;font-weight:700;color:#cfe4ff}
+.auto-row.show{display:flex}
+.auto-row input{width:56px;text-align:center;background:rgba(0,0,0,.5);border:1.5px solid rgba(255,255,255,.25);color:#fff;font-weight:900;font-size:15px;border-radius:10px;padding:6px 2px;font-family:inherit}
+.bp-btn{width:100%;margin-top:10px;border-radius:14px;padding:12px 4px;font-size:16.5px;font-weight:900;line-height:1.3;color:#fff;background:linear-gradient(180deg,#22c55e,#15803d);box-shadow:0 6px 16px rgba(34,197,94,.4)}
+.bp-btn small{display:block;font-size:12.5px;font-weight:700;opacity:.95}
+.bp-btn.cancel{background:linear-gradient(180deg,#ef4444,#b91c1c);box-shadow:0 6px 16px rgba(239,68,68,.4)}
+.bp-btn.cash{background:linear-gradient(180deg,#ffa200,#ff7a00);box-shadow:0 6px 16px rgba(255,122,0,.5)}
+.bp-btn:disabled{opacity:.5;box-shadow:none}
+.crash-tabs{display:flex;gap:6px;margin-top:13px}
+.crash-tabs button{flex:1;background:rgba(255,255,255,.1);border-radius:999px;font-weight:800;font-size:13.5px;padding:9px 2px;color:#cfe4ff;min-height:40px}
+.crash-tabs button.on{background:#1d4ed8;color:#fff}
+.bets-list{margin-top:8px;text-align:left}
+.bets-list .brow{display:grid;grid-template-columns:1.2fr 1fr .8fr 1fr;gap:6px;padding:7px 9px;border-radius:10px;font-size:13px;font-weight:700;color:#dbeafe}
+.bets-list .brow:nth-child(odd){background:rgba(255,255,255,.06)}
+.bets-list .brow.head{color:#93b8e8;font-size:11.5px;letter-spacing:.4px}
+.bets-list .win-amt{color:#2ee6a8;font-weight:900}
+.bets-list .lose-amt{color:#ff8fa3}
+
+/* ---------- plinko ---------- */
+.plinko-wrap{background:radial-gradient(120% 90% at 50% 0%,#1e2a6b,#0b1440 60%,#060b2a);border:1.5px solid rgba(150,170,255,.4);border-radius:18px;padding:10px 9px 11px;position:relative}
+.plinko-head{display:flex;align-items:center;gap:8px}
+.plinko-head .nm{font-weight:900;font-size:17px}
+.rows-seg{margin-left:auto;display:flex;background:rgba(0,0,0,.45);border-radius:999px;padding:3px}
+.rows-seg button{border-radius:999px;font-weight:900;font-size:13px;padding:6px 13px;color:#c7d2fe;min-height:34px}
+.rows-seg button.on{background:#4f46e5;color:#fff}
+.plinko-results{display:flex;gap:5px;min-height:26px;margin-top:8px;flex-wrap:wrap}
+.res-pill{font-weight:900;font-size:12px;border-radius:999px;padding:3px 10px;color:#fff}
+.res-pill.green{background:#059669}.res-pill.blue{background:#2563eb}.res-pill.red{background:#dc2626}
+.board{position:relative;margin-top:2px}
+.ufo{position:absolute;top:-4px;left:50%;transform:translateX(-50%);font-size:40px;z-index:4;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5));animation:ufoBob 2.2s ease-in-out infinite}
+@keyframes ufoBob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-6px)}}
+.peg{position:absolute;width:7px;height:7px;border-radius:50%;background:#e0e7ff;box-shadow:0 0 6px rgba(199,210,254,.9);transform:translate(-50%,-50%)}
+.peg.hit{background:#ffd23f;box-shadow:0 0 12px #ffd23f}
+.pball{position:absolute;width:17px;height:17px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ffd23f 55%,#d97706);box-shadow:0 3px 8px rgba(0,0,0,.5);transform:translate(-50%,-50%);z-index:5;transition:left .21s ease-in,top .21s ease-in}
+.bucket-rows{margin-top:4px;display:flex;flex-direction:column;gap:4px}
+.bucket-row{display:flex;gap:2px}
+.bucket{flex:1;text-align:center;font-weight:900;font-size:11px;border-radius:6px;padding:5px 0;color:#fff;min-width:0;overflow:hidden}
+.bucket-row.green .bucket{background:linear-gradient(180deg,#10b981,#047857)}
+.bucket-row.blue .bucket{background:linear-gradient(180deg,#3b82f6,#1d4ed8)}
+.bucket-row.red .bucket{background:linear-gradient(180deg,#ef4444,#b91c1c)}
+.bucket.landed{outline:2.5px solid #fff;filter:brightness(1.45);transform:scale(1.12)}
+.plinko-panel{margin-top:12px;background:rgba(0,0,0,.35);border:1.5px solid rgba(255,255,255,.14);border-radius:16px;padding:11px 10px}
+.plinko-panel .amt-row input{width:96px}
+.half-double{display:flex;gap:6px;justify-content:center;margin-top:8px}
+.half-double button{background:rgba(255,255,255,.13);border-radius:999px;font-weight:900;font-size:13.5px;padding:8px 18px;min-height:38px}
+.drop-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:11px}
+.drop-btn{border-radius:14px;padding:12px 2px;color:#fff;font-weight:900;font-size:15px;line-height:1.3}
+.drop-btn small{display:block;font-size:11.5px;font-weight:700;opacity:.95}
+.drop-btn.green{background:linear-gradient(180deg,#10b981,#047857)}
+.drop-btn.blue{background:linear-gradient(180deg,#3b82f6,#1d4ed8)}
+.drop-btn.red{background:linear-gradient(180deg,#ef4444,#b91c1c)}
+.drop-btn.auto-on{outline:3px solid #ffd23f}
+
+/* ---------- fishing shooter ---------- */
+.fish-wrap{background:linear-gradient(180deg,#075985,#083344);border:1.5px solid rgba(125,211,252,.45);border-radius:18px;padding:9px}
+.jackpots{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px}
+.jp{background:rgba(0,0,0,.42);border:1.5px solid rgba(255,210,63,.45);border-radius:12px;padding:5px 2px;text-align:center}
+.jp .lb{font-size:10px;font-weight:900;letter-spacing:1px;color:#ffe9a8}
+.jp .vl{font-size:14.5px;font-weight:900;color:var(--gold)}
+.pond2{height:368px;border-radius:16px;background:linear-gradient(180deg,#0e7490,#155e75 52%,#0a3a4d);position:relative;overflow:hidden}
+.pond2::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(105deg,transparent 0 46px,rgba(255,255,255,.07) 46px 62px,transparent 62px 110px)}
+.pond2 .weed{position:absolute;bottom:-8px;font-size:38px;opacity:.9;z-index:1}
+.pond2 .rock{position:absolute;bottom:-4px;font-size:30px;z-index:1}
+.corner-player{position:absolute;z-index:6;background:rgba(2,20,30,.72);border:1.5px solid rgba(125,211,252,.5);border-radius:13px;padding:5px 8px;display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;line-height:1.3;text-align:left}
+.corner-player .av{font-size:21px}
+.corner-player .bal2{color:var(--gold)}
+.corner-player.tl{top:7px;left:7px}.corner-player.tr{top:7px;right:7px}
+.corner-player.bl{bottom:7px;left:7px}.corner-player.br{bottom:7px;right:7px}
+.corner-player.me{border-color:var(--gold)}
+.fish2{position:absolute;font-size:46px;width:60px;height:60px;display:grid;place-items:center;z-index:3;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4));padding:0}
+.fish2.golden{filter:drop-shadow(0 0 13px var(--gold))}
+.fish2.locked{outline:3px dashed #ff3b30;outline-offset:-4px;border-radius:50%}
+.fish2 .mult-tag{position:absolute;bottom:-4px;right:-2px;background:rgba(0,0,0,.65);color:var(--gold);font-size:11px;font-weight:900;border-radius:999px;padding:1px 7px}
+.cannon-zone{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);z-index:7;text-align:center;width:110px}
+.cannon{position:relative;width:74px;height:64px;margin:0 auto}
+.cannon .barrel{position:absolute;left:50%;bottom:16px;width:17px;height:52px;margin-left:-8.5px;background:linear-gradient(90deg,#475569,#cbd5e1 45%,#334155);border-radius:8px 8px 4px 4px;transform-origin:50% 92%;transition:transform .18s ease;box-shadow:0 4px 10px rgba(0,0,0,.5)}
+.cannon .barrel::before{content:"";position:absolute;top:-7px;left:50%;transform:translateX(-50%);width:23px;height:13px;border-radius:6px;background:linear-gradient(90deg,#b45309,#ffd23f,#b45309)}
+.cannon .base{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:66px;height:34px;border-radius:34px 34px 10px 10px;background:linear-gradient(180deg,#f59e0b,#92400e);border:2px solid #ffe9a8;display:grid;place-items:center;font-size:18px}
+.your-pos{font-size:11px;font-weight:900;letter-spacing:1px;color:#ffe9a8;text-shadow:0 2px 5px rgba(0,0,0,.7)}
+.bullet{position:absolute;width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ffd23f 60%,#d97706);box-shadow:0 0 12px #ffd23f;z-index:8;pointer-events:none;transform:translate(-50%,-50%)}
+.catch-pop{position:absolute;font-weight:900;color:var(--gold);font-size:18px;z-index:4;pointer-events:none;text-shadow:0 2px 6px rgba(0,0,0,.7);animation:rise 1s ease forwards}
+@keyframes rise{to{transform:translateY(-46px);opacity:0}}
+.coin-fly{position:absolute;font-size:22px;z-index:9;pointer-events:none;transition:all .75s ease-in}
+.fish-controls{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap;justify-content:center}
+.shot-ctl{display:flex;align-items:center;gap:7px;background:rgba(0,0,0,.4);border:1.5px solid rgba(255,210,63,.5);border-radius:999px;padding:5px 8px;font-weight:900}
+.shot-ctl button{width:36px;height:36px;border-radius:50%;background:linear-gradient(180deg,#ffe066,#f59e0b);color:#5b2d00;font-size:20px;font-weight:900;display:grid;place-items:center}
+.fish-toggle{background:rgba(0,0,0,.42);border:2px solid rgba(125,211,252,.55);color:#e0f2fe;font-weight:900;font-size:13.5px;border-radius:999px;padding:11px 15px;min-height:46px}
+.fish-toggle.on{background:linear-gradient(180deg,#2ee6a8,#059669);color:#04301f;border-color:#b7e4c7}
+
+/* per-game themes */
+.theme-banner{border-radius:14px;padding:10px 12px;font-weight:900;font-size:16px;line-height:1.4;margin-bottom:12px;border:1.5px solid rgba(255,255,255,.22)}
+.theme-banner small{display:block;font-size:12.5px;font-weight:700;opacity:.92}
+.live-badge{display:inline-block;background:#e63946;color:#fff;font-size:12px;font-weight:900;letter-spacing:1px;border-radius:999px;padding:3px 11px;animation:livePulse 1.1s ease-in-out infinite}
+@keyframes livePulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.72;transform:scale(.96)}}
+.scoreboard{display:flex;justify-content:center;gap:10px;margin-top:10px;font-weight:900;font-size:14px}
+.scoreboard span{background:rgba(0,0,0,.38);border:1.5px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 14px}
+.ace-card .sym{font-size:clamp(28px,9vw,42px);line-height:1.15;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
+.ace-card .sym-name{font-size:clamp(10px,3vw,12.5px);font-weight:900;line-height:1.2;color:#5b4a1f}
+.ace-card.golden .sym-name{color:#6b3a00}
+.sky2.light .sky-mult{color:#9a3412;text-shadow:0 3px 14px rgba(255,255,255,.75)}
+.sky2.light .sky-mult.crashed{color:#dc2626}
+.sky2.light .sky-sub{color:#7c2d12}
+.sky2.light .sky-sub.red{color:#dc2626}
+.sky2.light .star{font-size:20px;opacity:.95}
+.dice-box.duel{background:linear-gradient(160deg,#ccfbf1,#5eead4)} .dice-box.duel i{background:#0f766e}
+.dice-box.cricket{background:linear-gradient(160deg,#dcfce7,#86efac)} .dice-box.cricket i{background:#14532d}
+.dice-box.football{background:linear-gradient(160deg,#dbeafe,#93c5fd)} .dice-box.football i{background:#1e3a8a}
+.playing-card.royal{border:5px solid #d4a017;background:linear-gradient(160deg,#fffbeb,#fef3c7)}
+.playing-card.livecard{border:4px solid #e63946;box-shadow:0 0 22px rgba(230,57,70,.55),0 14px 28px rgba(0,0,0,.4)}
+.playing-card.pokercard{border:5px solid #7f1d1d;font-family:Georgia,"Times New Roman",serif;background:linear-gradient(160deg,#fff7ed,#ffedd5)}
+.playing-card.queencard{border:5px solid #d946ef;background:linear-gradient(160deg,#fdf4ff,#fae8ff)}
+.playing-card.hilocard{border:4px solid #be123c}
+.fish-title{display:flex;align-items:center;gap:8px;font-weight:900;font-size:16.5px;margin-bottom:8px;text-align:left}
+.fish-title small{margin-left:auto;font-size:12px;color:#ffe9a8;font-weight:800;text-align:right}
+
+/* toast + confetti */
+.toast{position:fixed;left:50%;bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,20px);z-index:110;background:#0d4a3e;border:1px solid rgba(255,210,63,.55);color:#fff;font-weight:700;font-size:15px;border-radius:999px;padding:12px 20px;opacity:0;pointer-events:none;transition:all .3s;max-width:92vw;text-align:center;box-shadow:0 12px 28px rgba(0,0,0,.45)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.coin-rain{position:absolute;top:-30px;font-size:26px;z-index:5;pointer-events:none;animation:fall 1.5s ease-in forwards}
+@keyframes fall{to{transform:translateY(330px) rotate(300deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}html{scroll-behavior:auto}}
+
+/* ---------- notification bar ---------- */
+.notif-bar{display:flex;align-items:center;gap:9px;margin:8px 14px 2px;padding:9px 12px;background:linear-gradient(90deg,rgba(255,122,0,.18),rgba(13,74,62,.85));border:1px solid rgba(255,210,63,.35);border-radius:14px;width:calc(100% - 28px);text-align:left;color:#fff}
+.notif-bar .nb-ic{font-size:18px;flex:none}
+.notif-bar .nb-txt{flex:1;min-width:0;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff8dc}
+.notif-bar .nb-badge{background:var(--red);color:#fff;font-size:11px;font-weight:900;border-radius:999px;padding:2px 8px;flex:none}
+.notif-bar .nb-arr{color:var(--gold);font-weight:900;font-size:16px;flex:none}
+.notif-list{display:flex;flex-direction:column;gap:8px;max-height:55vh;overflow-y:auto;margin-top:8px}
+.notif-card{background:rgba(0,0,0,.32);border:1px solid var(--line);border-left:4px solid var(--orange2);border-radius:12px;padding:10px 12px;text-align:left}
+.notif-card b{display:block;font-size:14.5px;color:var(--gold)}
+.notif-card p{margin:3px 0 0;font-size:13px;color:#eafff5;line-height:1.45}
+.notif-card small{display:block;margin-top:4px;font-size:11px;color:var(--muted)}
+
+/* ---------- floating arrow support dock (home page only) ---------- */
+.float-dock{
+  position:fixed;
+  right:max(0px,calc(50% - 240px));
+  top:52%;
+  transform:translateY(-50%);
+  z-index:45;
+  display:none;
+  align-items:center;
+}
+.float-dock.visible{display:flex}
+.float-arrow{
+  width:34px;height:68px;
+  background:var(--grad-orange);
+  color:#fff;
+  border-radius:14px 0 0 14px;
+  font-size:22px;font-weight:900;
+  display:grid;place-items:center;
+  box-shadow:-4px 6px 18px rgba(0,0,0,.45);
+  border:1.5px solid rgba(255,233,168,.65);
+  border-right:none;
+}
+.float-panel{
+  width:0;
+  overflow:hidden;
+  opacity:0;
+  transition:width .26s ease,opacity .2s ease;
+  background:linear-gradient(180deg,#0c4a3c,#062b23);
+  border:0 solid rgba(255,210,63,.45);
+  border-right:none;
+  border-radius:16px 0 0 16px;
+  box-shadow:-8px 12px 28px rgba(0,0,0,.55);
+}
+.float-dock.open .float-panel{
+  width:210px;
+  opacity:1;
+  padding:10px;
+  border-width:1.5px;
+}
+.float-item{
+  width:100%;
+  display:flex;align-items:center;gap:9px;
+  padding:10px 10px;
+  margin-bottom:6px;
+  border-radius:11px;
+  background:rgba(0,0,0,.28);
+  border:1px solid var(--line);
+  font-size:13.5px;font-weight:800;color:#fff;
+  text-align:left;
+  white-space:nowrap;
+}
+.float-item:last-child{margin-bottom:0}
+.float-item:active{background:var(--card2)}
+.float-item.tg{border-color:rgba(56,189,248,.4)}
+.float-item.wa{border-color:rgba(34,197,94,.4)}
+.float-item.bonus{background:rgba(255,122,0,.22);border-color:rgba(255,210,63,.45);color:var(--gold)}
+
+/* ---------- support chat ---------- */
+.chat-box{max-height:48vh;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:10px;background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:14px;margin:10px 0}
+.chat-msg{max-width:85%;padding:8px 11px;border-radius:12px;font-size:13.5px;line-height:1.45;word-break:break-word}
+.chat-msg.me{align-self:flex-end;background:var(--grad-orange);color:#fff;border-bottom-right-radius:4px}
+.chat-msg.sup{align-self:flex-start;background:var(--card2);color:#eafff5;border:1px solid var(--line);border-bottom-left-radius:4px}
+.chat-msg small{display:block;font-size:10.5px;opacity:.8;margin-top:3px}
+.chat-form{display:flex;gap:7px}
+.chat-form input{flex:1;background:rgba(0,0,0,.42);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;color:#fff;font-family:inherit;font-size:14px;outline:none}
+.chat-form input:focus{border-color:var(--gold)}
+.chat-form button{background:var(--grad-orange);color:#fff;font-weight:900;border-radius:12px;padding:0 16px;font-size:14px}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <!-- top strip -->
+  <div class="top-strip" id="topStrip">
+    <p>🎮 সোনারকয়েন প্লে-তে স্বাগতম! অ্যাকাউন্টে লগইন করে খেলুন।</p>
+    <button class="dl" id="stripAuthBtn">লগইন</button>
+    <button class="x" id="stripClose" aria-label="বন্ধ করো">✕</button>
+  </div>
+
+  <!-- header -->
+  <header>
+    <button class="icon-btn burger" id="menuBtn" aria-label="মেনু">☰</button>
+    <div class="logo">
+      <span class="sonar">সোনার</span><span class="coin">কয়েন</span>
+      <span class="play">PLAY</span>
+    </div>
+    <button class="icon-btn" id="giftBtn" aria-label="দৈনিক বোনাস">🎁<span class="dot" id="giftDot"></span></button>
+  </header>
+
+  <!-- ticker -->
+  <div class="ticker">
+    <span>📢</span>
+    <span class="msg" id="tickerMsg">স্বাগতম সোনারকয়েন প্লে-তে! লগইন করে পছন্দের গেম খেলা শুরু করো।</span>
+    <button class="mail" id="mailBtn" aria-label="বার্তা">✉️</button>
+  </div>
+
+  <!-- notification bar -->
+  <button class="notif-bar" id="notifBar" aria-label="নোটিফিকেশন">
+    <span class="nb-ic">🔔</span>
+    <span class="nb-txt" id="notifBarText">নতুন কোনো নোটিফিকেশন নেই</span>
+    <span class="nb-badge" id="notifBadge" style="display:none">0</span>
+    <span class="nb-arr">›</span>
+  </button>
+
+  <!-- coin bar -->
+  <div class="coin-bar">
+    <div class="balance-card">
+      <div class="label">🪙 আমার কয়েন</div>
+      <div class="amount" id="balanceTop">0</div>
+    </div>
+    <button class="bonus-btn" id="bonusBtn">
+      🎁 দৈনিক বোনাস<small>+৫০০ কয়েন বোনাস</small>
+    </button>
+  </div>
+
+  <!-- category rail -->
+  <div class="rail" id="rail"></div>
+
+  <!-- hero carousel -->
+  <div class="hero">
+    <div class="slides" id="slides"></div>
+    <div class="dots" id="dots"></div>
+  </div>
+
+  <!-- game sections -->
+  <div id="sections"></div>
+
+  <!-- big wins -->
+  <section id="sec-wins">
+    <div class="sec-head">
+      <h2>🏆 বড় জয়ের রেকর্ড</h2>
+    </div>
+    <div class="wins" id="wins"></div>
+  </section>
+
+  <footer>
+    <div class="flogo">সোনারকয়েন PLAY</div>
+    © ২০২৬ সোনারকয়েন প্লে — সকল স্বত্ব সংরক্ষিত।
+  </footer>
+</div>
+
+<!-- bottom nav -->
+<nav class="bottom-nav" id="bottomNav">
+  <button data-tab="home" class="active"><span class="ic">🏠</span>বাড়ি</button>
+  <button data-tab="offer"><span class="ic">🎁</span>বোনাস</button>
+  <button data-tab="slot"><span class="ic">🎰</span>স্লট</button>
+  <button data-tab="fav"><span class="ic">⭐</span>প্রিয়</button>
+  <button data-tab="profile"><span class="ic">👤</span>প্রোফাইল</button>
+</nav>
+
+<!-- overlay -->
+<div class="overlay" id="overlay"></div>
+
+<!-- drawer -->
+<aside class="drawer" id="drawer" inert>
+  <button class="close-x" id="drawerClose" aria-label="বন্ধ করো">✕</button>
+  <div class="profile">
+    <div class="avatar" id="drawerAvatar">😎</div>
+    <div>
+      <h3 id="drawerName">গেস্ট ইউজার</h3>
+      <p>🪙 <span id="balanceDrawer">0</span> কয়েন</p>
+      <div class="uid-line" id="drawerUid">লগইন করা নেই</div>
+    </div>
+  </div>
+  <nav>
+    <button id="drawerAuth">🔐 লগইন / রেজিস্ট্রেশন <span class="arr">›</span></button>
+    <button id="drawerDeposit" class="dep-nav-btn">💰 ডিপোজিট <span class="arr">›</span></button>
+    <button id="drawerBonus">🎁 দৈনিক বোনাস <span class="arr">›</span></button>
+    <button id="drawerMission">🎯 মিশন <span class="arr">›</span></button>
+    <button id="drawerVip">👑 VIP <span class="arr">›</span></button>
+    <button id="drawerFav">⭐ প্রিয় গেম <span class="arr">›</span></button>
+    <button id="drawerLang">🌐 ভাষা — বাংলা <span class="arr">›</span></button>
+    <button id="drawerSound">🔊 শব্দ চালু <span class="arr">›</span></button>
+    <button id="drawerLogout" style="display:none;color:#ff8fa3">🚪 লগআউট <span class="arr">›</span></button>
+    <button id="drawerClose2">✕ বন্ধ করো</button>
+  </nav>
+</aside>
+
+<!-- game sheet -->
+<div class="sheet" id="sheet" inert>
+  <div class="sheet-head">
+    <h2 id="sheetTitle">গেম</h2>
+    <span class="bal">🪙 <span id="balanceSheet">0</span></span>
+    <button class="close-x" id="sheetMute" aria-label="শব্দ চালু/বন্ধ">🔊</button>
+    <button class="close-x" id="sheetClose" aria-label="বন্ধ করো">✕</button>
+  </div>
+  <div class="bet-row" id="betRow"></div>
+  <div class="stage" id="stage"></div>
+  <div class="result" id="result"></div>
+  <div id="controls"></div>
+  <div class="paytable" id="paytable"></div>
+</div>
+
+<!-- waiting lobby -->
+<div class="lobby" id="lobby" inert>
+  <button class="lobby-back" id="lobbyBack" aria-label="ফিরে যাও">←</button>
+  <button class="lobby-mute" id="lobbyMute" aria-label="শব্দ চালু/বন্ধ">🔊</button>
+  <div id="lobbyBody"></div>
+</div>
+
+<!-- login / registration popup -->
+<div class="auth-overlay" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+  <div class="auth-card">
+    <button class="auth-close" id="authClose" aria-label="বন্ধ করো">✕</button>
+    <div class="auth-logo"><span class="sonar">সোনার</span><span class="coin">কয়েন</span></div>
+    <p class="auth-sub" id="authTitle">গেম খেলতে লগইন বা রেজিস্ট্রেশন করুন</p>
+
+    <div class="auth-tabs">
+      <button type="button" id="tabLogin" class="on">লগইন</button>
+      <button type="button" id="tabRegister">রেজিস্ট্রেশন</button>
+    </div>
+
+    <form id="authForm">
+      <div class="auth-field" id="nameWrap" style="display:none">
+        <label for="authName">আপনার নাম</label>
+        <input id="authName" type="text" placeholder="যেমন: রহিম আহমেদ" autocomplete="name" />
+      </div>
+      <div class="auth-field">
+        <label for="authEmail">ইমেইল</label>
+        <input id="authEmail" type="email" placeholder="example@gmail.com" required autocomplete="email" />
+      </div>
+      <div class="auth-field">
+        <label for="authPass">পাসওয়ার্ড</label>
+        <input id="authPass" type="password" placeholder="কমপক্ষে ৬ অক্ষর" required minlength="6" autocomplete="current-password" />
+      </div>
+      <div class="auth-err" id="authErr"></div>
+      <button type="submit" class="auth-submit" id="authSubmit">লগইন করুন</button>
+    </form>
+    <div class="auth-note" id="authNote">নতুন ইউজার হলে রেজিস্ট্রেশন ট্যাবে গিয়ে অ্যাকাউন্ট খুলুন।</div>
+  </div>
+</div>
+
+<!-- deposit modal -->
+<div class="auth-overlay" id="depositModal" role="dialog" aria-modal="true" aria-labelledby="depModalTitle">
+  <div class="auth-card">
+    <button class="auth-close" id="depClose" aria-label="বন্ধ করো">✕</button>
+    <div class="auth-logo" id="depModalTitle"><span class="sonar">ডিপো</span><span class="coin">জিট</span></div>
+    <p class="auth-sub" id="depModalSub">পেমেন্ট মাধ্যম বেছে নিন (বিকাশ, নগদ বা রকেট)</p>
+
+    <!-- Step 1: Method selector -->
+    <div id="depMethodPicker">
+      <div class="dep-methods">
+        <button type="button" class="dep-method-card bkash" data-dep-method="bKash" id="pickBkash">
+          <span class="m-ic">💗</span>
+          <span class="m-name">বিকাশ</span>
+          <span class="m-en">bKash</span>
+          <span class="m-type" id="pickBkashType">সেন্ড মানি</span>
+        </button>
+        <button type="button" class="dep-method-card nagad" data-dep-method="Nagad" id="pickNagad">
+          <span class="m-ic">🧡</span>
+          <span class="m-name">নগদ</span>
+          <span class="m-en">Nagad</span>
+          <span class="m-type" id="pickNagadType">ক্যাশআউট (এজেন্ট)</span>
+        </button>
+        <button type="button" class="dep-method-card rocket" data-dep-method="Rocket" id="pickRocket">
+          <span class="m-ic">💜</span>
+          <span class="m-name">রকেট</span>
+          <span class="m-en">Rocket</span>
+          <span class="m-type" id="pickRocketType">সেন্ড মানি</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Step 2: Selected method details & form -->
+    <div id="depDetailView" style="display:none">
+      <button type="button" class="dep-back-btn" id="depBackBtn">← অন্য মাধ্যম বেছে নিন</button>
+      <div class="dep-box" id="depBrandBox">
+        <div class="dep-box-top">
+          <span class="dep-brand" id="depBrandLabel">💗 বিকাশ (bKash)</span>
+          <span class="dep-type-badge" id="depTypeBadge">সেন্ড মানি</span>
+        </div>
+        <div class="dep-num-row">
+          <span class="dep-num" id="depMethodNum">নম্বর সেট করা হয়নি</span>
+          <button type="button" class="dep-copy-btn" id="depCopyBtn">📋 কপি</button>
+        </div>
+        <p class="dep-tip" id="depTipText">উপরের নম্বরে <b id="depTypeText">সেন্ড মানি</b> করে নিচে টাকার পরিমাণ, আপনার <span id="depTipMethod">বিকাশ</span> নম্বর ও TrxID দিন। অ্যাডমিন যাচাই করে অনুমোদন দিলে কয়েন যোগ হবে।</p>
+      </div>
+
+      <form id="depositForm">
+        <div class="auth-field">
+          <label for="depAmount">টাকার পরিমাণ (সর্বনিম্ন <span id="depMinAmt">100</span>৳)</label>
+          <input id="depAmount" type="number" inputmode="numeric" placeholder="যেমন: 500" min="1" required />
+        </div>
+        <div class="auth-field">
+          <label for="depSender" id="depSenderLabel">যে বিকাশ নম্বর থেকে পাঠিয়েছেন</label>
+          <input id="depSender" type="tel" inputmode="tel" placeholder="01XXXXXXXXX" required />
+        </div>
+        <div class="auth-field">
+          <label for="depTrxId">ট্রানজেকশন আইডি (TrxID)</label>
+          <input id="depTrxId" type="text" placeholder="যেমন: BL45X9K2P1" required autocomplete="off" />
+        </div>
+        <div class="auth-err" id="depErr"></div>
+        <button type="submit" class="auth-submit" id="depSubmit">ডিপোজিট রিকোয়েস্ট পাঠান</button>
+      </form>
+    </div>
+
+    <div class="dep-hist-title">
+      <span>🧾 আমার ডিপোজিট হিস্ট্রি</span>
+    </div>
+    <div class="dep-hist" id="depHistList"></div>
+  </div>
+</div>
+
+<!-- floating arrow dock (home page only, logged in) -->
+<div class="float-dock" id="floatDock">
+  <button class="float-arrow" id="floatArrowBtn" aria-label="সাপোর্ট মেনু">‹</button>
+  <div class="float-panel" id="floatPanel">
+    <button class="float-item" id="floatSupportBtn">💬 লাইভ সাপোর্ট</button>
+    <button class="float-item tg" id="floatTgBtn">✈️ টেলিগ্রাম গ্রুপ</button>
+    <button class="float-item wa" id="floatWaBtn">🟢 হোয়াটসঅ্যাপ গ্রুপ</button>
+    <button class="float-item bonus" id="floatBonusBtn">🎁 দৈনিক বোনাস</button>
+  </div>
+</div>
+
+<!-- notifications modal -->
+<div class="auth-overlay" id="notifModal" role="dialog" aria-modal="true">
+  <div class="auth-card">
+    <button class="auth-close" id="notifClose" aria-label="বন্ধ করো">✕</button>
+    <div class="auth-logo"><span class="sonar">নোটিফি</span><span class="coin">কেশন</span></div>
+    <p class="auth-sub">সব আপডেট ও বার্তা</p>
+    <div class="notif-list" id="notifModalList"></div>
+  </div>
+</div>
+
+<!-- live support chat modal -->
+<div class="auth-overlay" id="supportModal" role="dialog" aria-modal="true">
+  <div class="auth-card">
+    <button class="auth-close" id="supportClose" aria-label="বন্ধ করো">✕</button>
+    <div class="auth-logo"><span class="sonar">লাইভ</span> <span class="coin">সাপোর্ট</span></div>
+    <p class="auth-sub">সরাসরি সাপোর্ট টিমের সাথে কথা বলুন</p>
+    <div class="chat-box" id="chatBox"></div>
+    <form class="chat-form" id="chatForm">
+      <input id="chatInput" type="text" placeholder="আপনার মেসেজ লিখুন…" required autocomplete="off" />
+      <button type="submit">পাঠান</button>
+    </form>
+  </div>
+</div>
+
+<!-- toast -->
+<div class="toast" id="toast"></div>
+
+<!-- Firebase SDK (Compat for single HTML file) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script>
+"use strict";
+
+/* =====================================================================
+   FIREBASE CONFIGURATION
+   আপনার Firebase প্রজেক্ট থেকে নিচের তথ্যগুলো এখানে বসান
+   ===================================================================== */
+var FIREBASE_CONFIG = {
+  apiKey: "AIzaSyD-kKR06WwAvCc3WvRJd6NVPHFg90eVJpw",
+  authDomain: "new-gaems.firebaseapp.com",
+  databaseURL: "https://new-gaems-default-rtdb.firebaseio.com",
+  projectId: "new-gaems",
+  storageBucket: "new-gaems.firebasestorage.app",
+  messagingSenderId: "850985265345",
+  appId: "1:850985265345:web:5366b5e56b5c1817cb0c40",
+  measurementId: "G-DKRGL28BH3"
+};
+
+var fbReady = false;
+var auth = null;
+var db = null;
+var currentUser = null;
+var userProfile = null;
+var pendingGameId = null;
+var gameStatuses = {}; // admin panel থেকে Firestore 'gameControls' এর মাধ্যমে কন্ট্রোল হবে
+var dailyBonusAmount = 500;
+
+/* payment / deposit state (admin panel থেকে Firestore 'settings/payment' এর মাধ্যমে কন্ট্রোল হবে) */
+var paymentSettings = {
+  bkashNumber: "",
+  bkashType: "সেন্ড মানি",
+  nagadNumber: "",
+  nagadType: "ক্যাশআউট (এজেন্ট)",
+  rocketNumber: "",
+  rocketType: "সেন্ড মানি",
+  minDeposit: 100
+};
+var DEP_METHODS = {
+  bKash:  { key: "bKash",  cls: "bkash",  icon: "💗", bn: "বিকাশ", en: "bKash",  numKey: "bkashNumber",  typeKey: "bkashType" },
+  Nagad:  { key: "Nagad",  cls: "nagad",  icon: "🧡", bn: "নগদ",   en: "Nagad",  numKey: "nagadNumber",  typeKey: "nagadType" },
+  Rocket: { key: "Rocket", cls: "rocket", icon: "💜", bn: "রকেট",  en: "Rocket", numKey: "rocketNumber", typeKey: "rocketType" }
+};
+var selectedDepMethod = null;
+var myDepositRequests = [];
+var depUnsub = null;
+
+function logPrizeEvent(gameName, betAmt, resultText, winAmt){
+  if(!currentUser) return;
+  var entry = {
+    uid: currentUser.uid,
+    game: gameName || "গেম",
+    bet: Math.round(Number(betAmt) || 0),
+    result: String(resultText || ""),
+    win: Math.round(Number(winAmt) || 0),
+    timeText: new Date().toLocaleString("bn-BD")
+  };
+  if(fbReady && db){
+    entry.createdAt = firebase.firestore.FieldValue.serverTimestamp();
+    db.collection("winLogs").add(entry).catch(function(){});
+  }else{
+    var logs = store.get("winLogs", []);
+    logs.unshift(entry);
+    store.set("winLogs", logs.slice(0, 100));
+  }
+}
+var authMode = "login";
+
+function isFirebaseConfigured(){
+  return FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.apiKey !== "YOUR_FIREBASE_API_KEY";
+}
+
+try{
+  if(window.firebase && isFirebaseConfigured()){
+    firebase.initializeApp(FIREBASE_CONFIG);
+    auth = firebase.auth();
+    db = firebase.firestore();
+    fbReady = true;
+  }
+}catch(e){
+  console.warn("Firebase init error:", e);
+}
+
+/* ================= local UI preferences ================= */
+var store = {
+  get:function(k,d){ try{ var v=localStorage.getItem("sonarcoin_"+k); return v===null?d:JSON.parse(v); }catch(e){ return d; } },
+  set:function(k,v){ try{ localStorage.setItem("sonarcoin_"+k,JSON.stringify(v)); }catch(e){} }
+};
+
+var TEST_ACCOUNT = {
+  uid: "SC-1001",
+  name: "টেস্ট ইউজার",
+  email: "test@sonarcoin.com",
+  pass: "123456",
+  balance: 10000
+};
+
+function getLocalUsers(){
+  var users = store.get("localUsers", {});
+  if(!users[TEST_ACCOUNT.email]){
+    users[TEST_ACCOUNT.email] = {
+      uid: TEST_ACCOUNT.uid,
+      name: TEST_ACCOUNT.name,
+      email: TEST_ACCOUNT.email,
+      pass: TEST_ACCOUNT.pass,
+      balance: TEST_ACCOUNT.balance
+    };
+    store.set("localUsers", users);
+  }
+  return users;
+}
+
+var balance = store.get("balance", TEST_ACCOUNT.balance);
+var favorites = store.get("favorites",[]);
+var recent = store.get("recent",[]);
+var muted = store.get("muted",false);
+var bet = 50;
+var currentGame = null;
+var busy = false;
+
+function fmt(n){ return Math.round(n).toLocaleString("en-IN"); }
+function $(id){ return document.getElementById(id); }
+
+function saveBalance(){
+  store.set("balance",balance);
+  renderBalance();
+  if(fbReady && currentUser && db){
+    db.collection("users").doc(currentUser.uid).update({
+      balance: balance,
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+    }).catch(function(err){ console.warn("Balance sync error:", err); });
+  }else if(!fbReady && currentUser && currentUser.email){
+    var users = getLocalUsers();
+    if(users[currentUser.email]){
+      users[currentUser.email].balance = balance;
+      store.set("localUsers", users);
+    }
+  }
+}
+
+function renderBalance(){
+  $("balanceTop").textContent = fmt(balance);
+  $("balanceDrawer").textContent = fmt(balance);
+  $("balanceSheet").textContent = fmt(balance);
+  $("bonusBtn").classList.toggle("pulse", !!currentUser && balance < 10 && !bonusClaimedToday());
+}
+
+function renderUserUI(){
+  var logged = !!currentUser;
+  var displayName = logged
+    ? ((userProfile && userProfile.name) || currentUser.displayName || currentUser.email.split("@")[0])
+    : "গেস্ট ইউজার";
+  $("drawerName").textContent = displayName;
+  $("drawerUid").textContent = logged ? ("ID: " + (currentUser.uid.length > 14 ? currentUser.uid.slice(0,12) + "..." : currentUser.uid)) : "লগইন করা নেই";
+  $("drawerAuth").style.display = logged ? "none" : "flex";
+  $("drawerLogout").style.display = logged ? "flex" : "none";
+  $("stripAuthBtn").textContent = logged ? "প্রোফাইল" : "লগইন";
+  if(!logged){
+    balance = 0;
+    myDepositRequests = [];
+  }
+  renderBalance();
+  renderBonus();
+  updateFloatDockVisibility();
+  renderNotifBar();
+  renderDepositUI();
+}
+
+/* ================= Auth Modal Logic ================= */
+function openAuthModal(mode, gameId){
+  authMode = mode || "login";
+  if(gameId) pendingGameId = gameId;
+  $("authErr").textContent = "";
+  updateAuthTabs();
+  $("authModal").classList.add("show");
+}
+
+function closeAuthModal(){
+  $("authModal").classList.remove("show");
+  $("authErr").textContent = "";
+}
+
+function updateAuthTabs(){
+  var isReg = authMode === "register";
+  $("tabLogin").classList.toggle("on", !isReg);
+  $("tabRegister").classList.toggle("on", isReg);
+  $("nameWrap").style.display = isReg ? "block" : "none";
+  $("authName").required = isReg;
+  $("authSubmit").textContent = isReg ? "রেজিস্ট্রেশন করুন" : "লগইন করুন";
+  $("authPass").autocomplete = isReg ? "new-password" : "current-password";
+  if(!fbReady && !isReg){
+    $("authNote").textContent = "টেস্ট লগইন — ইমেইল: test@sonarcoin.com | পাসওয়ার্ড: 123456";
+  }else{
+    $("authNote").textContent = isReg
+      ? "রেজিস্ট্রেশন সম্পন্ন হলে আপনার অ্যাকাউন্ট ID তৈরি হবে এবং সরাসরি গেম খুলবে।"
+      : "নতুন ইউজার হলে রেজিস্ট্রেশন ট্যাবে গিয়ে অ্যাকাউন্ট খুলুন।";
+  }
+}
+
+function requireLogin(gameId){
+  if(currentUser) return true;
+  openAuthModal("login", gameId || null);
+  toast("🔐 আগে লগইন বা রেজিস্ট্রেশন করুন!");
+  return false;
+}
+
+$("tabLogin").onclick = function(){ authMode = "login"; $("authErr").textContent=""; updateAuthTabs(); };
+$("tabRegister").onclick = function(){ authMode = "register"; $("authErr").textContent=""; updateAuthTabs(); };
+$("authClose").onclick = closeAuthModal;
+$("authModal").addEventListener("click", function(e){
+  if(e.target === $("authModal")) closeAuthModal();
+});
+
+$("authForm").addEventListener("submit", async function(e){
+  e.preventDefault();
+  var email = $("authEmail").value.trim();
+  var pass = $("authPass").value;
+  var name = $("authName").value.trim();
+  var errEl = $("authErr");
+  var btn = $("authSubmit");
+
+  errEl.textContent = "";
+  if(!fbReady){
+    var users = getLocalUsers();
+    if(authMode === "register"){
+      if(users[email]){
+        errEl.textContent = "এই ইমেইল দিয়ে আগেই অ্যাকাউন্ট খোলা আছে।";
+        return;
+      }
+      var newUid = "SC-" + (1002 + Object.keys(users).length);
+      users[email] = {
+        uid: newUid,
+        name: name || email.split("@")[0],
+        email: email,
+        pass: pass,
+        balance: 10000
+      };
+      store.set("localUsers", users);
+      currentUser = { uid: newUid, displayName: users[email].name, email: email };
+      userProfile = users[email];
+      balance = users[email].balance;
+      store.set("balance", balance);
+      store.set("localUserEmail", email);
+      toast("🎉 অ্যাকাউন্ট তৈরি হয়েছে! ID: " + newUid);
+    }else{
+      var u = users[email];
+      if(!u || u.pass !== pass){
+        errEl.textContent = "ইমেইল বা পাসওয়ার্ড ভুল। টেস্ট আইডি: test@sonarcoin.com / 123456";
+        return;
+      }
+      currentUser = { uid: u.uid, displayName: u.name, email: u.email };
+      userProfile = u;
+      balance = Number(u.balance || 0);
+      store.set("balance", balance);
+      store.set("localUserEmail", u.email);
+      toast("✅ লগইন সফল হয়েছে! ID: " + u.uid);
+    }
+    loadLocalDeposits();
+    closeAuthModal();
+    renderUserUI();
+    if(pendingGameId){
+      var pg = pendingGameId;
+      pendingGameId = null;
+      openGame(pg);
+    }
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = authMode === "register" ? "অ্যাকাউন্ট তৈরি হচ্ছে…" : "লগইন হচ্ছে…";
+
+  try{
+    if(authMode === "register"){
+      var cred = await auth.createUserWithEmailAndPassword(email, pass);
+      await cred.user.updateProfile({ displayName: name || email.split("@")[0] });
+      var newProfile = {
+        uid: cred.user.uid,
+        name: name || email.split("@")[0],
+        email: email,
+        balance: 0,
+        lastBonusDate: "",
+        createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+      };
+      await db.collection("users").doc(cred.user.uid).set(newProfile);
+      userProfile = newProfile;
+      balance = 0;
+      toast("🎉 রেজিস্ট্রেশন সফল হয়েছে!");
+    }else{
+      var loginCred = await auth.signInWithEmailAndPassword(email, pass);
+      var doc = await db.collection("users").doc(loginCred.user.uid).get();
+      if(doc.exists){
+        userProfile = doc.data();
+        balance = Number(userProfile.balance || 0);
+      }
+      toast("✅ সফলভাবে লগইন হয়েছে!");
+    }
+    closeAuthModal();
+    renderUserUI();
+    if(pendingGameId){
+      var gid = pendingGameId;
+      pendingGameId = null;
+      openGame(gid);
+    }
+  }catch(err){
+    var msg = "লগইন/রেজিস্ট্রেশন ব্যর্থ হয়েছে। আবার চেষ্টা করুন।";
+    if(err.code === "auth/email-already-in-use") msg = "এই ইমেইল দিয়ে আগেই অ্যাকাউন্ট খোলা আছে।";
+    else if(err.code === "auth/invalid-credential" || err.code === "auth/wrong-password" || err.code === "auth/user-not-found") msg = "ইমেইল বা পাসওয়ার্ড ভুল হয়েছে।";
+    else if(err.code === "auth/weak-password") msg = "পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।";
+    else if(err.code === "auth/invalid-email") msg = "সঠিক ইমেইল ঠিকানা দিন।";
+    errEl.textContent = msg;
+  }finally{
+    btn.disabled = false;
+    updateAuthTabs();
+  }
+});
+
+if(fbReady){
+  auth.onAuthStateChanged(function(user){
+    currentUser = user;
+    if(depUnsub){ depUnsub(); depUnsub = null; }
+    if(user && db){
+      db.collection("users").doc(user.uid).onSnapshot(function(doc){
+        if(doc.exists){
+          userProfile = doc.data();
+          balance = Number(userProfile.balance || 0);
+          renderUserUI();
+        }
+      }, function(err){ console.warn("Profile listener error:", err); });
+
+      // ইউজারের ডিপোজিট রিকোয়েস্ট লাইভ লিসেনার
+      depUnsub = db.collection("depositRequests")
+        .where("uid", "==", user.uid)
+        .onSnapshot(function(snap){
+          myDepositRequests = [];
+          snap.forEach(function(d){
+            var data = d.data();
+            data._id = d.id;
+            myDepositRequests.push(data);
+          });
+          myDepositRequests.sort(function(a,b){
+            return (Number(b.timeMs)||0) - (Number(a.timeMs)||0);
+          });
+          renderDepositUI();
+        }, function(){});
+    }else{
+      userProfile = null;
+      balance = 0;
+      myDepositRequests = [];
+      renderUserUI();
+    }
+  });
+
+  // Firestore game control listener (Admin panel থেকে অন/অফ কন্ট্রোলের জন্য)
+  db.collection("gameControls").onSnapshot(function(snap){
+    gameStatuses = {};
+    snap.forEach(function(doc){
+      gameStatuses[doc.id] = doc.data();
+    });
+    renderSections();
+  }, function(){});
+
+  db.collection("settings").doc("bonus").onSnapshot(function(doc){
+    if(doc.exists && doc.data().dailyBonus !== undefined){
+      dailyBonusAmount = Number(doc.data().dailyBonus);
+      renderBonus();
+    }
+  }, function(){});
+
+  // Admin panel থেকে বিকাশ, নগদ ও রকেট নম্বর, টাইপ ও মিনিমাম ডিপোজিট লোড
+  db.collection("settings").doc("payment").onSnapshot(function(doc){
+    if(doc.exists){
+      var d = doc.data();
+      paymentSettings.bkashNumber = String(d.bkashNumber || "").trim();
+      paymentSettings.bkashType = String(d.bkashType || "সেন্ড মানি").trim();
+      paymentSettings.nagadNumber = String(d.nagadNumber || "").trim();
+      paymentSettings.nagadType = String(d.nagadType || "ক্যাশআউট (এজেন্ট)").trim();
+      paymentSettings.rocketNumber = String(d.rocketNumber || "").trim();
+      paymentSettings.rocketType = String(d.rocketType || "সেন্ড মানি").trim();
+      paymentSettings.minDeposit = Math.max(1, Number(d.minDeposit || 100));
+      renderDepositUI();
+    }
+  }, function(){});
+}else{
+  gameStatuses = store.get("gameControls", {});
+  var savedSettings = store.get("settings", {});
+  if(savedSettings.dailyBonus !== undefined){
+    dailyBonusAmount = Number(savedSettings.dailyBonus);
+  }
+  // লোকাল প্রিভিউর জন্য ডেমো নম্বর (অ্যাডমিন প্যানেল থেকে বদলে যাবে)
+  paymentSettings.bkashNumber = savedSettings.bkashNumber !== undefined
+    ? String(savedSettings.bkashNumber || "").trim()
+    : "01712345678";
+  paymentSettings.bkashType = savedSettings.bkashType !== undefined
+    ? String(savedSettings.bkashType || "সেন্ড মানি").trim()
+    : "সেন্ড মানি";
+  paymentSettings.nagadNumber = savedSettings.nagadNumber !== undefined
+    ? String(savedSettings.nagadNumber || "").trim()
+    : "01812345678";
+  paymentSettings.nagadType = savedSettings.nagadType !== undefined
+    ? String(savedSettings.nagadType || "ক্যাশআউট (এজেন্ট)").trim()
+    : "ক্যাশআউট (এজেন্ট)";
+  paymentSettings.rocketNumber = savedSettings.rocketNumber !== undefined
+    ? String(savedSettings.rocketNumber || "").trim()
+    : "01912345678-9";
+  paymentSettings.rocketType = savedSettings.rocketType !== undefined
+    ? String(savedSettings.rocketType || "সেন্ড মানি").trim()
+    : "সেন্ড মানি";
+  paymentSettings.minDeposit = savedSettings.minDeposit !== undefined
+    ? Math.max(1, Number(savedSettings.minDeposit || 100))
+    : 100;
+
+  var savedEmail = store.get("localUserEmail", TEST_ACCOUNT.email);
+  if(savedEmail){
+    var localUsers = getLocalUsers();
+    var activeLocal = localUsers[savedEmail] || localUsers[TEST_ACCOUNT.email];
+    currentUser = { uid: activeLocal.uid, displayName: activeLocal.name, email: activeLocal.email };
+    userProfile = activeLocal;
+    balance = Number(activeLocal.balance);
+  }
+  loadLocalDeposits();
+  window.addEventListener("storage", function(ev){
+    if(ev.key === "sonarcoin_gameControls"){
+      gameStatuses = store.get("gameControls", {});
+      renderSections();
+    }else if(ev.key === "sonarcoin_localUsers" && currentUser && currentUser.email){
+      var uMap = getLocalUsers();
+      if(uMap[currentUser.email]){
+        balance = Number(uMap[currentUser.email].balance);
+        renderBalance();
+      }
+    }else if(ev.key === "sonarcoin_settings"){
+      var stg = store.get("settings", {});
+      if(stg.dailyBonus !== undefined){
+        dailyBonusAmount = Number(stg.dailyBonus);
+        renderBonus();
+      }
+      if(stg.bkashNumber !== undefined) paymentSettings.bkashNumber = String(stg.bkashNumber || "").trim();
+      if(stg.bkashType !== undefined) paymentSettings.bkashType = String(stg.bkashType || "সেন্ড মানি").trim();
+      if(stg.nagadNumber !== undefined) paymentSettings.nagadNumber = String(stg.nagadNumber || "").trim();
+      if(stg.nagadType !== undefined) paymentSettings.nagadType = String(stg.nagadType || "ক্যাশআউট (এজেন্ট)").trim();
+      if(stg.rocketNumber !== undefined) paymentSettings.rocketNumber = String(stg.rocketNumber || "").trim();
+      if(stg.rocketType !== undefined) paymentSettings.rocketType = String(stg.rocketType || "সেন্ড মানি").trim();
+      if(stg.minDeposit !== undefined) paymentSettings.minDeposit = Math.max(1, Number(stg.minDeposit || 100));
+      renderDepositUI();
+    }else if(ev.key === "sonarcoin_depositRequests"){
+      loadLocalDeposits();
+      renderDepositUI();
+    }else if(ev.key === "sonarcoin_notifications"){
+      var nList = store.get("notifications", []);
+      if(nList.length){
+        toast("📢 " + nList[0].title + ": " + nList[0].message);
+      }
+    }
+  });
+}
+
+/* ================= Deposit logic ================= */
+function loadLocalDeposits(){
+  if(!currentUser){ myDepositRequests = []; return; }
+  var all = store.get("depositRequests", []);
+  myDepositRequests = all.filter(function(r){ return r.uid === currentUser.uid; });
+  myDepositRequests.sort(function(a,b){ return (Number(b.timeMs)||0) - (Number(a.timeMs)||0); });
+}
+
+function getMethodInfo(methodKey){
+  var m = DEP_METHODS[methodKey] || DEP_METHODS.bKash;
+  return {
+    meta: m,
+    number: String(paymentSettings[m.numKey] || "").trim(),
+    type: String(paymentSettings[m.typeKey] || "সেন্ড মানি").trim()
+  };
+}
+
+function copyText(text, label){
+  var lbl = label || "নম্বর";
+  if(!text){
+    toast("অ্যাডমিন এখনো " + lbl + " নম্বর সেট করেননি।");
+    return;
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){
+      sndCoin();
+      toast("✅ " + lbl + " নম্বর কপি হয়েছে: " + text);
+    }).catch(function(){
+      fallbackCopy(text, lbl);
+    });
+  }else{
+    fallbackCopy(text, lbl);
+  }
+}
+
+function fallbackCopy(text, label){
+  var lbl = label || "নম্বর";
+  try{
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    document.execCommand("copy");
+    ta.remove();
+    sndCoin();
+    toast("✅ " + lbl + " নম্বর কপি হয়েছে: " + text);
+  }catch(e){
+    toast("কপি করা যায়নি, নম্বরটি দেখে লিখে নিন।");
+  }
+}
+
+function renderDepositUI(){
+  var picker = $("depMethodPicker");
+  var detail = $("depDetailView");
+  var subEl = $("depModalSub");
+  var histEl = $("depHistList");
+
+  // Update picker cards live from paymentSettings
+  [
+    { id: "pickBkash", typeId: "pickBkashType", key: "bKash" },
+    { id: "pickNagad", typeId: "pickNagadType", key: "Nagad" },
+    { id: "pickRocket", typeId: "pickRocketType", key: "Rocket" }
+  ].forEach(function(item){
+    var card = $(item.id);
+    var tEl = $(item.typeId);
+    var info = getMethodInfo(item.key);
+    if(card) card.classList.toggle("unset", !info.number);
+    if(tEl) tEl.textContent = info.number ? info.type : "নম্বর নেই";
+  });
+
+  if(picker && detail){
+    if(selectedDepMethod && DEP_METHODS[selectedDepMethod]){
+      picker.style.display = "none";
+      detail.style.display = "block";
+      var cur = getMethodInfo(selectedDepMethod);
+      var minAmt = paymentSettings.minDeposit || 100;
+      var box = $("depBrandBox");
+      if(box){
+        box.className = "dep-box " + cur.meta.cls;
+      }
+      if(subEl) subEl.textContent = cur.meta.bn + "-এ টাকা পাঠিয়ে ট্রানজেকশন আইডি (TrxID) সাবমিট করুন";
+      $("depBrandLabel").textContent = cur.meta.icon + " " + cur.meta.bn + " (" + cur.meta.en + ")";
+      $("depTypeBadge").textContent = cur.type;
+      $("depTypeText").textContent = cur.type;
+      $("depTipMethod").textContent = cur.meta.bn;
+      $("depSenderLabel").textContent = "যে " + cur.meta.bn + " নম্বর থেকে পাঠিয়েছেন";
+      $("depMethodNum").textContent = cur.number || "নম্বর সেট করা হয়নি";
+      $("depMinAmt").textContent = fmt(minAmt);
+      var copyBtn = $("depCopyBtn");
+      copyBtn.disabled = !cur.number;
+      copyBtn.style.opacity = cur.number ? "1" : ".5";
+    }else{
+      picker.style.display = "block";
+      detail.style.display = "none";
+      if(subEl) subEl.textContent = "পেমেন্ট মাধ্যম বেছে নিন (বিকাশ, নগদ বা রকেট)";
+    }
+  }
+
+  if(histEl){
+    if(!currentUser){
+      histEl.innerHTML = '<div style="text-align:center;color:var(--muted);font-size:12.5px;padding:10px">লগইন করে ডিপোজিট হিস্ট্রি দেখুন।</div>';
+    }else if(!myDepositRequests.length){
+      histEl.innerHTML = '<div style="text-align:center;color:var(--muted);font-size:12.5px;padding:10px">এখনো কোনো ডিপোজিট রিকোয়েস্ট পাঠাননি।</div>';
+    }else{
+      histEl.innerHTML = myDepositRequests.slice(0, 15).map(function(r){
+        var st = String(r.status || "pending").toLowerCase();
+        var stLabel = st === "approved" ? "✅ অনুমোদিত" : (st === "rejected" ? "❌ বাতিল" : "⏳ অপেক্ষমাণ");
+        var cls = st === "approved" ? "approved" : (st === "rejected" ? "rejected" : "pending");
+        var mKey = r.method && DEP_METHODS[r.method] ? r.method : "bKash";
+        var mBn = DEP_METHODS[mKey].bn;
+        return '<div class="dep-item">'+
+          '<div class="dep-item-top">'+
+            '<span class="dep-item-amt"><span class="dep-method-pill '+mKey+'">'+mBn+'</span>🪙 '+fmt(r.amount)+'৳</span>'+
+            '<span class="dep-status '+cls+'">'+stLabel+'</span>'+
+          '</div>'+
+          '<div class="dep-item-meta">'+escapeHtml(r.payType || "সেন্ড মানি")+' • TrxID: '+escapeHtml(r.trxId)+' • '+escapeHtml(r.senderNumber)+'</div>'+
+          '<div class="dep-item-meta">'+escapeHtml(r.timeText || "")+'</div>'+
+        '</div>';
+      }).join("");
+    }
+  }
+}
+
+function openDepositModal(){
+  closeAll();
+  if(!requireLogin(null)) return;
+  selectedDepMethod = null;
+  $("depErr").textContent = "";
+  if(!fbReady) loadLocalDeposits();
+  renderDepositUI();
+  $("depositModal").classList.add("show");
+  sndClick();
+}
+
+function closeDepositModal(){
+  $("depositModal").classList.remove("show");
+  $("depErr").textContent = "";
+}
+
+$("depClose").onclick = closeDepositModal;
+$("depositModal").addEventListener("click", function(e){
+  if(e.target === $("depositModal")) closeDepositModal();
+});
+$("depMethodPicker").addEventListener("click", function(e){
+  var btn = e.target.closest("[data-dep-method]");
+  if(!btn) return;
+  selectedDepMethod = btn.getAttribute("data-dep-method");
+  $("depErr").textContent = "";
+  renderDepositUI();
+  sndClick();
+});
+$("depBackBtn").onclick = function(){
+  selectedDepMethod = null;
+  $("depErr").textContent = "";
+  renderDepositUI();
+  sndClick();
+};
+$("depCopyBtn").onclick = function(){
+  var info = getMethodInfo(selectedDepMethod || "bKash");
+  copyText(info.number, info.meta.bn);
+};
+
+$("depositForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  if(!requireLogin(null)) return;
+  var errEl = $("depErr");
+  var btn = $("depSubmit");
+  errEl.textContent = "";
+
+  var cur = getMethodInfo(selectedDepMethod || "bKash");
+  var amt = Math.round(Number($("depAmount").value));
+  var senderNum = $("depSender").value.trim();
+  var trxId = $("depTrxId").value.trim();
+  var minAmt = paymentSettings.minDeposit || 100;
+
+  if(!cur.number){
+    errEl.textContent = "অ্যাডমিন এখনো " + cur.meta.bn + " নম্বর সেট করেননি। অন্য মাধ্যম বেছে নিন বা পরে চেষ্টা করুন।";
+    return;
+  }
+  if(isNaN(amt) || amt < minAmt){
+    errEl.textContent = "সর্বনিম্ন ডিপোজিট " + fmt(minAmt) + "৳ হতে হবে।";
+    return;
+  }
+  if(senderNum.length < 11){
+    errEl.textContent = "সঠিক " + cur.meta.bn + " নম্বর দিন (১১ ডিজিট)।";
+    return;
+  }
+  if(trxId.length < 5){
+    errEl.textContent = "সঠিক ট্রানজেকশন আইডি (TrxID) দিন।";
+    return;
+  }
+
+  var reqData = {
+    uid: currentUser.uid,
+    name: (userProfile && userProfile.name) || currentUser.displayName || currentUser.email,
+    email: currentUser.email || "",
+    method: cur.meta.key,
+    payType: cur.type,
+    toNumber: cur.number,
+    senderNumber: senderNum,
+    trxId: trxId,
+    amount: amt,
+    status: "pending",
+    timeText: new Date().toLocaleString("bn-BD"),
+    timeMs: Date.now()
+  };
+
+  btn.disabled = true;
+  btn.textContent = "পাঠানো হচ্ছে…";
+
+  if(fbReady && db){
+    reqData.createdAt = firebase.firestore.FieldValue.serverTimestamp();
+    db.collection("depositRequests").add(reqData).then(function(){
+      $("depositForm").reset();
+      sndWin();
+      toast("✅ ডিপোজিট রিকোয়েস্ট পাঠানো হয়েছে! অ্যাডমিন যাচাই করে অনুমোদন দেবেন।");
+    }).catch(function(err){
+      console.warn("Deposit error:", err);
+      errEl.textContent = "রিকোয়েস্ট পাঠানো যায়নি। আবার চেষ্টা করুন।";
+    }).finally(function(){
+      btn.disabled = false;
+      btn.textContent = "ডিপোজিট রিকোয়েস্ট পাঠান";
+    });
+  }else{
+    var all = store.get("depositRequests", []);
+    reqData._id = "DEP-" + Date.now();
+    all.unshift(reqData);
+    store.set("depositRequests", all.slice(0, 100));
+    loadLocalDeposits();
+    renderDepositUI();
+    $("depositForm").reset();
+    btn.disabled = false;
+    btn.textContent = "ডিপোজিট রিকোয়েস্ট পাঠান";
+    sndWin();
+    toast("✅ ডিপোজিট রিকোয়েস্ট পাঠানো হয়েছে! অ্যাডমিন যাচাই করে অনুমোদন দেবেন।");
+  }
+});
+
+/* ================= toast ================= */
+var toastTimer=null;
+function toast(msg){
+  var t=$("toast");
+  t.textContent=msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){t.classList.remove("show");},2600);
+}
+
+/* ================= sound ================= */
+var audioCtx=null;
+function beep(freq,dur,type,delay){
+  if(muted) return;
+  try{
+    if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==="suspended") audioCtx.resume();
+    var o=audioCtx.createOscillator(), g=audioCtx.createGain();
+    o.type=type||"sine";
+    o.frequency.value=freq;
+    var t=audioCtx.currentTime+(delay||0);
+    g.gain.setValueAtTime(.12,t);
+    g.gain.exponentialRampToValueAtTime(.001,t+dur);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(t); o.stop(t+dur);
+  }catch(e){}
+}
+function sndClick(){ beep(660,.07,"triangle"); }
+function sndWin(){ [523,659,784,1047].forEach(function(f,i){beep(f,.16,"triangle",i*.09);}); }
+function sndLose(){ beep(220,.25,"sawtooth"); beep(165,.3,"sawtooth",.12); }
+function sndCoin(){ beep(988,.08,"square"); beep(1319,.14,"square",.07); }
+function sndCash(){ [784,988,1175,1568].forEach(function(f,i){beep(f,.13,"square",i*.06);}); }
+function sndCrash(){ beep(420,.35,"sawtooth"); beep(210,.45,"sawtooth",.1); beep(105,.5,"triangle",.18); }
+function sndShoot(){ beep(920,.09,"square"); beep(520,.12,"sawtooth",.04); }
+function sndCatch(){ beep(660,.1,"triangle"); beep(880,.12,"triangle",.07); sndCoin(); }
+function sndPeg(){ beep(1150+Math.random()*500,.05,"sine"); }
+function sndDrop(){ beep(740,.08,"triangle"); beep(990,.1,"triangle",.06); }
+function sndReady(){ beep(659,.12,"triangle"); beep(988,.18,"triangle",.1); }
+function renderMute(){
+  var ic=muted?"🔇":"🔊";
+  var a=$("sheetMute"); if(a) a.textContent=ic;
+  var b=$("lobbyMute"); if(b) b.textContent=ic;
+  var c=$("aceMute"); if(c) c.textContent=ic;
+}
+function toggleMute(){
+  muted=!muted; store.set("muted",muted); renderMute();
+  if(typeof renderSoundBtn==="function") renderSoundBtn();
+  toast(muted?"🔇 শব্দ বন্ধ করা হয়েছে।":"🔊 শব্দ চালু করা হয়েছে।");
+  if(!muted) sndClick();
+}
+
+/* ================= data ================= */
+var CATS=[
+  {id:"hot",icon:"🔥",label:"সেরা"},{id:"slot",icon:"🎰",label:"স্লট"},
+  {id:"mini",icon:"🎲",label:"মিনি গেমস"},{id:"live",icon:"🎥",label:"লাইভ"},
+  {id:"fish",icon:"🐠",label:"মাছ ধরা"},{id:"sports",icon:"⚽",label:"খেলাধুলা"},
+  {id:"cards",icon:"🃏",label:"তাস"},
+  {id:"recent",icon:"🕐",label:"সাম্প্রতিক"},{id:"fav",icon:"⭐",label:"প্রিয়"}
+];
+function G(id,name,emo,engine,grad,sub){
+  return {id:id,name:name,emo:emo,engine:engine,grad:grad,sub:sub||""};
+}
+var SECTIONS=[
+  {id:"hot",title:"🔥 সেরা গেম",layout:"grid3",games:[
+    G("rocket","পাইলট রকেট","🚀","crash","linear-gradient(160deg,#1d4ed8,#0b2a5b)"),
+    G("goldslot","সোনার এস","👑","slot","linear-gradient(160deg,#f59e0b,#b45309)"),
+    G("wheel","ভাগ্য চাকা","🎡","wheel","linear-gradient(160deg,#db2777,#7e22ce)"),
+    G("diamond","হীরার খনি","💎","slot","linear-gradient(160deg,#0891b2,#164e63)"),
+    G("dice","লাকি ডাইস","🎲","dice","linear-gradient(160deg,#dc2626,#7f1d1d)"),
+    G("cardking","তাসের রাজা","🂡","hilo","linear-gradient(160deg,#065f46,#022c22)"),
+    G("shark","মাছ শিকারি","🦈","fish","linear-gradient(160deg,#0284c7,#0c2d48)"),
+    G("fruit","ফলের বাজার","🍒","slot","linear-gradient(160deg,#e11d48,#831843)"),
+    G("balloon","বেলুন ফ্লাইট","🎈","crash","linear-gradient(160deg,#ea580c,#9a3412)")
+  ]},
+  {id:"slot",title:"🎰 স্লট",layout:"grid2",games:[
+    G("slotdeluxe","সোনার এস ডিলাক্স","👑","slot","linear-gradient(150deg,#f59e0b,#92400e)","স্লট মেশিন"),
+    G("jungle","জঙ্গল স্লট","🦁","slot","linear-gradient(150deg,#16a34a,#14532d)","স্লট মেশিন"),
+    G("candy","মিষ্টি ক্যান্ডি","🍭","slot","linear-gradient(150deg,#ec4899,#9d174d)","স্লট মেশিন"),
+    G("pirate","সমুদ্রের ধন","🏴‍☠️","slot","linear-gradient(150deg,#0369a1,#082f49)","স্লট মেশিন")
+  ]},
+  {id:"mini",title:"🎲 মিনি গেমস",layout:"grid2",games:[
+    G("plinko","প্লিঙ্কো","🔵","plinko","linear-gradient(150deg,#4f46e5,#1e1b4b)","বল ফেলো, গুণ জেতো"),
+    G("ufo","রকেট রাইড","🛸","crash","linear-gradient(150deg,#7c3aed,#2e1065)","ক্র্যাশ গেম"),
+    G("coinwheel","কয়েন চাকা","🪙","wheel","linear-gradient(150deg,#d97706,#78350f)","ভাগ্যের চাকা"),
+    G("diceduo","ডাইস ডুয়েল","🎯","dice","linear-gradient(150deg,#0d9488,#042f2e)","ছোট না বড়"),
+    G("hilo","হাই-লো কার্ড","🃏","hilo","linear-gradient(150deg,#be123c,#4c0519)","বড় না ছোট")
+  ]},
+  {id:"live",title:"🎥 লাইভ",layout:"grid2",games:[
+    G("livewheel","লাইভ চাকা","🎡","wheel","linear-gradient(150deg,#c026d3,#581c87)","লাইভ স্টাইল"),
+    G("livecards","লাইভ তাস","♠️","hilo","linear-gradient(150deg,#334155,#020617)","লাইভ স্টাইল")
+  ]},
+  {id:"fish",title:"🐠 মাছ ধরা",layout:"grid2",games:[
+    G("deepsea","গভীর সমুদ্র","🐙","fish","linear-gradient(150deg,#0e7490,#083344)","মাছ ধরো, কয়েন জেতো"),
+    G("goldfish","সোনালি মাছ","🐠","fish","linear-gradient(150deg,#f97316,#7c2d12)","মাছ ধরো, কয়েন জেতো")
+  ]},
+  {id:"sports",title:"⚽ খেলাধুলা",layout:"grid2",games:[
+    G("cricket","ক্রিকেট ডাইস","🏏","dice","linear-gradient(150deg,#059669,#022c22)","ছোট না বড়"),
+    G("football","ফুটবল ডাইস","⚽","dice","linear-gradient(150deg,#2563eb,#172554)","ছোট না বড়")
+  ]},
+  {id:"cards",title:"🃏 তাস",layout:"grid2",games:[
+    G("poker","পোকার স্টাইল","♥️","hilo","linear-gradient(150deg,#b91c1c,#450a0a)","বড় না ছোট"),
+    G("queen","রাজা-রানি","👸","hilo","linear-gradient(150deg,#a21caf,#4a044e)","বড় না ছোট")
+  ]}
+];
+var ALL_GAMES={};
+SECTIONS.forEach(function(s){ s.games.forEach(function(g){ ALL_GAMES[g.id]=g; }); });
+
+function isGameDisabled(id){
+  return gameStatuses[id] && gameStatuses[id].enabled === false;
+}
+
+/* ================= render home ================= */
+function tileHTML(g){
+  var fav = favorites.indexOf(g.id)>-1;
+  var disabled = isGameDisabled(g.id);
+  var customImg = gameStatuses[g.id] && gameStatuses[g.id].image ? String(gameStatuses[g.id].image) : "";
+  var artHTML = customImg
+    ? '<span class="art has-img" style="background:'+g.grad+'"><img class="custom-thumb" src="'+customImg+'" alt="'+g.name+'" /></span>'
+    : '<span class="art" style="background:'+g.grad+'"><span class="emo">'+g.emo+'</span></span>';
+  return '<div style="position:relative">'+
+    '<button class="tile'+(disabled?' locked-game':'')+'" data-play="'+g.id+'" aria-label="'+g.name+' খেলো">'+
+    '<span class="hot-badge'+(disabled?' off':'')+'">'+(disabled?'বন্ধ':'HOT')+'</span>'+
+    artHTML+
+    '<span class="name" style="display:block">'+g.name+(g.sub?'<span class="sub" style="display:block">'+g.sub+'</span>':'')+'</span>'+
+    '</button>'+
+    '<button class="fav-btn'+(fav?' on':'')+'" data-fav="'+g.id+'" aria-label="প্রিয়তে রাখো">'+(fav?'★':'☆')+'</button>'+
+    '</div>';
+}
+function renderSections(){
+  var html="";
+  SECTIONS.forEach(function(s){
+    html+='<section id="sec-'+s.id+'"><div class="sec-head"><h2>'+s.title+'</h2>'+
+      '<button class="all" data-scroll="'+s.id+'">সব ›</button></div>'+
+      '<div class="'+s.layout+'">'+s.games.map(tileHTML).join("")+'</div></section>';
+  });
+  html+='<section id="sec-fav"><div class="sec-head"><h2>⭐ প্রিয় গেম</h2></div><div id="favGrid"></div></section>';
+  html+='<section id="sec-recent"><div class="sec-head"><h2>🕐 সাম্প্রতিক</h2></div><div id="recentGrid"></div></section>';
+  $("sections").innerHTML=html;
+  renderFavRecent();
+}
+function renderFavRecent(){
+  var fg=$("favGrid"), rg=$("recentGrid");
+  if(!fg) return;
+  var favGames=favorites.map(function(id){return ALL_GAMES[id];}).filter(Boolean);
+  fg.innerHTML = favGames.length ? '<div class="grid3">'+favGames.map(tileHTML).join("")+'</div>'
+    : '<div class="empty-hint">এখনো প্রিয় গেম নেই।<br>যেকোনো গেমের ☆ তারকায় চাপ দিলে এখানে আসবে।</div>';
+  var recGames=recent.map(function(id){return ALL_GAMES[id];}).filter(Boolean);
+  rg.innerHTML = recGames.length ? '<div class="grid3">'+recGames.map(tileHTML).join("")+'</div>'
+    : '<div class="empty-hint">এখনো কোনো গেম খেলোনি।<br>উপরে থেকে পছন্দের গেম বেছে খেলা শুরু করো!</div>';
+}
+function renderRail(){
+  $("rail").innerHTML=CATS.map(function(c,i){
+    return '<button data-cat="'+c.id+'" class="'+(i===0?'active':'')+'"><span class="ic">'+c.icon+'</span>'+c.label+'</button>';
+  }).join("");
+}
+function scrollToSec(id){
+  var el=$("sec-"+id);
+  if(el) el.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+var SLIDES=[
+  {cls:"s1",h:"প্রতিদিন ৫০০ কয়েন বোনাস!",p:"লগইন করে দৈনিক বোনাস সংগ্রহ করুন ও খেলুন।",cta:"বোনাস নাও",emo:"🪙",act:"bonus"},
+  {cls:"s2",h:"সোনার এস কার্ড স্লট!",p:"৩টা ⭐ স্ক্যাটার এলেই ১০টা বোনাস স্পিন, ধাপে ধাপে ×১০ পর্যন্ত!",cta:"কার্ড স্লট খেলো",emo:"🂡",act:"goldslot"},
+  {cls:"s3",h:"পাইলট রকেট উড়ছে!",p:"ক্র্যাশের আগেই ক্যাশ আউট করো, গুণ বাড়তেই থাকবে।",cta:"রকেটে ওঠো",emo:"🚀",act:"rocket"}
+];
+var slideIdx=0, slideTimer=null;
+function renderHero(){
+  $("slides").innerHTML=SLIDES.map(function(s,i){
+    return '<button class="slide '+s.cls+(i===0?' active':'')+'" data-slide="'+s.act+'"><h2>'+s.h+'</h2><p>'+s.p+'</p><span class="cta">'+s.cta+'</span><span class="big">'+s.emo+'</span></button>';
+  }).join("");
+  $("dots").innerHTML=SLIDES.map(function(_,i){
+    return '<button data-dot="'+i+'" class="'+(i===0?'on':'')+'" aria-label="স্লাইড '+(i+1)+'"><span></span></button>';
+  }).join("");
+  clearInterval(slideTimer);
+  slideTimer=setInterval(function(){ goSlide((slideIdx+1)%SLIDES.length); },3600);
+}
+function goSlide(i){
+  slideIdx=i;
+  var slides=$("slides").children;
+  for(var k=0;k<slides.length;k++) slides[k].classList.toggle("active",k===i);
+  var dots=$("dots").children;
+  for(var j=0;j<dots.length;j++) dots[j].classList.toggle("on",j===i);
+}
+
+var WINS=[
+  ["র***ম","পাইলট রকেট",45200,"🚀"],["স***ন","সোনার এস",38100,"👑"],
+  ["আ***ফ","ভাগ্য চাকা",27500,"🎡"],["ত***র","মাছ শিকারি",19800,"🦈"],
+  ["ন***ম","হীরার খনি",16400,"💎"],["হ***ন","লাকি ডাইস",12300,"🎲"],
+  ["ম***দ","তাসের রাজা",9800,"🂡"],["ক***র","বেলুন ফ্লাইট",8600,"🎈"]
+];
+function renderWins(){
+  $("wins").innerHTML=WINS.map(function(w){
+    return '<div class="win-card"><div class="emo">'+w[3]+'</div><div class="who">'+w[0]+'</div>'+
+      '<div class="amt">🪙 '+fmt(w[2])+'</div><div class="game">'+w[1]+'</div></div>';
+  }).join("");
+}
+
+/* ================= ticker ================= */
+var TICKER=[
+  "স্বাগতম সোনারকয়েন প্লে-তে! লগইন করে পছন্দের গেম খেলা শুরু করো।",
+  "পাইলট রকেটে ক্র্যাশের আগে ক্যাশ আউট করলেই জয়!",
+  "সোনার এসে জেতা কার্ড মিলিয়ে নতুন কার্ড পড়ে, ধাপ বাড়ে ×১ → ×২ → ×৩ → ×৫!",
+  "মাছ ধরায় সোনালি মাছ 🐠 আর হাঙর 🦈 ধরলেই বড় কয়েন!"
+];
+var tickIdx=0;
+setInterval(function(){
+  var m=$("tickerMsg");
+  m.classList.add("fade");
+  setTimeout(function(){
+    tickIdx=(tickIdx+1)%TICKER.length;
+    m.textContent=TICKER[tickIdx];
+    m.classList.remove("fade");
+  },360);
+},4200);
+
+/* ================= daily bonus ================= */
+function todayStr(){
+  var d=new Date();
+  return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
+}
+function bonusClaimedToday(){
+  if(userProfile && userProfile.lastBonusDate) return userProfile.lastBonusDate === todayStr();
+  return store.get("bonusDate","") === todayStr();
+}
+function renderBonus(){
+  var b=$("bonusBtn");
+  if(currentUser && bonusClaimedToday()){
+    b.disabled=true;
+    b.innerHTML="✅ আজকের বোনাস নেওয়া হয়েছে<small>আগামীকাল আবার "+fmt(dailyBonusAmount)+" কয়েন পাবে</small>";
+    $("giftDot").style.display="none";
+  }else{
+    b.disabled=false;
+    b.innerHTML="🎁 দৈনিক বোনাস<small>+"+fmt(dailyBonusAmount)+" কয়েন বোনাস</small>";
+    $("giftDot").style.display="";
+  }
+}
+function claimBonus(){
+  if(!requireLogin(null)) return;
+  if(bonusClaimedToday()){
+    toast("আজকের বোনাস আগেই নেওয়া হয়েছে। আগামীকাল আবার এসো! 🎁");
+    return;
+  }
+  store.set("bonusDate",todayStr());
+  balance+=dailyBonusAmount;
+  saveBalance();
+  if(fbReady && db && currentUser){
+    db.collection("users").doc(currentUser.uid).update({
+      lastBonusDate: todayStr()
+    }).catch(function(e){ console.warn(e); });
+  }
+  logPrizeEvent("🎁 দৈনিক বোনাস", 0, "দৈনিক বোনাস", dailyBonusAmount);
+  renderBonus();
+  sndWin();
+  toast("🎉 অভিনন্দন! "+fmt(dailyBonusAmount)+" কয়েন বোনাস যোগ হয়েছে।");
+}
+
+/* ================= drawer / sheet ================= */
+function openDrawer(){
+  var d=$("drawer");
+  d.classList.add("show");
+  d.removeAttribute("inert");
+  $("overlay").classList.add("show");
+  renderUserUI();
+}
+function closeAll(){
+  var d=$("drawer");
+  d.classList.remove("show");
+  d.setAttribute("inert","");
+  if(!busy){
+    var s=$("sheet");
+    s.classList.remove("show");
+    s.setAttribute("inert","");
+    cleanupGame();
+    $("overlay").classList.remove("show");
+  }else if(!$("sheet").classList.contains("show")){
+    $("overlay").classList.remove("show");
+  }
+  updateFloatDockVisibility();
+}
+function openSheet(){
+  var s=$("sheet");
+  s.classList.add("show");
+  s.removeAttribute("inert");
+  $("overlay").classList.add("show");
+  updateFloatDockVisibility();
+}
+
+/* ================= game framework ================= */
+var timers=[];
+function later(fn,ms){ var t=setTimeout(fn,ms); timers.push(t); return t; }
+function every(fn,ms){ var t=setInterval(fn,ms); timers.push(t); return t; }
+function cleanupGame(){
+  timers.forEach(function(t){ clearTimeout(t); clearInterval(t); });
+  timers=[];
+  busy=false;
+  if(typeof crashState!=="undefined"&&crashState){ crashState.alive=false; crashState=null; }
+  if(typeof fishState!=="undefined"&&fishState){ fishState.alive=false; fishState=null; }
+  if(typeof plinkoState!=="undefined"&&plinkoState){ plinkoState.alive=false; plinkoState.autoRisk=null; plinkoState=null; }
+  if(typeof aceState!=="undefined"&&aceState){ aceState.auto=false; aceState=null; }
+}
+function setResult(msg,cls){
+  var r=$("result");
+  r.textContent=msg||"";
+  r.className="result"+(cls?" "+cls:"");
+}
+function renderBetChips(){
+  var row=$("betRow");
+  row.innerHTML='<span class="lbl">বেট:</span>'+[10,50,100,500].map(function(v){
+    return '<button class="chip'+(bet===v?' on':'')+'" data-bet="'+v+'" '+(busy?'disabled':'')+'>🪙 '+v+'</button>';
+  }).join("");
+}
+function takeBet(){
+  if(balance<bet){
+    sndLose();
+    setResult("কয়েন কম আছে! বেট কমাও বা দৈনিক বোনাস সংগ্রহ করো।","lose");
+    renderBalance();
+    return false;
+  }
+  balance-=bet;
+  saveBalance();
+  return true;
+}
+function payOut(amount,msg){
+  amount=Math.round(amount);
+  if(amount>0){
+    balance+=amount; saveBalance();
+    var mRatio = bet > 0 ? (amount/bet).toFixed(2).replace(/\.00$/,"") + "x" : "জয়";
+    logPrizeEvent(currentGame ? currentGame.name : "গেম", bet, mRatio, amount);
+  }
+  if(amount>bet){
+    setResult(msg||("🎉 জিতেছো! +"+fmt(amount)+" কয়েন"),"win");
+    sndWin();
+    coinRain();
+  } else if(amount>0){
+    setResult(msg||("ফেরত পেলে "+fmt(amount)+" কয়েন"),"win");
+    sndCoin();
+  } else {
+    setResult(msg||"😢 এবার হলো না। আবার চেষ্টা করো!","lose");
+    sndLose();
+  }
+  renderBalance();
+}
+function coinRain(){
+  var stage=$("stage");
+  for(var i=0;i<14;i++){
+    var s=document.createElement("span");
+    s.className="coin-rain";
+    s.textContent="🪙";
+    s.style.left=(Math.random()*92)+"%";
+    s.style.animationDelay=(Math.random()*.5)+"s";
+    stage.appendChild(s);
+    (function(el){ setTimeout(function(){ el.remove(); },2200); })(s);
+  }
+}
+
+var LOBBY_RULES={
+  slot:"বাম থেকে ৩+ কলামে একই অক্ষর ও রঙের কার্ড মিললেই জয়। জেতা কার্ড পড়ে গিয়ে নতুন কার্ড আসবে, ধাপ বাড়বে ×1 → ×2 → ×3 → ×5।",
+  crash:"ওড়ার আগে বাজি ধরো, উড়ে যাওয়ার আগে ক্যাশ আউট করো। যত দেরি, গুণ তত বেশি — কিন্তু উড়ে গেলে সব হার!",
+  plinko:"বলটা পেগে ধাক্কা খেতে খেতে নিচের ঘরে পড়বে। ধারের ঘরে সবচেয়ে বেশি গুণ, মাঝখানে সবচেয়ে কম!",
+  fish:"মাছের গায়ে ট্যাপ করলেই কামান গুলি ছুড়বে। বড় পুরস্কারের প্রাণীটা ধরলে সবচেয়ে বেশি কয়েন!",
+  wheel:"চাকা ঘোরাও — উপরের চিহ্ন যেই ঘরে থামবে, বেটের সেই গুণ কয়েন জিতবে। সর্বোচ্চ ১০ গুণ!",
+  dice:"ডাইসে ছোট (১–৩) আসবে নাকি বড় (৪–৬) — ঠিক অনুমান করলেই ১.৯ গুণ জয়!",
+  hilo:"পরের কার্ডটা বড় হবে নাকি ছোট — ঠিক অনুমান করলেই ১.৯ গুণ জয়!"
+};
+var LOBBY_TIPS=[
+  "টিপস: প্রতিদিনের ৫০০ কয়েন বোনাস নিতে ভুলো না 🎁",
+  "টিপস: বেট বাড়ালে জয়ের অঙ্কও সেই অনুপাতে বাড়ে 🪙",
+  "টিপস: পছন্দের গেমে ☆ তারকা দিলে প্রিয় তালিকায় থাকবে ⭐"
+];
+
+var lobbyGame=null, lobbyTimer=null, tutoIdx=0;
+function closeLobby(){
+  clearInterval(lobbyTimer); lobbyTimer=null; lobbyGame=null;
+  var l=$("lobby"); l.classList.remove("show"); l.setAttribute("inert","");
+  updateFloatDockVisibility();
+}
+
+function openGame(id){
+  if(!requireLogin(id)) return;
+  if(isGameDisabled(id)){
+    toast("⛔ এই গেমটি বর্তমানে বন্ধ রাখা হয়েছে।");
+    return;
+  }
+  var g=ALL_GAMES[id];
+  if(!g) return;
+  cleanupGame();
+  currentGame=g; lobbyGame=g; tutoIdx=0;
+  sndClick();
+  renderMute();
+
+  var isAce=g.engine==="slot";
+  var stheme=isAce?SLOT_THEMES[g.id]:null;
+  var engineSub={crash:"ক্র্যাশ গেম",plinko:"মিনি গেম",wheel:"ভাগ্যের চাকা",dice:"ছোট না বড়",fish:"কামান-শুটার",hilo:"বড় না ছোট"};
+
+  var html=
+    '<div class="lobby-icon" style="background:'+g.grad+'">'+g.emo+'</div>'+
+    '<h2>'+g.name+'</h2>'+
+    '<div class="lobby-sub">'+(isAce?stheme.lobbySub:((g.sub?g.sub+" • ":"")+(engineSub[g.engine]||"কয়েন গেম")))+'</div>';
+
+  if(isAce){
+    var t1 = stheme.kind==="cards"
+      ? '<span class="tuto-card golden"><small>👑</small>K<small>♠</small></span>'
+      : '<span class="tuto-card golden">'+stheme.symRed[0]+'</span>';
+    var t3 = stheme.kind==="cards"
+      ? '<span class="tuto-card red">A<small>♥</small></span><span class="tuto-card red">A<small>♦</small></span><span class="tuto-card">K<small>♠</small></span>'
+      : '<span class="tuto-card">'+stheme.symRed[0]+'</span><span class="tuto-card">'+stheme.symRed[0]+'</span><span class="tuto-card">'+stheme.symBlack[1]+'</span>';
+    var stepsTxt=stheme.steps.map(function(m){return "×"+m;}).join(" → ");
+    var freeTxt=stheme.freeSteps.map(function(m){return "×"+m;}).join(" → ");
+    html+='<div class="tuto" id="tutoBox">'+
+      '<div class="tuto-slide on"><div class="tuto-cards">'+ t1 +
+        '<span style="align-self:center;font-size:24px">➡️</span>'+
+        '<span class="tuto-card wild">👑<br>WILD</span></div>'+
+        '<h3>সোনালি '+(stheme.kind==="cards"?"কার্ড":"সিম্বল")+' = WILD</h3><p>সোনালি '+(stheme.kind==="cards"?"কার্ড":"ফ্রেমের সিম্বল")+' জয়ের অংশ হলে পরের ধাপে WILD হয়ে যাবে — WILD সবকিছুর বদলে মেলে!</p></div>'+
+      '<div class="tuto-slide"><div class="tuto-cards">'+
+        '<span class="tuto-card scatter">⭐</span><span class="tuto-card scatter">⭐</span><span class="tuto-card scatter">⭐</span></div>'+
+        '<h3>৩ স্ক্যাটার = ১০ বোনাস স্পিন</h3><p>৩টা বা বেশি ⭐ স্ক্যাটার এলেই ১০টা বোনাস স্পিন, ধাপ '+freeTxt+'!</p></div>'+
+      '<div class="tuto-slide"><div class="tuto-cards">'+ t3 +'</div>'+
+        '<h3>ক্যাসকেডে গুণ বাড়ে</h3><p>জেতা '+(stheme.kind==="cards"?"কার্ড":"সিম্বল")+' মিলিয়ে গিয়ে নতুন পড়বে। প্রতিটা ধাপে মাল্টিপ্লায়ার বাড়বে '+stepsTxt+'!</p></div>'+
+      '<div class="tuto-nav"><button class="tuto-arrow" id="tutoPrev" aria-label="আগের">‹</button>'+
+        '<div class="tuto-dots" id="tutoDots"><span class="on"></span><span></span><span></span></div>'+
+        '<button class="tuto-arrow" id="tutoNext" aria-label="পরের">›</button></div></div>'+
+      '<div class="risk-row">ঝুঁকির মাত্রা: <span class="chili">'+
+        (stheme.chili>=1?"🌶️":"")+(stheme.chili>=2?"🌶️":"")+(stheme.chili>=3?"🌶️":"")+
+        '<span class="dim">'+(stheme.chili<1?"🌶️":"")+(stheme.chili<2?"🌶️":"")+(stheme.chili<3?"🌶️":"")+'</span></span> '+
+        (stheme.chili>=3?"বেশি":stheme.chili===2?"মাঝারি":"কম")+'</div>';
+  }else{
+    html+='<p class="lobby-rule">'+LOBBY_RULES[g.engine]+'</p>';
+  }
+
+  html+='<div class="lobby-progress" id="lobbyProgress">'+
+      '<div class="lobby-bar"><i id="lobbyBarFill"></i></div>'+
+      '<div class="lobby-pct" id="lobbyPct">লোড হচ্ছে… 0%</div></div>'+
+    '<div class="lobby-tip" id="lobbyTip">'+LOBBY_TIPS[Math.floor(Math.random()*LOBBY_TIPS.length)]+'</div>'+
+    (isAce?'<button class="lobby-continue" id="lobbyContinue">চালিয়ে যাও ➜</button>':'')+
+    '<button class="lobby-play" id="lobbyPlay">▶ PLAY</button>'+
+    '<div class="lobby-coins">🪙 ব্যালেন্স: <b>'+fmt(balance)+'</b> কয়েন</div>';
+
+  $("lobbyBody").innerHTML=html;
+  var l=$("lobby"); l.classList.add("show"); l.removeAttribute("inert"); l.scrollTop=0;
+  updateFloatDockVisibility();
+
+  if(isAce){
+    var showTuto=function(i){
+      tutoIdx=(i+3)%3;
+      var slides=document.querySelectorAll(".tuto-slide");
+      slides.forEach(function(s,k){ s.classList.toggle("on",k===tutoIdx); });
+      var dots=$("tutoDots").children;
+      for(var k=0;k<dots.length;k++) dots[k].classList.toggle("on",k===tutoIdx);
+    };
+    $("tutoPrev").onclick=function(){ sndClick(); showTuto(tutoIdx-1); };
+    $("tutoNext").onclick=function(){ sndClick(); showTuto(tutoIdx+1); };
+    var tx=null, box=$("tutoBox");
+    box.addEventListener("touchstart",function(e){ tx=e.touches[0].clientX; },{passive:true});
+    box.addEventListener("touchend",function(e){
+      if(tx===null) return;
+      var dx=e.changedTouches[0].clientX-tx; tx=null;
+      if(dx<-36) showTuto(tutoIdx+1);
+      else if(dx>36) showTuto(tutoIdx-1);
+    },{passive:true});
+    box.addEventListener("click",function(e){
+      if(e.target.closest(".tuto-arrow")) return;
+      showTuto(tutoIdx+1);
+    });
+  }
+
+  var pct=0, dur=1200+Math.random()*600, stepMs=60;
+  clearInterval(lobbyTimer);
+  lobbyTimer=setInterval(function(){
+    pct=Math.min(100,pct+(100/(dur/stepMs))*(0.6+Math.random()*0.9));
+    var fill=$("lobbyBarFill"), label=$("lobbyPct");
+    if(!fill){ clearInterval(lobbyTimer); return; }
+    fill.style.width=pct+"%";
+    label.textContent=pct>=100?"✅ লোড শেষ! প্রস্তুত তো?":"লোড হচ্ছে… "+Math.floor(pct)+"%";
+    if(pct>=100){
+      clearInterval(lobbyTimer); lobbyTimer=null; sndReady();
+      if(isAce) $("lobbyContinue").classList.add("show");
+      else $("lobbyPlay").classList.add("show");
+    }
+  },stepMs);
+
+  var playBtn=$("lobbyPlay");
+  playBtn.onclick=function(){ startGame(g); };
+  if(isAce){
+    $("lobbyContinue").onclick=function(){
+      sndClick();
+      $("lobbyContinue").classList.remove("show");
+      $("lobbyProgress").style.display="none";
+      $("lobbyTip").textContent="সব তৈরি! বড় কমলা PLAY বাটনে চাপ দিলেই "+g.name+" খুলবে "+g.emo;
+      playBtn.classList.add("show");
+      playBtn.scrollIntoView({behavior:"smooth",block:"center"});
+    };
+  }
+}
+
+function startGame(g){
+  closeLobby(); cleanupGame(); currentGame=g;
+  recent=[g.id].concat(recent.filter(function(x){return x!==g.id;})).slice(0,10);
+  store.set("recent",recent); renderFavRecent();
+  $("sheetTitle").textContent=g.emo+" "+g.name;
+  $("betRow").style.display="";
+  $("stage").style.padding="";
+  setResult(""); renderBetChips(); renderBalance(); renderMute();
+  ENGINES[g.engine].setup(g);
+  openSheet(); sndClick();
+}
+
+/* ================= per-game themes ================= */
+var SLOT_THEMES={
+  goldslot:{kind:"cards",icon:"👑",title:"সোনার এস",sub:"SONAR ACE",lobbySub:"SONAR ACE • কার্ড স্লট",chili:2,
+    steps:[1,2,3,5],freeSteps:[2,4,6,10],payScale:1,panelStyle:""},
+  slotdeluxe:{kind:"cards",icon:"👑",title:"সোনার এস ডিলাক্স",sub:"SONAR ACE DELUXE",lobbySub:"SONAR ACE DELUXE • কার্ড স্লট",chili:3,
+    steps:[1,2,3,5,10],freeSteps:[2,4,6,10,20],payScale:1.5,
+    panelStyle:"background:radial-gradient(120% 90% at 50% 0%,#5b21b6,#3b0764 55%,#1e0533);border-color:#ffd23f"},
+  diamond:{kind:"symbols",icon:"💎",title:"হীরার খনি",sub:"GEM MINE • রত্ন স্লট",lobbySub:"GEM MINE • রত্ন স্লট",chili:3,
+    steps:[1,2,3,5],freeSteps:[2,4,6,10],payScale:1.2,
+    panelStyle:"background:radial-gradient(120% 90% at 50% 0%,#155e75,#083344 55%,#04202e);border-color:#67e8f9",
+    symRed:["💎","✨","🔮","🟪","💜"],nameRed:["হীরা","ঝলক","স্ফটিক","বেগুনি রত্ন","অ্যামেথিস্ট"],
+    symBlack:["🔷","💠","🟦","🔹","🩵"],nameBlack:["নীল হীরা","রত্নফুল","নীলা","ছোট রত্ন","আকাশ রত্ন"]},
+  jungle:{kind:"symbols",icon:"🦁",title:"জঙ্গল স্লট",sub:"JUNGLE • জন্তু স্লট",lobbySub:"JUNGLE • জন্তু স্লট",chili:2,
+    steps:[1,2,3,5],freeSteps:[2,4,6,10],payScale:1,
+    panelStyle:"background:radial-gradient(120% 90% at 50% 0%,#166534,#14532d 55%,#052e16);border-color:#4ade80",
+    symRed:["🦁","🐯","🐵","🦜","🐸"],nameRed:["সিংহ","বাঘ","বানর","টিয়া","ব্যাঙ"],
+    symBlack:["🐘","🦓","🦒","🐆","🦩"],nameBlack:["হাতি","জেব্রা","জিরাফ","চিতা","ফ্ল্যামিঙ্গো"]},
+  candy:{kind:"symbols",icon:"🍭",title:"মিষ্টি ক্যান্ডি",sub:"CANDY • মিষ্টি স্লট",lobbySub:"CANDY • মিষ্টি স্লট",chili:1,
+    steps:[1,2,3,5],freeSteps:[2,4,6,10],payScale:0.9,
+    panelStyle:"background:radial-gradient(120% 90% at 50% 0%,#be185d,#831843 55%,#500724);border-color:#f9a8d4",
+    symRed:["🍭","🍬","🧁","🍩","🍓"],nameRed:["ললিপপ","ক্যান্ডি","কাপকেক","ডোনাট","স্ট্রবেরি"],
+    symBlack:["🍫","🍪","🍦","🍮","🍇"],nameBlack:["চকলেট","কুকি","আইসক্রিম","পুডিং","আঙুর"]},
+  fruit:{kind:"symbols",icon:"🍒",title:"ফলের বাজার",sub:"FRUIT • ফলের স্লট",lobbySub:"FRUIT • ফলের স্লট",chili:1,
+    steps:[1,2,3,5],freeSteps:[2,4,6,10],payScale:0.9,
+    panelStyle:"background:radial-gradient(120% 90% at 50% 0%,#9f1239,#881337 55%,#4c0519);border-color:#fda4af",
+    symRed:["🍒","🍓","🍎","🍉","🍑"],nameRed:["চেরি","স্ট্রবেরি","আপেল","তরমুজ","পিচ"],
+    symBlack:["🍇","🍍","🥭","🍌","🍐"],nameBlack:["আঙুর","আনারস","আম","কলা","নাশপাতি"]},
+  pirate:{kind:"symbols",icon:"🏴‍☠️",title:"সমুদ্রের ধন",sub:"PIRATE TREASURE • ধন স্লট",lobbySub:"PIRATE TREASURE • ধন স্লট",chili:3,
+    steps:[1,2,3,5],freeSteps:[2,4,6,10],payScale:1.3,
+    panelStyle:"background:radial-gradient(120% 90% at 50% 0%,#075985,#082f49 55%,#041e30);border-color:#fbbf24",
+    symRed:["🏴‍☠️","⚓","🗺️","🧭","🔱"],nameRed:["জলদস্যু পতাকা","নোঙর","ধনের মানচিত্র","কম্পাস","ত্রিশূল"],
+    symBlack:["💰","🪙","💎","🦜","⛵"],nameBlack:["ধনের থলি","সোনার কয়েন","হীরা","তোতা","জাহাজ"]}
+};
+
+var CRASH_THEMES={
+  rocket:{vehicle:"✈️",headIcon:"✈️",wrapStyle:"",skyStyle:"",skyCls:"",path:"#ff5d73",deco:"✦",
+    waitMsg:"বিমান ওড়ার অপেক্ষা…",crashMsg:"উড়ে গেল!",flyName:"বিমান"},
+  balloon:{vehicle:"🎈",headIcon:"🎈",
+    wrapStyle:"background:linear-gradient(180deg,#7c2d12,#9a3412 55%,#7c2d12);border-color:rgba(255,200,150,.5)",
+    skyStyle:"background:linear-gradient(180deg,#38bdf8,#bae6fd 55%,#fef3c7)",skyCls:" light",path:"#ea580c",deco:"☁️",
+    waitMsg:"বেলুন ওড়ার অপেক্ষা…",crashMsg:"বেলুন ফেটে গেল!",flyName:"বেলুন"},
+  ufo:{vehicle:"🛸",headIcon:"🛸",
+    wrapStyle:"background:linear-gradient(180deg,#1e0533,#2e1065 55%,#15032b);border-color:rgba(196,181,253,.5)",
+    skyStyle:"background:radial-gradient(120% 100% at 50% 110%,#4c1d95,#1e0533 60%,#0b0221)",skyCls:"",path:"#c084fc",deco:"✦",
+    waitMsg:"UFO ওড়ার অপেক্ষা…",crashMsg:"UFO পালিয়ে গেল!",flyName:"UFO"}
+};
+
+var WHEEL_THEMES={
+  wheel:{banner:"🎡 ভাগ্য চাকা",bannerSub:"রঙিন চাকা ঘোরাও — সর্বোচ্চ ১০ গুণ জয়!",hub:"🎡",btn:"🎡 চাকা ঘোরাও",
+    prizes:[0,2,0.5,5,1,0,3,10],weights:[22,14,18,6,16,22,9,3],
+    colors:["#334155","#059669","#2563eb","#db2777","#d97706","#334155","#7c3aed","#dc2626"],
+    bannerStyle:"background:linear-gradient(120deg,#831843,#7e22ce)",border:"#b45309",live:false},
+  coinwheel:{banner:"🪙 কয়েন চাকা",bannerSub:"সোনালি কয়েনের চাকা — সর্বোচ্চ ২০ গুণ জয়!",hub:"🪙",btn:"🪙 কয়েন চাকা ঘোরাও",
+    prizes:[0,1.5,0.5,3,1,0,5,20],weights:[22,16,18,10,16,22,5,2],
+    colors:["#78350f","#d97706","#92400e","#f59e0b","#b45309","#78350f","#eab308","#dc2626"],
+    bannerStyle:"background:linear-gradient(120deg,#78350f,#b45309)",border:"#ffd23f",live:false},
+  livewheel:{banner:"🎡 লাইভ চাকা",bannerSub:"লাইভ স্টুডিও থেকে সরাসরি — সর্বোচ্চ ১৫ গুণ জয়!",hub:"🎥",btn:"🎥 লাইভ চাকা ঘোরাও",
+    prizes:[0,2,1,4,0.5,0,6,15],weights:[22,14,16,8,16,22,6,3],
+    colors:["#3b0764","#c026d3","#7c3aed","#db2777","#9333ea","#3b0764","#e11d48","#f59e0b"],
+    bannerStyle:"background:linear-gradient(120deg,#581c87,#9d174d)",border:"#e879f9",live:true}
+};
+
+var FISH_THEMES={
+  shark:{title:"🦈 মাছ শিকারি",sub:"হাঙর ধরলেই ×25!",wrapStyle:"",pondStyle:"",deco:["🌿","🪸","🌿","🪨","🐚"],
+    jp:{mini:1200,minor:5600,major:24800,grand:98500},
+    types:[{emo:"🐟",mult:2,chance:0.75,w:46},{emo:"🐠",mult:8,chance:0.40,w:22,golden:true},
+      {emo:"🐢",mult:5,chance:0.50,w:12},{emo:"🦀",mult:12,chance:0.30,w:9},
+      {emo:"🐙",mult:15,chance:0.25,w:6},{emo:"🦈",mult:25,chance:0.18,w:5}],
+    startMsg:"মাছের গায়ে ট্যাপ করো — কামান গুলি ছুড়বে! 🦈 হাঙর ধরলে ×25!"},
+  deepsea:{title:"🐙 গভীর সমুদ্র",sub:"অক্টোপাস ধরলেই ×25!",deco:["🪸","🌑","🪸","🪨","🦪"],
+    wrapStyle:"background:linear-gradient(180deg,#312e81,#1e1b4b);border-color:rgba(165,180,252,.55)",
+    pondStyle:"background:linear-gradient(180deg,#1e3a8a,#172554 52%,#0b0620)",
+    jp:{mini:1800,minor:8200,major:36500,grand:142000},
+    types:[{emo:"🐟",mult:2,chance:0.75,w:46},{emo:"🦑",mult:8,chance:0.40,w:22},
+      {emo:"🐢",mult:5,chance:0.50,w:12},{emo:"🦀",mult:12,chance:0.30,w:9},
+      {emo:"🪼",mult:15,chance:0.25,w:6},{emo:"🐙",mult:25,chance:0.18,w:5}],
+    startMsg:"গভীর পানিতে ট্যাপ করো — কামান গুলি ছুড়বে! 🐙 অক্টোপাস ধরলে ×25!"},
+  goldfish:{title:"🐠 সোনালি মাছ",sub:"সোনালি মাছ ধরলেই ×25!",deco:["🌿","🪷","🌿","🐚","🪨"],
+    wrapStyle:"background:linear-gradient(180deg,#0f766e,#134e4a);border-color:rgba(253,224,71,.6)",
+    pondStyle:"background:linear-gradient(180deg,#14b8a6,#0f766e 52%,#083f3a)",
+    jp:{mini:900,minor:4300,major:19800,grand:76400},
+    types:[{emo:"🐟",mult:2,chance:0.75,w:46},{emo:"🦐",mult:8,chance:0.40,w:22},
+      {emo:"🐡",mult:5,chance:0.50,w:12},{emo:"🦀",mult:12,chance:0.30,w:9},
+      {emo:"🐢",mult:15,chance:0.25,w:6},{emo:"🐠",mult:25,chance:0.18,w:5,golden:true}],
+    startMsg:"সোনালি মাছের গায়ে ট্যাপ করো — কামান গুলি ছুড়বে! 🐠 সোনালি মাছ ধরলে ×25!"}
+};
+
+/* ================= engines ================= */
+var ENGINES={};
+
+/* ---- sonar ace card slot ---- */
+var aceState=null;
+var ACE_RANKS=["A","K","Q","J","10"];
+var ACE_WEIGHTS=[12,16,20,24,28];
+var ACE_PAY={A:[0.5,1,2],K:[0.4,0.8,1.5],Q:[0.3,0.6,1],J:[0.2,0.4,0.8],"10":[0.15,0.3,0.6]};
+var ACE_SUITS=[{s:"♠",red:false},{s:"♥",red:true},{s:"♦",red:true},{s:"♣",red:false}];
+var ACE_BETS=[10,50,100,500];
+
+function acePickRank(){
+  var total=0,i; for(i=0;i<ACE_WEIGHTS.length;i++) total+=ACE_WEIGHTS[i];
+  var r=Math.random()*total;
+  for(i=0;i<ACE_RANKS.length;i++){ if(r<ACE_WEIGHTS[i]) return ACE_RANKS[i]; r-=ACE_WEIGHTS[i]; }
+  return "10";
+}
+function aceNewCell(col,allowScatter){
+  if(allowScatter&&Math.random()<0.022) return {type:"scatter"};
+  var suit=ACE_SUITS[Math.floor(Math.random()*4)];
+  return {type:"rank",rank:acePickRank(),suit:suit.s,red:suit.red,golden:(col>=1&&col<=3&&Math.random()<0.10)};
+}
+function aceNewGrid(){
+  var grid=[],c,r;
+  for(c=0;c<5;c++){ grid.push([]); for(r=0;r<4;r++) grid[c].push(aceNewCell(c,true)); }
+  return grid;
+}
+function aceSym(st,rank,red){
+  var i=ACE_RANKS.indexOf(rank), th=st.theme;
+  return red?{emo:th.symRed[i],name:th.nameRed[i]}:{emo:th.symBlack[i],name:th.nameBlack[i]};
+}
+function aceCardHTML(st,cell,key,winSet,freshSet){
+  var cls="ace-card";
+  if(winSet&&winSet[key]) cls+=" win";
+  if(freshSet&&freshSet[key]) cls+=" fresh";
+  if(cell.type==="scatter") return '<div class="'+cls+' scatter"><div class="coin">⭐</div><div class="rk">SCATTER</div></div>';
+  if(cell.type==="wild") return '<div class="'+cls+' wild"><div style="font-size:20px">👑</div><div class="rk">WILD</div><div class="st">♠</div></div>';
+  if(cell.red) cls+=" red";
+  if(cell.golden) cls+=" golden";
+  if(st.theme.kind==="symbols"){
+    var sym=aceSym(st,cell.rank,cell.red);
+    return '<div class="'+cls+'">'+(cell.golden?'<div class="crown">👑</div>':'')+
+      '<div class="sym">'+sym.emo+'</div><div class="sym-name">'+sym.name+'</div></div>';
+  }
+  return '<div class="'+cls+'">'+
+    '<span class="corner">'+cell.rank+'<br>'+cell.suit+'</span>'+
+    (cell.golden?'<div class="crown">👑</div>':'')+
+    '<div class="rk">'+cell.rank+'</div><div class="st">'+cell.suit+'</div>'+
+    '<span class="corner b">'+cell.rank+'<br>'+cell.suit+'</span></div>';
+}
+function aceRender(st,winSet,freshSet){
+  var html="",r,c;
+  for(r=0;r<4;r++) for(c=0;c<5;c++) html+=aceCardHTML(st,st.grid[c][r],c+","+r,winSet,freshSet);
+  $("aceGrid").innerHTML=html;
+}
+function aceEvaluate(st){
+  var wins=[],winSet={},total=0;
+  ACE_RANKS.forEach(function(rank){
+    [true,false].forEach(function(red){
+      var counts=[],c,r;
+      for(c=0;c<5;c++){
+        var n=0;
+        for(r=0;r<4;r++){
+          var cell=st.grid[c][r];
+          if(cell.type==="wild"||(cell.type==="rank"&&cell.rank===rank&&cell.red===red)) n++;
+        }
+        counts.push(n);
+      }
+      var cols=0; while(cols<5&&counts[cols]>0) cols++;
+      if(cols>=3){
+        var ways=1; for(c=0;c<cols;c++) ways*=counts[c];
+        var amt=bet*ACE_PAY[rank][cols-3]*(st.theme.payScale||1)*ways;
+        total+=amt;
+        wins.push({rank:rank,red:red,cols:cols,ways:ways,amt:amt});
+        for(c=0;c<cols;c++) for(r=0;r<4;r++){
+          var cl=st.grid[c][r];
+          if(cl.type==="wild"||(cl.type==="rank"&&cl.rank===rank&&cl.red===red)) winSet[c+","+r]=true;
+        }
+      }
+    });
+  });
+  return {wins:wins,winSet:winSet,total:total};
+}
+function aceRefill(st,winSet){
+  var fresh={},c,r;
+  for(c=0;c<5;c++){
+    var survivors=[];
+    for(r=0;r<4;r++){
+      var cell=st.grid[c][r],key=c+","+r;
+      if(winSet[key]){
+        if(cell.type==="rank"&&cell.golden) survivors.push({type:"wild",became:true});
+      }else survivors.push(cell);
+    }
+    var need=4-survivors.length,col=[];
+    for(r=0;r<need;r++){ col.push(aceNewCell(c,false)); fresh[c+","+r]=true; }
+    st.grid[c]=col.concat(survivors);
+    for(r=0;r<4;r++) if(st.grid[c][r].became){ fresh[c+","+r]=true; delete st.grid[c][r].became; }
+  }
+  return fresh;
+}
+function aceSleep(st,ms){ return new Promise(function(res){ later(res,st.turbo?Math.max(60,ms*0.32):ms); }); }
+function aceUpdateUI(st){
+  var steps=st.freeLeft>0||st.inFree?st.theme.freeSteps:st.theme.steps;
+  $("aceSteps").innerHTML=steps.map(function(m,i){
+    return '<span class="ace-step'+(i===st.stepIdx?' on':'')+'">×'+m+'</span>';
+  }).join("");
+  $("aceWin").textContent=fmt(st.winShown);
+  $("aceBet").textContent=fmt(bet);
+  $("aceBal").textContent=fmt(balance);
+  $("aceBuyCost").textContent="🪙 "+fmt(bet*30);
+  var lock=busy||st.freeLeft>0||st.inFree;
+  $("aceBetMinus").disabled=lock||ACE_BETS.indexOf(bet)<=0;
+  $("aceBetPlus").disabled=lock||ACE_BETS.indexOf(bet)>=ACE_BETS.length-1;
+  $("aceBuy").disabled=lock;
+  var spin=$("aceSpin");
+  spin.disabled=busy;
+  spin.classList.toggle("spinning",busy);
+  spin.innerHTML=st.inFree?("বোনাস<small>বাকি "+st.freeLeft+"টা</small>"):("স্পিন<small>SPIN</small>");
+  $("aceAuto").classList.toggle("on",st.auto);
+  $("aceTurbo").classList.toggle("on",st.turbo);
+  var fb=$("aceFree");
+  if(st.inFree||st.freeLeft>0){
+    fb.className="ace-free show";
+    fb.textContent="🎁 বোনাস স্পিন চলছে — বাকি "+st.freeLeft+"টা • মোট জয় 🪙 "+fmt(st.freeTotalWin);
+  }else fb.className="ace-free";
+  $("aceMute").textContent=muted?"🔇":"🔊";
+}
+function aceAlive(st){ return aceState===st; }
+async function aceDoSpin(st,isFree){
+  if(!isFree&&!takeBet()){ st.auto=false; aceUpdateUI(st); return null; }
+  busy=true; renderBetChips();
+  st.winShown=0; st.stepIdx=0; st.grid=aceNewGrid();
+  var freshAll={},c,r; for(c=0;c<5;c++) for(r=0;r<4;r++) freshAll[c+","+r]=true;
+  aceRender(st,null,freshAll);
+  beep(520,.18,"triangle"); beep(392,.2,"triangle",.08); beep(300,.22,"triangle",.16);
+  setResult(isFree?"🎁 বোনাস স্পিন ঘুরছে…":(st.theme.kind==="cards"?"কার্ড পড়ছে… 🂡":"সিম্বল পড়ছে… "+st.theme.icon));
+  aceUpdateUI(st);
+  await aceSleep(st,560); if(!aceAlive(st)) return null;
+  var scatters=0;
+  st.grid.forEach(function(col){ col.forEach(function(cell){ if(cell.type==="scatter") scatters++; }); });
+  if(scatters>=2){ beep(880,.16,"square"); beep(1175,.22,"square",.12); }
+  var steps=isFree?st.theme.freeSteps:st.theme.steps;
+  var cascade=0,totalWin=0;
+  while(cascade<30){
+    var ev=aceEvaluate(st);
+    if(!ev.wins.length) break;
+    st.stepIdx=Math.min(cascade,steps.length-1);
+    var mult=steps[st.stepIdx];
+    var amt=Math.round(ev.total*mult);
+    totalWin+=amt; st.winShown=totalWin;
+    aceRender(st,ev.winSet,null);
+    var desc=ev.wins.map(function(w){
+      return (st.theme.kind==="symbols"
+        ? aceSym(st,w.rank,w.red).emo+" "+aceSym(st,w.rank,w.red).name
+        : w.rank+(w.red?" লাল":" কালো"))+" ×"+w.cols+" কলাম ("+w.ways+" উপায়)";
+    }).join(" + ");
+    setResult("🎉 "+desc+" • ধাপ ×"+mult+" = +"+fmt(amt)+" কয়েন","win");
+    [523,659,784].forEach(function(f,i){ beep(f+cascade*60,.15,"triangle",i*.08); });
+    sndCoin(); aceUpdateUI(st);
+    await aceSleep(st,820); if(!aceAlive(st)) return null;
+    var fresh=aceRefill(st,ev.winSet);
+    aceRender(st,null,fresh);
+    beep(240,.09,"sine"); beep(330,.08,"sine",.07);
+    aceUpdateUI(st);
+    await aceSleep(st,480); if(!aceAlive(st)) return null;
+    cascade++;
+  }
+  st.stepIdx=0;
+  if(totalWin>0){
+    balance+=totalWin; saveBalance();
+    logPrizeEvent(currentGame ? currentGame.name : "স্লট", bet, "ক্যাসকেড ("+(cascade)+" ধাপ)", totalWin);
+    if(totalWin>=bet*5) coinRain();
+    sndWin();
+  }
+  var awarded=0;
+  if(scatters>=3){
+    awarded=10; st.freeLeft+=10;
+    [659,784,988,1319,1568].forEach(function(f,i){ beep(f,.2,"square",i*.11); });
+    setResult("⭐⭐⭐ "+scatters+"টা স্ক্যাটার! ১০টা বোনাস স্পিন পেয়েছো! 🎁","win");
+    toast("🎁 ১০টা বোনাস স্পিন!");
+  }else if(totalWin>0){
+    setResult("🎉 মোট জয় +"+fmt(totalWin)+" কয়েন"+(cascade>1?" ("+cascade+" ধাপে)":""),"win");
+  }else{
+    setResult("😢 এবার মিললো না। আবার স্পিন করো!","lose");
+    if(!isFree) sndLose();
+  }
+  busy=false; renderBetChips(); aceUpdateUI(st); renderBalance();
+  return {totalWin:totalWin,awarded:awarded};
+}
+async function aceRunFree(st){
+  if(st.inFree) return;
+  st.inFree=true; st.freeTotalWin=st.freeTotalWin||0;
+  aceUpdateUI(st);
+  await aceSleep(st,700);
+  while(aceAlive(st)&&st.freeLeft>0){
+    st.freeLeft--; busy=true; aceUpdateUI(st);
+    var res=await aceDoSpin(st,true);
+    if(!aceAlive(st)) return;
+    if(res) st.freeTotalWin+=res.totalWin;
+    busy=true; aceUpdateUI(st);
+    await aceSleep(st,650);
+  }
+  if(!aceAlive(st)) return;
+  st.inFree=false; busy=false;
+  var ft=st.freeTotalWin; st.freeTotalWin=0;
+  setResult("🎁 বোনাস স্পিন শেষ! মোট জয় 🪙 "+fmt(ft)+" কয়েন","win");
+  if(ft>0){ sndWin(); coinRain(); }
+  renderBetChips(); aceUpdateUI(st); renderBalance();
+  if(st.auto) aceRunAuto(st);
+}
+async function aceRunAuto(st){
+  while(aceAlive(st)&&st.auto&&!st.inFree&&st.freeLeft===0){
+    if(balance<bet){
+      st.auto=false;
+      setResult("কয়েন কম আছে! অটো বন্ধ হলো।","lose");
+      aceUpdateUI(st); break;
+    }
+    busy=true; aceUpdateUI(st);
+    var res=await aceDoSpin(st,false);
+    if(!aceAlive(st)) return;
+    if(st.freeLeft>0){ aceRunFree(st); return; }
+    busy=true; aceUpdateUI(st);
+    await aceSleep(st,520); busy=false;
+  }
+  if(aceAlive(st)){ busy=false; renderBetChips(); aceUpdateUI(st); }
+}
+
+ENGINES.slot={
+  setup:function(g){
+    $("betRow").style.display="none";
+    $("stage").style.padding="10px 8px";
+    var th=SLOT_THEMES[g.id]||SLOT_THEMES.goldslot;
+    var st={grid:aceNewGrid(),auto:false,turbo:false,freeLeft:0,inFree:false,
+      freeTotalWin:0,winShown:0,stepIdx:0,theme:th};
+    aceState=st;
+    function payVal(rank,i){
+      var v=ACE_PAY[rank][i]*(th.payScale||1);
+      return "×"+(Math.round(v*100)/100);
+    }
+    var payRows;
+    if(th.kind==="cards"){
+      payRows=ACE_RANKS.map(function(rank){
+        var suit=rank==="A"||rank==="Q"?"♥":rank==="K"?"♠":rank==="J"?"♦":"♣";
+        var red=(suit==="♥"||suit==="♦");
+        return '<tr><td class="rk2" style="color:'+(red?'#ff8fa3':'#fff')+'">'+rank+' '+suit+'</td>'+
+          [0,1,2].map(function(i){ return '<td>'+payVal(rank,i)+'</td>'; }).join("")+'</tr>';
+      }).join("");
+    }else{
+      payRows=ACE_RANKS.map(function(rank,i){
+        return '<tr><td>'+th.symRed[i]+' '+th.nameRed[i]+'</td>'+
+          [0,1,2].map(function(k){ return '<td>'+payVal(rank,k)+'</td>'; }).join("")+'</tr>'+
+          '<tr><td>'+th.symBlack[i]+' '+th.nameBlack[i]+'</td>'+
+          [0,1,2].map(function(k){ return '<td>'+payVal(rank,k)+'</td>'; }).join("")+'</tr>';
+      }).join("");
+    }
+    var stepsTxt=th.steps.map(function(m){return "×"+m;}).join(" → ");
+    var freeTxt=th.freeSteps.map(function(m){return "×"+m;}).join(" → ");
+    var unit=th.kind==="cards"?"কার্ড":"সিম্বল";
+    $("stage").innerHTML=
+      '<div class="ace-panel"'+(th.panelStyle?' style="'+th.panelStyle+'"':"")+'>'+
+        '<div class="ace-top">'+
+          '<div class="ace-title">'+th.icon+' '+th.title+'<small>'+th.sub+'</small></div>'+
+          '<button class="ace-icon-btn" id="aceMute" aria-label="শব্দ চালু/বন্ধ">🔊</button>'+
+          '<button class="ace-icon-btn" id="aceInfoBtn" aria-label="নিয়ম ও পুরস্কার">ⓘ</button>'+
+          '<button class="ace-buy" id="aceBuy">🎁 বোনাস কিনুন<small id="aceBuyCost"></small></button>'+
+        '</div>'+
+        '<div class="ace-steps" id="aceSteps"></div>'+
+        '<div class="ace-free" id="aceFree"></div>'+
+        '<div class="ace-grid" id="aceGrid"></div>'+
+        '<div class="ace-hud">'+
+          '<div class="ace-box winbox"><div class="lb">WIN • জয়</div><div class="vl">🪙 <span id="aceWin">0</span></div></div>'+
+          '<div class="ace-box"><div class="lb">BET • বেট</div><div class="ace-bet-ctl">'+
+            '<button class="ace-pm" id="aceBetMinus" aria-label="বেট কমাও">−</button>'+
+            '<span class="vl">🪙 <span id="aceBet">50</span></span>'+
+            '<button class="ace-pm" id="aceBetPlus" aria-label="বেট বাড়াও">+</button>'+
+          '</div></div>'+
+        '</div>'+
+        '<div class="ace-controls">'+
+          '<div class="ace-side"><button class="ace-round" id="aceAuto" aria-label="অটো প্লে">▶</button>অটো</div>'+
+          '<button class="ace-spin" id="aceSpin">স্পিন<small>SPIN</small></button>'+
+          '<div class="ace-side"><button class="ace-round" id="aceTurbo" aria-label="টার্বো">⚡</button>টার্বো</div>'+
+        '</div>'+
+        '<div class="ace-bal">ব্যালেন্স: 🪙 <b id="aceBal">0</b> কয়েন</div>'+
+        '<div class="ace-info" id="aceInfo">'+
+          '<b>কীভাবে জিতবে?</b><br>'+(th.kind==="cards"
+            ? 'বাম থেকে ডানে পাশাপাশি অন্তত ৩ কলামে একই অক্ষর ও একই রঙের (লাল ♥♦ / কালো ♠♣) কার্ড থাকলেই জয়। '
+            : 'বাম থেকে ডানে পাশাপাশি অন্তত ৩ কলামে একই সিম্বল থাকলেই জয়। ')+
+          'জয়ের হিসাব = বেট × পুরস্কার × উপায় × ধাপ। জেতা '+unit+' মিলিয়ে গিয়ে উপর থেকে নতুন পড়বে, প্রতিটা ধাপে মাল্টিপ্লায়ার বাড়বে '+stepsTxt+'।<br>'+
+          '👑 <b>সোনালি '+(th.kind==="cards"?"কার্ড":"ফ্রেমের সিম্বল")+'</b> জয়ের অংশ হলে পরের ধাপে <b>WILD</b> হয়ে যাবে।<br>'+
+          '⭐ <b>স্ক্যাটার</b> ৩টা বা বেশি এলে ১০টা বোনাস স্পিন (ধাপ '+freeTxt+')।<br>'+
+          '🎁 <b>বোনাস কিনুন</b>: বেটের ৩০ গুণ কয়েনে সরাসরি ১০টা বোনাস স্পিন।'+
+          '<table><tr><th>'+unit+'</th><th>৩ কলাম</th><th>৪ কলাম</th><th>৫ কলাম</th></tr>'+payRows+'</table>'+
+        '</div>'+
+      '</div>';
+    $("controls").innerHTML="";
+    $("paytable").innerHTML=th.icon+" "+th.title+" • বাম থেকে ৩+ কলামে "+
+      (th.kind==="cards"?"একই অক্ষর ও রঙের কার্ড":"একই সিম্বল")+
+      " মিললেই জয় • ধাপ বাড়বে "+stepsTxt+" • ৩টা ⭐ স্ক্যাটারে ১০ বোনাস স্পিন • ⓘ চাপলে পুরো নিয়ম";
+    aceRender(st,null,null); aceUpdateUI(st);
+    $("aceSpin").onclick=async function(){
+      if(busy||st.inFree) return; sndClick();
+      await aceDoSpin(st,false);
+      if(aceAlive(st)&&st.freeLeft>0) aceRunFree(st);
+    };
+    $("aceAuto").onclick=function(){
+      sndClick(); st.auto=!st.auto; aceUpdateUI(st);
+      if(st.auto&&!busy&&!st.inFree) aceRunAuto(st);
+      else if(!st.auto) toast("⏸️ অটো বন্ধ করা হয়েছে।");
+    };
+    $("aceTurbo").onclick=function(){
+      st.turbo=!st.turbo; sndClick(); aceUpdateUI(st);
+      toast(st.turbo?"⚡ টার্বো চালু — দ্রুত খেলা!":"🐢 টার্বো বন্ধ।");
+    };
+    $("aceBetMinus").onclick=function(){ var i=ACE_BETS.indexOf(bet); if(i>0){ bet=ACE_BETS[i-1]; sndClick(); aceUpdateUI(st); } };
+    $("aceBetPlus").onclick=function(){ var i=ACE_BETS.indexOf(bet); if(i<ACE_BETS.length-1){ bet=ACE_BETS[i+1]; sndClick(); aceUpdateUI(st); } };
+    $("aceBuy").onclick=function(){
+      if(busy||st.inFree) return;
+      var cost=bet*30;
+      if(balance<cost){
+        sndLose();
+        setResult("বোনাস কিনতে 🪙 "+fmt(cost)+" কয়েন লাগবে, ব্যালেন্সে আছে 🪙 "+fmt(balance)+"। বেট কমাও।","lose");
+        return;
+      }
+      balance-=cost; saveBalance();
+      st.freeLeft+=10; st.freeTotalWin=0;
+      sndWin();
+      setResult("🎁 বোনাস কেনা হয়েছে! ১০টা বোনাস স্পিন শুরু হচ্ছে…","win");
+      aceUpdateUI(st); renderBalance();
+      aceRunFree(st);
+    };
+    $("aceInfoBtn").onclick=function(){ sndClick(); $("aceInfo").classList.toggle("show"); };
+    $("aceMute").onclick=function(){ toggleMute(); aceUpdateUI(st); };
+  }
+};
+
+/* ---- crash (aviator style, dual panels) ---- */
+var crashState=null;
+ENGINES.crash={
+  setup:function(g){
+    $("betRow").style.display="none";
+    $("stage").style.padding="10px 8px";
+    var th=CRASH_THEMES[g.id]||CRASH_THEMES.rocket;
+    var stars=""; for(var i=0;i<30;i++) stars+='<span class="star" style="left:'+(Math.random()*96)+'%;top:'+(Math.random()*72)+'%">'+th.deco+'</span>';
+    function panelHTML(n){
+      return '<div class="bet-panel" id="bp'+n+'">'+
+        '<div class="bp-tabs"><button id="bpTabM'+n+'" class="on">বাজি</button><button id="bpTabA'+n+'">স্বয়ংক্রিয়</button></div>'+
+        '<div class="amt-row"><button class="pm" id="bpMinus'+n+'" aria-label="কমাও">−</button>'+
+          '<input id="bpAmt'+n+'" type="number" inputmode="numeric" value="'+(n===1?50:100)+'" min="10" step="10" aria-label="বাজির পরিমাণ">'+
+          '<button class="pm" id="bpPlus'+n+'" aria-label="বাড়াও">+</button></div>'+
+        '<div class="bp-chips">'+[20,100,500,1000].map(function(v){ return '<button data-bpchip="'+n+':'+v+'">'+v+'</button>'; }).join("")+'</div>'+
+        '<div class="auto-row" id="bpAutoRow'+n+'"><span>অটো ক্যাশ আউট</span>'+
+          '<input id="bpAutoX'+n+'" type="number" inputmode="decimal" value="2.00" min="1.10" step="0.10" aria-label="অটো ক্যাশ আউট গুণ"><span>x</span></div>'+
+        '<button class="bp-btn" id="bpBtn'+n+'">বাজি ধরো</button></div>';
+    }
+    $("stage").innerHTML='<div class="crash-wrap"'+(th.wrapStyle?' style="'+th.wrapStyle+'"':"")+'>'+
+      '<div class="crash-head"><span>'+th.headIcon+'</span><span class="nm">'+g.name+'</span>'+
+        '<span class="vc">🪙 <span id="crashBal">'+fmt(balance)+'</span> কয়েন</span></div>'+
+      '<div class="hist-row" id="histRow"></div>'+
+      '<div class="sky2'+th.skyCls+'" id="sky2"'+(th.skyStyle?' style="'+th.skyStyle+'"':"")+'>'+stars+
+        '<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path id="flightPath" d="M4,94 Q40,90 55,55 T92,12" fill="none" stroke="'+th.path+'" stroke-width="1.6" stroke-dasharray="3 3" opacity="0"/></svg>'+
+        '<div class="sky-msg"><div class="sky-sub" id="skySub">পরের রাউন্ডের অপেক্ষা…</div>'+
+          '<div class="sky-mult" id="skyMult" style="display:none">1.00x</div>'+
+          '<div class="count-bar" id="countBar"><i id="countFill" style="width:100%"></i></div></div>'+
+        '<div class="plane waiting" id="plane">'+th.vehicle+'</div></div>'+
+      '<div class="bet-panels">'+panelHTML(1)+panelHTML(2)+'</div>'+
+      '<div class="crash-tabs"><button id="ctAll" class="on">সকল বাজি</button><button id="ctMine">আমার</button><button id="ctTop">শীর্ষ</button></div>'+
+      '<div class="bets-list" id="betsList"></div></div>';
+    $("controls").innerHTML="";
+    $("paytable").innerHTML=th.vehicle+" "+g.name+" • দুটো প্যানেলেই আলাদা বাজি ধরা যায়। ওড়ার সময় কমলা ক্যাশ আউট বাটনে চাপ দিলে বাজি × গুণ কয়েন জিতবে।";
+
+    var st={alive:true,phase:"waiting",mult:1,crashAt:2,count:5,tab:"all",
+      history:[1.24,2.27,5.61,1.08,3.42,12.75,1.86,2.04,7.19,1.53], mine:[],fake:[],
+      panels:[null,{n:1,auto:false,placed:0,cashed:false},{n:2,auto:false,placed:0,cashed:false}]};
+    crashState=st;
+    var FAKE_NAMES=["র***ম","স***ন","আ***ফ","ত***র","ন***ম","হ***ন","ম***দ","ক***র"];
+    function pillCls(v){ return v<2?"blue":v<5?"purple":"pink"; }
+    function renderHist(){
+      $("histRow").innerHTML=st.history.slice(-12).map(function(v){
+        return '<span class="hist-pill '+pillCls(v)+'">'+v.toFixed(2)+'x</span>';
+      }).join("")+'<span class="hist-ico" title="আগের রাউন্ড">🕐</span>';
+      var row=$("histRow"); row.scrollLeft=row.scrollWidth;
+    }
+    function genFake(){
+      st.fake=FAKE_NAMES.map(function(nm){
+        var betAmt=[20,50,100,200,500,1000][Math.floor(Math.random()*6)];
+        var cash=Math.random()<0.62?Math.round((1.1+Math.random()*4.5)*100)/100:0;
+        return {name:nm,bet:betAmt,cash:cash,win:cash?Math.round(betAmt*cash):0};
+      });
+    }
+    function renderList(){
+      var head='<div class="brow head"><span>খেলোয়াড়</span><span>বাজি</span><span>গুণ</span><span>জয়</span></div>';
+      var rows="";
+      if(st.tab==="mine"){
+        rows=st.mine.length?st.mine.slice(-10).reverse().map(function(m){
+          return '<div class="brow"><span>তুমি (প্যানেল '+m.panel+')</span><span>🪙'+fmt(m.bet)+'</span>'+
+            '<span>'+(m.cash?m.cash.toFixed(2)+'x':'—')+'</span>'+
+            '<span class="'+(m.win?'win-amt':'lose-amt')+'">'+(m.win?'+'+fmt(m.win):'-'+fmt(m.bet))+'</span></div>';
+        }).join(""):'<div class="brow"><span>এখনো বাজি ধরোনি</span></div>';
+      }else{
+        var list=st.fake.slice();
+        if(st.tab==="top") list.sort(function(a,b){return b.win-a.win;});
+        rows=list.map(function(f){
+          return '<div class="brow"><span>'+f.name+'</span><span>🪙'+fmt(f.bet)+'</span>'+
+            '<span>'+(f.cash?f.cash.toFixed(2)+'x':'—')+'</span>'+
+            '<span class="'+(f.win?'win-amt':'lose-amt')+'">'+(f.win?'+'+fmt(f.win):'—')+'</span></div>';
+        }).join("");
+      }
+      $("betsList").innerHTML=head+rows;
+    }
+    function amtOf(p){ var v=parseInt($("bpAmt"+p.n).value,10); return (isNaN(v)||v<10)?10:v; }
+    function syncBusy(){
+      busy=st.panels.some(function(p){ return p&&p.placed>0&&!p.cashed; });
+      var cb=$("crashBal"); if(cb) cb.textContent=fmt(balance);
+    }
+    function renderPanels(){
+      [1,2].forEach(function(n){
+        var p=st.panels[n], btn=$("bpBtn"+n);
+        $("bp"+n).classList.toggle("placed",p.placed>0&&!p.cashed);
+        $("bpTabM"+n).classList.toggle("on",!p.auto);
+        $("bpTabA"+n).classList.toggle("on",p.auto);
+        $("bpAutoRow"+n).classList.toggle("show",p.auto);
+        btn.className="bp-btn"; btn.disabled=false;
+        if(p.placed>0&&!p.cashed){
+          if(st.phase==="waiting"){ btn.classList.add("cancel"); btn.innerHTML="বাতিল করো<small>বাজি 🪙 "+fmt(p.placed)+" বসেছে</small>"; }
+          else if(st.phase==="flying"){ btn.classList.add("cash"); btn.innerHTML="ক্যাশ আউট<small>🪙 "+fmt(p.placed*st.mult)+" ("+st.mult.toFixed(2)+"x)</small>"; }
+          else { btn.disabled=true; btn.textContent="রাউন্ড শেষ…"; }
+        }else if(p.cashed){ btn.disabled=true; btn.innerHTML="✅ ক্যাশ আউট হয়েছে<small>পরের রাউন্ডের অপেক্ষা</small>"; }
+        else if(st.phase==="waiting"){ btn.innerHTML=(p.auto?"স্বয়ংক্রিয় বাজি চালু":"বাজি ধরো")+"<small>🪙 "+fmt(amtOf(p))+"</small>"; if(p.auto) btn.classList.add("cash"); }
+        else{ btn.disabled=true; btn.innerHTML="রাউন্ড চলছে…<small>পরের রাউন্ডে বাজি ধরো</small>"; }
+      });
+      syncBusy();
+    }
+    function placeBet(p,silent){
+      var amt=amtOf(p);
+      if(balance<amt){
+        if(!silent){ sndLose(); setResult("কয়েন কম আছে! প্যানেল "+p.n+"-এ বাজি 🪙 "+fmt(amt)+", ব্যালেন্স 🪙 "+fmt(balance)+"।","lose"); }
+        return false;
+      }
+      balance-=amt; saveBalance(); p.placed=amt; p.cashed=false; sndClick(); renderPanels();
+      if(!silent) setResult("✅ প্যানেল "+p.n+"-এ 🪙 "+fmt(amt)+" বাজি বসেছে। "+th.waitMsg);
+      return true;
+    }
+    function cashOut(p,auto){
+      if(p.placed<=0||p.cashed||st.phase!=="flying") return;
+      var win=Math.round(p.placed*st.mult); p.cashed=true;
+      balance+=win; saveBalance();
+      logPrizeEvent(g.name, p.placed, st.mult.toFixed(2)+"x", win);
+      st.mine.push({panel:p.n,bet:p.placed,cash:st.mult,win:win});
+      sndCash(); coinRain();
+      setResult("🎉 প্যানেল "+p.n+" ক্যাশ আউট"+(auto?" (অটো)":"")+"! "+st.mult.toFixed(2)+"x = +"+fmt(win)+" কয়েন","win");
+      renderPanels(); renderList();
+    }
+    function startWaiting(){
+      if(!st.alive) return;
+      st.phase="waiting"; st.mult=1; st.count=5;
+      st.panels.forEach(function(p){ if(p){ p.placed=0; p.cashed=false; } });
+      genFake(); renderList(); renderHist();
+      var plane=$("plane"); plane.textContent=th.vehicle; plane.className="plane waiting";
+      plane.style.left="4%"; plane.style.bottom="6%"; plane.style.transform=""; plane.style.opacity="1";
+      $("flightPath").setAttribute("opacity","0"); $("skyMult").style.display="none";
+      var sub=$("skySub"); sub.className="sky-sub"; sub.textContent="পরের রাউন্ডের অপেক্ষা… বাজি ধরো!";
+      $("countBar").style.display=""; renderPanels();
+      [1,2].forEach(function(n){ var p=st.panels[n]; if(p.auto&&p.placed===0) placeBet(p,true); });
+      var iv=every(function(){
+        if(!st.alive){ clearInterval(iv); return; }
+        st.count-=0.1;
+        var f=$("countFill"); if(f) f.style.width=Math.max(0,st.count/5*100)+"%";
+        var s=$("skySub"); if(s&&st.phase==="waiting") s.textContent="পরের রাউন্ড শুরু হতে "+Math.max(0,st.count).toFixed(1)+" সেকেন্ড…";
+        if(st.count<=0){ clearInterval(iv); startFlight(); }
+      },100);
+    }
+    function startFlight(){
+      if(!st.alive) return;
+      st.phase="flying"; st.mult=1;
+      var gCtrl=gameStatuses[g.id]||{};
+      var fixedX=Number(gCtrl.crashMultiplier);
+      if(fixedX>=1.01){
+        st.crashAt=Math.min(1000,Math.round(fixedX*100)/100);
+      }else{
+        var r=Math.random();
+        st.crashAt=Math.min(100,Math.max(1.01,Math.floor((0.97/(1-r))*100)/100));
+      }
+      var plane=$("plane"); plane.className="plane";
+      $("flightPath").setAttribute("opacity","0.85"); $("countBar").style.display="none";
+      $("skySub").textContent="";
+      var m=$("skyMult"); m.style.display=""; m.className="sky-mult"; m.textContent="1.00x";
+      beep(300,.35,"sawtooth"); beep(520,.3,"sawtooth",.12); renderPanels();
+      var iv=every(function(){
+        if(!st.alive){ clearInterval(iv); return; }
+        st.mult*=1.0115;
+        var mm=$("skyMult"); if(mm) mm.textContent=st.mult.toFixed(2)+"x";
+        var pr=Math.min(1,Math.log(st.mult)/Math.log(14));
+        var pl=$("plane");
+        if(pl){ pl.style.left=(4+pr*76)+"%"; pl.style.bottom=(6+pr*64)+"%"; pl.style.transform="rotate("+(-8-pr*30)+"deg)"; }
+        [1,2].forEach(function(n){
+          var p=st.panels[n];
+          if(p.auto&&p.placed>0&&!p.cashed){
+            var target=parseFloat($("bpAutoX"+n).value);
+            if(!isNaN(target)&&target>=1.1&&st.mult>=target) cashOut(p,true);
+          }
+        });
+        renderPanels();
+        if(st.mult>=st.crashAt){ clearInterval(iv); doCrash(); }
+      },80);
+    }
+    function doCrash(){
+      if(!st.alive) return;
+      st.phase="crashed";
+      var cp=st.crashAt; st.history.push(cp); renderHist();
+      $("plane").textContent="💥";
+      var m=$("skyMult"); m.textContent=cp.toFixed(2)+"x"; m.classList.add("crashed");
+      var sub=$("skySub"); sub.className="sky-sub red"; sub.textContent=th.crashMsg;
+      sndCrash();
+      var lost=[];
+      [1,2].forEach(function(n){
+        var p=st.panels[n];
+        if(p.placed>0&&!p.cashed){ st.mine.push({panel:n,bet:p.placed,cash:0,win:0}); lost.push("প্যানেল "+n+" 🪙"+fmt(p.placed)); }
+      });
+      if(lost.length) setResult("💥 "+th.flyName+" "+cp.toFixed(2)+"x-এ "+th.crashMsg+" হারালে: "+lost.join(", "),"lose");
+      else setResult("💥 "+th.flyName+" "+cp.toFixed(2)+"x-এ "+th.crashMsg+" পরের রাউন্ডে বাজি ধরো।");
+      renderPanels(); renderList(); renderBalance();
+      later(function(){
+        if(!st.alive) return;
+        var pl=$("plane"); if(pl) pl.style.opacity="0";
+        later(startWaiting,450);
+      },2600);
+    }
+    [1,2].forEach(function(n){
+      var p=st.panels[n];
+      $("bpTabM"+n).onclick=function(){ p.auto=false; sndClick(); renderPanels(); };
+      $("bpTabA"+n).onclick=function(){
+        p.auto=true; sndClick(); renderPanels();
+        if(st.phase==="waiting"&&p.placed===0) placeBet(p,true);
+      };
+      $("bpMinus"+n).onclick=function(){ var i=$("bpAmt"+n); i.value=Math.max(10,(parseInt(i.value,10)||10)-10); sndClick(); renderPanels(); };
+      $("bpPlus"+n).onclick=function(){ var i=$("bpAmt"+n); i.value=(parseInt(i.value,10)||10)+10; sndClick(); renderPanels(); };
+      $("bpAmt"+n).addEventListener("change",renderPanels);
+      $("bpBtn"+n).onclick=function(){
+        if(p.placed>0&&!p.cashed){
+          if(st.phase==="waiting"){
+            balance+=p.placed; saveBalance();
+            setResult("↩️ প্যানেল "+n+"-এর বাজি বাতিল, 🪙 "+fmt(p.placed)+" ফেরত পেলে।");
+            p.placed=0; if(p.auto){ p.auto=false; } sndClick(); renderPanels();
+          }else if(st.phase==="flying") cashOut(p,false);
+        }else if(st.phase==="waiting"&&!p.cashed){ placeBet(p,false); }
+      };
+    });
+    $("stage").addEventListener("click",function(e){
+      var chip=e.target.closest("[data-bpchip]"); if(!chip) return;
+      var parts=chip.getAttribute("data-bpchip").split(":");
+      $("bpAmt"+parts[0]).value=parts[1]; sndClick(); renderPanels();
+    });
+    [["ctAll","all"],["ctMine","mine"],["ctTop","top"]].forEach(function(pair){
+      $(pair[0]).onclick=function(){
+        st.tab=pair[1]; sndClick();
+        ["ctAll","ctMine","ctTop"].forEach(function(id){ $(id).classList.toggle("on",id===pair[0]); });
+        renderList();
+      };
+    });
+    st.refundAll=function(){
+      [1,2].forEach(function(n){
+        var p=st.panels[n];
+        if(p.placed>0&&!p.cashed){ balance+=p.placed; p.placed=0; }
+        p.auto=false;
+      });
+      saveBalance(); busy=false;
+    };
+    renderHist(); genFake(); renderList(); startWaiting();
+  }
+};
+
+/* ---- plinko ---- */
+var plinkoState=null;
+var PLINKO_TABLE={
+  8:{green:[5.6,2.1,1.1,1,0.5,1,1.1,2.1,5.6], blue:[13,3,1.3,0.7,0.4,0.7,1.3,3,13], red:[29,4,1.5,0.3,0.2,0.3,1.5,4,29]},
+  12:{green:[10,3,1.6,1.4,1.1,1,0.5,1,1.1,1.4,1.6,3,10], blue:[33,11,4,2,1.1,0.6,0.3,0.6,1.1,2,4,11,33], red:[60,15,5,2,0.8,0.4,0.2,0.4,0.8,2,5,15,60]},
+  16:{green:[16,9,2,1.4,1.4,1.2,1.1,1,0.5,1,1.1,1.2,1.4,1.4,2,9,16], blue:[110,41,10,5,3,1.5,1,0.5,0.3,0.5,1,1.5,3,5,10,41,110], red:[200,50,15,5,2,1,0.5,0.3,0.2,0.3,0.5,1,2,5,15,50,200]}
+};
+ENGINES.plinko={
+  setup:function(g){
+    $("betRow").style.display="none"; $("stage").style.padding="10px 8px";
+    var st={alive:true,rows:8,auto:false,autoRisk:null,autoIv:null,active:0,results:[]};
+    plinkoState=st;
+    $("stage").innerHTML='<div class="plinko-wrap">'+
+      '<div class="plinko-head"><span style="font-size:22px">🛸</span><span class="nm">'+g.name+'</span>'+
+        '<div class="rows-seg" id="rowsSeg">'+[8,12,16].map(function(r){ return '<button data-rows="'+r+'" class="'+(r===8?'on':'')+'">'+r+' সারি</button>'; }).join("")+'</div></div>'+
+      '<div class="plinko-results" id="plinkoResults"></div>'+
+      '<div class="board" id="plinkoBoard"></div>'+
+      '<div class="bucket-rows" id="bucketRows"></div>'+
+      '<div class="plinko-panel">'+
+        '<div class="bp-tabs" style="max-width:300px;margin:0 auto 10px">'+
+          '<button id="plTabM" class="on">ম্যানুয়াল</button><button id="plTabA">স্বয়ংক্রিয়</button></div>'+
+        '<div class="amt-row"><button class="pm" id="plMinus" aria-label="কমাও">−</button>'+
+          '<input id="plAmt" type="number" inputmode="numeric" value="50" min="10" step="10" aria-label="বাজির পরিমাণ">'+
+          '<button class="pm" id="plPlus" aria-label="বাড়াও">+</button></div>'+
+        '<div class="half-double"><button id="plHalf">½ অর্ধেক</button><button id="plDouble">2× দ্বিগুণ</button></div>'+
+        '<div class="bp-chips" style="grid-template-columns:repeat(4,1fr)">'+[20,100,500,1000].map(function(v){ return '<button data-plchip="'+v+'">'+v+'</button>'; }).join("")+'</div>'+
+        '<div class="drop-row">'+
+          '<button class="drop-btn green" data-risk="green">🟢 সবুজ<small>কম ঝুঁকি</small></button>'+
+          '<button class="drop-btn blue" data-risk="blue">🔵 নীল<small>মাঝারি ঝুঁকি</small></button>'+
+          '<button class="drop-btn red" data-risk="red">🔴 লাল<small>বেশি ঝুঁকি</small></button>'+
+        '</div></div></div>';
+    $("controls").innerHTML="";
+    $("paytable").innerHTML="সারি বেছে নাও (৮/১২/১৬), বাজি ঠিক করো, তারপর ঝুঁকির রঙের বাটনে বল ফেলো।";
+    function boardH(){ return st.rows===8?252:st.rows===12?322:392; }
+    function buildBoard(){
+      var board=$("plinkoBoard"), h=boardH(); board.style.height=h+"px";
+      var html='<div class="ufo">🛸</div>';
+      for(var r=0;r<st.rows;r++){
+        for(var k=0;k<=r;k++){
+          var x=50+(2*k-r)*50/(st.rows+1);
+          var y=(r+1)/(st.rows+1)*100;
+          html+='<span class="peg" data-peg="'+r+':'+k+'" style="left:'+x+'%;top:'+y+'%"></span>';
+        }
+      }
+      board.innerHTML=html;
+      $("bucketRows").innerHTML=["green","blue","red"].map(function(risk){
+        return '<div class="bucket-row '+risk+'">'+PLINKO_TABLE[st.rows][risk].map(function(m,i){
+          return '<span class="bucket" data-bucket="'+risk+':'+i+'" style="font-size:'+(st.rows===16?9:11)+'px">'+m+'x</span>';
+        }).join("")+'</div>';
+      }).join("");
+    }
+    function amt(){ var v=parseInt($("plAmt").value,10); return (isNaN(v)||v<10)?10:v; }
+    function renderResults(){
+      $("plinkoResults").innerHTML=st.results.slice(-8).map(function(r){ return '<span class="res-pill '+r.risk+'">'+r.mult+'x</span>'; }).join("");
+    }
+    function drop(risk){
+      if(!st.alive) return false;
+      var betAmt=amt();
+      if(balance<betAmt){
+        sndLose(); setResult("কয়েন কম আছে! বাজি 🪙 "+fmt(betAmt)+", ব্যালেন্স 🪙 "+fmt(balance)+"।","lose");
+        stopAuto(); return false;
+      }
+      balance-=betAmt; saveBalance(); st.active++; busy=true; sndDrop();
+      var board=$("plinkoBoard");
+      var ball=document.createElement("span"); ball.className="pball"; ball.style.left="50%"; ball.style.top="4%";
+      board.appendChild(ball);
+      var rights=0, step=0;
+      var iv=every(function(){
+        if(!st.alive){ clearInterval(iv); return; }
+        if(step<st.rows){
+          if(Math.random()<0.5) rights++;
+          var x=50+(2*rights-(step+1))*50/(st.rows+1);
+          var y=(step+1.5)/(st.rows+1)*100;
+          ball.style.left=x+"%"; ball.style.top=y+"%"; sndPeg();
+          var peg=board.querySelector('[data-peg="'+step+':'+Math.min(step,rights)+'"]');
+          if(peg){ peg.classList.add("hit"); setTimeout(function(){ peg.classList.remove("hit"); },240); }
+          step++;
+        }else{
+          clearInterval(iv); ball.style.top="99%";
+          var mult=PLINKO_TABLE[st.rows][risk][rights];
+          var win=Math.round(betAmt*mult);
+          later(function(){
+            ball.remove(); st.active--; if(st.active<=0){ st.active=0; busy=false; }
+            var bk=document.querySelector('[data-bucket="'+risk+':'+rights+'"]');
+            if(bk){ bk.classList.add("landed"); setTimeout(function(){ bk.classList.remove("landed"); },1400); }
+            st.results.push({risk:risk,mult:mult}); renderResults();
+            if(win>betAmt){ balance+=win; saveBalance(); logPrizeEvent(g.name, betAmt, mult+"x", win); sndWin(); coinRain(); setResult("🎉 বল পড়লো "+mult+"x ঘরে! +"+fmt(win)+" কয়েন","win"); }
+            else if(win>0){ balance+=win; saveBalance(); logPrizeEvent(g.name, betAmt, mult+"x", win); sndCoin(); setResult("বল পড়লো "+mult+"x ঘরে। ফেরত পেলে 🪙 "+fmt(win),"win"); }
+            else { sndLose(); setResult("😢 "+mult+"x ঘরে পড়লো। আবার ফেলো!","lose"); }
+            renderBalance();
+          },230);
+        }
+      },225);
+      return true;
+    }
+    function stopAuto(){
+      st.autoRisk=null;
+      if(st.autoIv){ clearInterval(st.autoIv); st.autoIv=null; }
+      document.querySelectorAll(".drop-btn").forEach(function(b){ b.classList.remove("auto-on"); });
+    }
+    $("rowsSeg").addEventListener("click",function(e){
+      var btn=e.target.closest("[data-rows]"); if(!btn) return;
+      if(st.active>0){ toast("বল পড়া শেষ হতে দাও, তারপর সারি বদলাও 🔵"); return; }
+      stopAuto(); st.rows=parseInt(btn.getAttribute("data-rows"),10);
+      document.querySelectorAll("#rowsSeg button").forEach(function(b){ b.classList.toggle("on",b===btn); });
+      sndClick(); buildBoard();
+    });
+    $("plTabM").onclick=function(){ st.auto=false; stopAuto(); sndClick(); $("plTabM").classList.add("on"); $("plTabA").classList.remove("on"); };
+    $("plTabA").onclick=function(){ st.auto=true; sndClick(); $("plTabA").classList.add("on"); $("plTabM").classList.remove("on"); };
+    $("plMinus").onclick=function(){ var i=$("plAmt"); i.value=Math.max(10,(parseInt(i.value,10)||10)-10); sndClick(); };
+    $("plPlus").onclick=function(){ var i=$("plAmt"); i.value=(parseInt(i.value,10)||10)+10; sndClick(); };
+    $("plHalf").onclick=function(){ var i=$("plAmt"); i.value=Math.max(10,Math.floor((parseInt(i.value,10)||10)/2)); sndClick(); };
+    $("plDouble").onclick=function(){ var i=$("plAmt"); i.value=(parseInt(i.value,10)||10)*2; sndClick(); };
+    $("stage").addEventListener("click",function(e){
+      var chip=e.target.closest("[data-plchip]"); if(chip){ $("plAmt").value=chip.getAttribute("data-plchip"); sndClick(); return; }
+      var db=e.target.closest("[data-risk]"); if(!db) return;
+      var risk=db.getAttribute("data-risk");
+      if(st.auto){
+        if(st.autoRisk===risk){ stopAuto(); return; }
+        stopAuto(); st.autoRisk=risk; db.classList.add("auto-on");
+        if(!drop(risk)){ stopAuto(); return; }
+        st.autoIv=every(function(){ if(!st.alive||st.autoRisk!==risk) return; drop(risk); },850);
+      }else drop(risk);
+    });
+    st.stopAuto=stopAuto; buildBoard(); renderResults();
+  }
+};
+
+/* ---- wheel ---- */
+var wheelRot=0;
+ENGINES.wheel={
+  setup:function(g){
+    var th=WHEEL_THEMES[g.id]||WHEEL_THEMES.wheel;
+    var prizes=th.prizes, maxPrize=Math.max.apply(null,prizes);
+    var viewers=900+Math.floor(Math.random()*900);
+    var grad="conic-gradient(from -22.5deg,"+th.colors.map(function(c,i){ return c+" "+(i*45)+"deg "+((i+1)*45)+"deg"; }).join(",")+")";
+    var labels=prizes.map(function(p,i){ return '<span class="seg" style="transform:rotate('+(i*45)+'deg)">'+(p===0?"০":p)+"x</span>"; }).join("");
+    $("stage").innerHTML=
+      '<div class="theme-banner" style="'+th.bannerStyle+'">'+
+        (th.live?'<span class="live-badge">🔴 LIVE</span> ':"")+th.banner+
+        '<small>'+th.bannerSub+(th.live?' • 👁️ <span id="liveViewers">'+fmt(viewers)+'</span> জন দেখছে':"")+'</small></div>'+
+      (th.live?'<div id="liveHost" style="font-weight:800;color:#fbcfe8;margin-bottom:10px">🎙️ উপস্থাপক: স্বাগতম লাইভ চাকায়!</div>':"")+
+      '<div class="wheel-wrap"><div class="pointer">▼</div>'+
+        '<div class="wheel" id="wheel" style="background:'+grad+';border-color:'+th.border+'">'+labels+
+        '<div class="hub">'+th.hub+'</div></div></div>';
+    $("controls").innerHTML='<button class="big-btn" id="wheelBtn">'+th.btn+'</button>';
+    $("paytable").innerHTML=th.banner+" • চাকা থামলে উপরের ▼ চিহ্ন যেই ঘরে থাকবে, বেটের সেই গুণ কয়েন পাবে। সর্বোচ্চ "+maxPrize+" গুণ!";
+    $("wheelBtn").onclick=function(){
+      if(busy||!takeBet()) return;
+      busy=true; renderBetChips(); $("wheelBtn").disabled=true;
+      setResult(g.name+" ঘুরছে… "+th.hub);
+      if(th.live){
+        var h=$("liveHost"); if(h) h.textContent="🎙️ উপস্থাপক: চাকা ঘুরছে… 👀";
+        var v=$("liveViewers"); if(v){ viewers+=Math.floor(Math.random()*120); v.textContent=fmt(viewers); }
+      }
+      var weights=th.weights, total=weights.reduce(function(a,b){return a+b;},0);
+      var roll=Math.random()*total, idx=0;
+      while(roll>weights[idx]){ roll-=weights[idx]; idx++; }
+      var center=idx*45, jitter=(Math.random()*24-12);
+      var target=wheelRot + 360*5 + ((360-center+jitter-wheelRot)%360+360)%360;
+      wheelRot=target;
+      var w=$("wheel");
+      w.style.transition="transform 4.2s cubic-bezier(.12,.8,.16,1)";
+      w.style.transform="rotate("+target+"deg)";
+      var ticks=0, tiv=every(function(){ beep(700,.04,"square"); if(++ticks>26) clearInterval(tiv); },150);
+      later(function(){
+        busy=false; renderBetChips(); $("wheelBtn").disabled=false;
+        var prize=prizes[idx];
+        if(th.live){ var h2=$("liveHost"); if(h2) h2.textContent=prize>0?"🎙️ উপস্থাপক: অভিনন্দন! "+prize+"x ঘরে থামলো! 🎉":"🎙️ উপস্থাপক: আহা, ০x! আবার ঘোরাও!"; }
+        if(prize>0) payOut(bet*prize,"🎉 "+g.name+" থামলো "+prize+"x ঘরে! +"+fmt(bet*prize)+" কয়েন");
+        else payOut(0,"😢 ০x ঘরে থামলো। আবার ঘোরাও!");
+      },4350);
+    };
+  }
+};
+
+/* ---- dice ---- */
+var diceChoice="big";
+var DICE_PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+function diceHTML(v,cls){
+  var s='<span class="dice-box'+(cls?" "+cls:"")+'">';
+  for(var i=0;i<9;i++) s+='<i class="'+(DICE_PIPS[v].indexOf(i)>-1?'on':'')+(v===1&&i===4?' red':'')+'"></i>';
+  return s+'</span>';
+}
+ENGINES.dice={
+  setup:function(g){
+    var TH={
+      dice:{banner:"🎲 লাকি ডাইস",sub:"ভাগ্যের ডাইস — ছোট নাকি বড়?",style:"background:linear-gradient(120deg,#7f1d1d,#b91c1c)",
+        cls:"",prompt:"ছোট (১–৩) নাকি বড় (৪–৬)?",small:"🔻 ছোট (১–৩)",big:"🔺 বড় (৪–৬)",btn:"🎲 ডাইস ছোড়ো",score:null},
+      diceduo:{banner:"🎯 ডাইস ডুয়েল",sub:"তুমি বনাম ভাগ্য — কে জিতবে এই রাউন্ডে?",style:"background:linear-gradient(120deg,#042f2e,#0d9488)",
+        cls:"duel",prompt:"ডুয়েলে তোমার চাল: ছোট (১–৩) নাকি বড় (৪–৬)?",small:"🔻 ছোট (১–৩)",big:"🔺 বড় (৪–৬)",btn:"🎯 ডুয়েলের ডাইস ছোড়ো",score:"duel"},
+      cricket:{banner:"🏏 ক্রিকেট ডাইস",sub:"স্কোরবোর্ড: ছোট রান (১–৩) নাকি বড় শট (৪–৬)?",style:"background:linear-gradient(120deg,#052e16,#059669)",
+        cls:"cricket",prompt:"ব্যাটিংয়ে নামো: ছোট রান (১–৩) নাকি বড় শট (৪–৬)?",small:"🔻 ছোট রান (১–৩)",big:"🔺 বড় শট (৪–৬)",btn:"🏏 শট খেলো",score:"cricket"},
+      football:{banner:"⚽ ফুটবল ডাইস",sub:"গোলের শট: হালকা শট (১–৩) নাকি জোরালো শট (৪–৬)?",style:"background:linear-gradient(120deg,#172554,#2563eb)",
+        cls:"football",prompt:"পেনাল্টি শট: হালকা (১–৩) নাকি জোরালো (৪–৬)?",small:"🔻 হালকা শট (১–৩)",big:"🔺 জোরালো শট (৪–৬)",btn:"⚽ শট নাও",score:"football"}
+    };
+    var th=TH[g.id]||TH.dice;
+    var wins=0,losses=0,runs=0;
+    function scoreHTML(){
+      if(th.score==="cricket") return '<div class="scoreboard"><span>🏏 মোট রান: '+runs+'</span><span>জয় '+wins+' • হার '+losses+'</span></div>';
+      if(th.score==="football") return '<div class="scoreboard"><span>⚽ তুমি '+wins+' : '+losses+' গোলকিপার</span></div>';
+      if(th.score==="duel") return '<div class="scoreboard"><span>🎯 তুমি '+wins+' : '+losses+' ভাগ্য</span></div>';
+      return "";
+    }
+    $("stage").innerHTML=
+      '<div class="theme-banner" style="'+th.style+'">'+th.banner+'<small>'+th.sub+'</small></div>'+
+      '<div class="dice-face" id="diceFace">'+g.emo+'</div>'+
+      '<div style="color:var(--muted);font-size:15px">'+th.prompt+'</div>'+
+      '<div id="diceScore">'+scoreHTML()+'</div>';
+    $("controls").innerHTML=
+      '<div class="choice-row"><button class="choice" id="pickSmall">'+th.small+'</button>'+
+      '<button class="choice on" id="pickBig">'+th.big+'</button></div>'+
+      '<button class="big-btn" id="diceBtn">'+th.btn+'</button>';
+    $("paytable").innerHTML=th.banner+" • ঠিক অনুমান করলে বেটের ১.৯ গুণ কয়েন জিতবে।";
+    function pick(c){
+      diceChoice=c; sndClick();
+      $("pickSmall").classList.toggle("on",c==="small");
+      $("pickBig").classList.toggle("on",c==="big");
+    }
+    $("pickSmall").onclick=function(){ pick("small"); };
+    $("pickBig").onclick=function(){ pick("big"); };
+    $("diceBtn").onclick=function(){
+      if(busy||!takeBet()) return;
+      busy=true; renderBetChips(); $("diceBtn").disabled=true;
+      setResult(g.name+" চলছে… "+g.emo);
+      var n=0, iv=every(function(){
+        $("diceFace").innerHTML=diceHTML(1+Math.floor(Math.random()*6),th.cls);
+        beep(500+Math.random()*400,.05,"square");
+        if(++n>11){
+          clearInterval(iv);
+          var val=1+Math.floor(Math.random()*6);
+          $("diceFace").innerHTML=diceHTML(val,th.cls);
+          busy=false; renderBetChips(); $("diceBtn").disabled=false;
+          var isBig=val>=4, win=(diceChoice==="big")===isBig;
+          if(win) wins++; else losses++;
+          if(th.score==="cricket"&&win) runs+=val;
+          var sc=$("diceScore"); if(sc) sc.innerHTML=scoreHTML();
+          var shout="";
+          if(th.score==="cricket") shout=val===6?" ছক্কা! 🏏":val===4?" চার! 🏏":"";
+          if(th.score==="football") shout=win?" গোওওল! ⚽":" সেভ হয়ে গেল! 🧤";
+          if(th.score==="duel") shout=win?" ডুয়েলে তুমি এগিয়ে! 🎯":" ভাগ্য এই রাউন্ড নিলো!";
+          if(win) payOut(bet*1.9,"🎉 এসেছে "+val+" ("+(isBig?"বড়":"ছোট")+')!'+shout+" +"+fmt(bet*1.9)+" কয়েন");
+          else payOut(0,"😢 এসেছে "+val+" ("+(isBig?"বড়":"ছোট")+')।'+shout+" এবার হলো না!");
+        }
+      },85);
+    };
+  }
+};
+
+/* ---- fishing shooter ---- */
+var fishState=null;
+ENGINES.fish={
+  setup:function(g){
+    $("betRow").style.display="none"; $("stage").style.padding="10px 8px";
+    var th=FISH_THEMES[g.id]||FISH_THEMES.shark;
+    var SHOT_COSTS=[10,20,50,100,200];
+    var st={alive:true,shotIdx:1,auto:false,lock:false,lockedEl:null,types:th.types,
+      jp:{mini:th.jp.mini,minor:th.jp.minor,major:th.jp.major,grand:th.jp.grand},
+      fakes:[{name:"র***ম",av:"🧑",bal:45200},{name:"স***ন",av:"👩",bal:28100},{name:"আ***ফ",av:"🧔",bal:61700}]};
+    fishState=st;
+    function corner(cls,av,name,balId,bal,me){
+      return '<div class="corner-player '+cls+(me?' me':'')+'"><span class="av">'+av+'</span>'+
+        '<span>'+name+'<br><span class="bal2">🪙 <span id="'+balId+'">'+fmt(bal)+'</span></span></span></div>';
+    }
+    $("stage").innerHTML='<div class="fish-wrap"'+(th.wrapStyle?' style="'+th.wrapStyle+'"':"")+'>'+
+      '<div class="fish-title">'+th.title+'<small>'+th.sub+'</small></div>'+
+      '<div class="jackpots">'+
+        '<div class="jp"><div class="lb">MINI</div><div class="vl" id="jpMini"></div></div>'+
+        '<div class="jp"><div class="lb">MINOR</div><div class="vl" id="jpMinor"></div></div>'+
+        '<div class="jp"><div class="lb">MAJOR</div><div class="vl" id="jpMajor"></div></div>'+
+        '<div class="jp"><div class="lb">GRAND</div><div class="vl" id="jpGrand"></div></div></div>'+
+      '<div class="pond2" id="pond2"'+(th.pondStyle?' style="'+th.pondStyle+'"':"")+'>'+
+        '<span class="weed" style="left:4%">'+th.deco[0]+'</span><span class="weed" style="left:38%">'+th.deco[1]+'</span>'+
+        '<span class="weed" style="right:5%">'+th.deco[2]+'</span><span class="rock" style="left:24%">'+th.deco[3]+'</span>'+
+        '<span class="rock" style="right:22%">'+th.deco[4]+'</span>'+
+        corner("tl",st.fakes[0].av,st.fakes[0].name,"fakeBal0",st.fakes[0].bal)+
+        corner("tr",st.fakes[1].av,st.fakes[1].name,"fakeBal1",st.fakes[1].bal)+
+        corner("bl",st.fakes[2].av,st.fakes[2].name,"fakeBal2",st.fakes[2].bal)+
+        corner("br","😎","তুমি","myFishBal",balance,true)+
+        '<div class="cannon-zone"><div class="cannon"><div class="barrel" id="barrel"></div>'+
+        '<div class="base">🎯</div></div><div class="your-pos">তোমার জায়গা</div></div>'+
+      '</div>'+
+      '<div class="fish-controls">'+
+        '<div class="shot-ctl"><button id="shotMinus" aria-label="গুলির দাম কমাও">−</button>'+
+          '<span>প্রতি গুলি 🪙 <span id="shotCost">20</span></span>'+
+          '<button id="shotPlus" aria-label="গুলির দাম বাড়াও">+</button></div>'+
+        '<button class="fish-toggle" id="fishAuto">🤖 AUTO MODE</button>'+
+        '<button class="fish-toggle" id="fishLock">🎯 টার্গেট লক</button>'+
+      '</div></div>';
+    $("controls").innerHTML="";
+    $("paytable").innerHTML=th.title+" • প্রাণীর গায়ে ট্যাপ করলেই কামান গুলি ছুড়বে।";
+    function shotCost(){ return SHOT_COSTS[st.shotIdx]; }
+    function renderJP(){
+      $("jpMini").textContent=fmt(st.jp.mini); $("jpMinor").textContent=fmt(st.jp.minor);
+      $("jpMajor").textContent=fmt(st.jp.major); $("jpGrand").textContent=fmt(st.jp.grand);
+      var mb=$("myFishBal"); if(mb) mb.textContent=fmt(balance);
+    }
+    function pickType(){
+      var total=0,i; for(i=0;i<st.types.length;i++) total+=st.types[i].w;
+      var r=Math.random()*total;
+      for(i=0;i<st.types.length;i++){ if(r<st.types[i].w) return st.types[i]; r-=st.types[i].w; }
+      return st.types[0];
+    }
+    function spawn(){
+      if(!st.alive) return; var pond=$("pond2"); if(!pond||pond.querySelectorAll(".fish2").length>=9) return;
+      var type=pickType();
+      var f=document.createElement("button");
+      f.className="fish2"+(type.golden?" golden":"");
+      f.innerHTML=type.emo+'<span class="mult-tag">×'+type.mult+'</span>';
+      f._type=type;
+      var fromLeft=Math.random()<0.5, top=13+Math.random()*52;
+      f.style.top=top+"%"; f.style.left=fromLeft?"-64px":"calc(100% + 4px)";
+      pond.appendChild(f);
+      var dist=pond.clientWidth+140, dur=(type.mult>=15?5200:type.mult>=8?6800:8200)+Math.random()*2600;
+      var anim=f.animate(
+        [{transform:(fromLeft?"":"scaleX(-1) ")+"translateX(0) translateY(0)"},
+         {transform:(fromLeft?"":"scaleX(-1) ")+"translateX("+((fromLeft?1:-1)*dist*0.5)+"px) translateY("+(Math.random()*26-13)+"px)",offset:0.5},
+         {transform:(fromLeft?"":"scaleX(-1) ")+"translateX("+((fromLeft?1:-1)*dist)+"px) translateY(0)"}],
+        {duration:dur,easing:"linear"}
+      );
+      f._anim=anim; anim.onfinish=function(){ if(st.lockedEl===f) st.lockedEl=null; f.remove(); };
+      f.onclick=function(e){ e.stopPropagation(); shootAt(f); };
+    }
+    function shootAt(fishEl,point){
+      if(!st.alive) return;
+      var cost=shotCost();
+      if(balance<cost){
+        sndLose(); setResult("কয়েন কম আছে! প্রতি গুলি 🪙 "+cost+", ব্যালেন্স 🪙 "+fmt(balance)+"।","lose");
+        st.auto=false; st.lock=false; $("fishAuto").classList.remove("on"); $("fishLock").classList.remove("on");
+        return;
+      }
+      balance-=cost; saveBalance(); renderJP();
+      var pond=$("pond2"), pr=pond.getBoundingClientRect();
+      var cx=pr.width/2, cy=pr.height-44, tx, ty;
+      if(fishEl&&fishEl.isConnected){ var fr=fishEl.getBoundingClientRect(); tx=fr.left-pr.left+fr.width/2; ty=fr.top-pr.top+fr.height/2; }
+      else if(point){ tx=point.x; ty=point.y; } else return;
+      $("barrel").style.transform="rotate("+(Math.atan2(tx-cx,-(ty-cy))*180/Math.PI)+"deg)";
+      sndShoot();
+      var bullet=document.createElement("span"); bullet.className="bullet"; bullet.style.left=cx+"px"; bullet.style.top=cy+"px";
+      pond.appendChild(bullet);
+      var dist=Math.hypot(tx-cx,ty-cy);
+      var anim=bullet.animate([{transform:"translate(-50%,-50%)"},{transform:"translate("+(tx-cx-6)+"px,"+(ty-cy-6)+"px)"}],{duration:Math.max(120,dist*0.55),easing:"ease-out"});
+      anim.onfinish=function(){
+        bullet.remove(); if(!st.alive||!fishEl||!fishEl.isConnected) return;
+        var type=fishEl._type;
+        if(Math.random()<type.chance){
+          var prize=cost*type.mult; balance+=prize; saveBalance(); logPrizeEvent(g.name, cost, type.emo+" ×"+type.mult, prize); renderJP(); sndCatch();
+          var fr2=fishEl.getBoundingClientRect();
+          var pop=document.createElement("span"); pop.className="catch-pop"; pop.textContent="+"+fmt(prize)+" 🪙";
+          pop.style.left=(fr2.left-pr.left)+"px"; pop.style.top=(fr2.top-pr.top-10)+"px"; pond.appendChild(pop);
+          setTimeout(function(){ pop.remove(); },1000);
+          setResult("🎣 "+type.emo+" ধরেছো! ×"+type.mult+" = +"+fmt(prize)+" কয়েন","win");
+          if(type.mult>=12) coinRain();
+          if(st.lockedEl===fishEl) st.lockedEl=null;
+          if(fishEl._anim) fishEl._anim.cancel(); fishEl.remove();
+        }else{ beep(300,.09,"sine"); }
+      };
+    }
+    function biggestFish(){
+      var pond=$("pond2"); if(!pond) return null;
+      var best=null,bestMult=-1;
+      pond.querySelectorAll(".fish2").forEach(function(f){ if(f._type&&f._type.mult>bestMult){ bestMult=f._type.mult; best=f; } });
+      return best;
+    }
+    $("pond2").addEventListener("click",function(e){
+      if(e.target.closest(".fish2")||e.target.closest(".corner-player")||e.target.closest(".cannon-zone")) return;
+      var pr=$("pond2").getBoundingClientRect();
+      shootAt(null,{x:e.clientX-pr.left,y:e.clientY-pr.top});
+    });
+    $("shotMinus").onclick=function(){ if(st.shotIdx>0){ st.shotIdx--; sndClick(); $("shotCost").textContent=shotCost(); } };
+    $("shotPlus").onclick=function(){ if(st.shotIdx<SHOT_COSTS.length-1){ st.shotIdx++; sndClick(); $("shotCost").textContent=shotCost(); } };
+    $("fishAuto").onclick=function(){ st.auto=!st.auto; sndClick(); $("fishAuto").classList.toggle("on",st.auto); };
+    $("fishLock").onclick=function(){
+      st.lock=!st.lock; sndClick(); $("fishLock").classList.toggle("on",st.lock);
+      if(!st.lock&&st.lockedEl){ st.lockedEl.classList.remove("locked"); st.lockedEl=null; }
+    };
+    spawn(); spawn(); spawn(); spawn(); spawn(); spawn();
+    every(spawn,750);
+    every(function(){
+      if(!st.alive) return;
+      if(st.auto){ var pond=$("pond2"); if(pond){ var fs=pond.querySelectorAll(".fish2"); if(fs.length) shootAt(fs[Math.floor(Math.random()*fs.length)]); } }
+      if(st.lock){ if(!st.lockedEl||!st.lockedEl.isConnected){ st.lockedEl=biggestFish(); if(st.lockedEl) st.lockedEl.classList.add("locked"); } if(st.lockedEl) shootAt(st.lockedEl); }
+    },620);
+    every(function(){
+      if(!st.alive) return;
+      st.jp.mini+=Math.floor(Math.random()*14); st.jp.minor+=Math.floor(Math.random()*40);
+      st.jp.major+=Math.floor(Math.random()*130); st.jp.grand+=Math.floor(Math.random()*420);
+      st.fakes.forEach(function(f,i){ f.bal=Math.max(800,f.bal+Math.floor(Math.random()*900-380)); var el=$("fakeBal"+i); if(el) el.textContent=fmt(f.bal); });
+      renderJP();
+    },1600);
+    renderJP(); setResult(th.startMsg);
+  }
+};
+
+/* ---- hi-lo cards ---- */
+var RANKS=["2","3","4","5","6","7","8","9","10","J","Q","K","A"];
+var SUITS=["♠️","♥️","♦️","♣️"];
+function drawCard(){ var v=2+Math.floor(Math.random()*13); return {v:v,rank:RANKS[v-2],suit:SUITS[Math.floor(Math.random()*4)]}; }
+function cardHTML(c,cls){
+  var red=(c.suit==="♥️"||c.suit==="♦️");
+  return '<div class="playing-card'+(red?' red':'')+(cls?" "+cls:"")+'" id="playCard"><div class="rank">'+c.rank+'</div><div class="suit">'+c.suit+'</div></div>';
+}
+ENGINES.hilo={
+  setup:function(g){
+    var TH={
+      cardking:{banner:"👑 তাসের রাজা",sub:"রাজার সবুজ টেবিলে বসো — পরের কার্ড বড় না ছোট?",style:"background:linear-gradient(120deg,#022c22,#065f46)",
+        cls:"royal",deco:"👑 🂡 👑",prompt:"রাজার টেবিলে পরের কার্ডটা বড় হবে, নাকি ছোট?",live:false},
+      hilo:{banner:"🃏 হাই-লো কার্ড",sub:"সোজা হিসাব: বড় হবে, নাকি ছোট হবে?",style:"background:linear-gradient(120deg,#4c0519,#be123c)",
+        cls:"hilocard",deco:"🔻 🃏 🔺",prompt:"পরের কার্ডটা এর চেয়ে বড় হবে, নাকি ছোট?",live:false},
+      livecards:{banner:"♠️ লাইভ তাস",sub:"লাইভ স্টুডিওর টেবিল থেকে সরাসরি!",style:"background:linear-gradient(120deg,#020617,#334155)",
+        cls:"livecard",deco:"🎥 ♠️ 🎙️",prompt:"লাইভে পরের কার্ডটা বড় হবে, নাকি ছোট?",live:true},
+      poker:{banner:"♥️ পোকার স্টাইল",sub:"পোকার টেবিলের উত্তেজনা, বড়-ছোটের সহজ নিয়মে",style:"background:linear-gradient(120deg,#450a0a,#b91c1c)",
+        cls:"pokercard",deco:"🔴 🔵 🪙 🟢",prompt:"পোকার টেবিলে পরের কার্ডটা বড় হবে, নাকি ছোট?",live:false},
+      queen:{banner:"👸 রাজা-রানি",sub:"রাজদরবারের তাস — রানির সামনে অনুমান করো!",style:"background:linear-gradient(120deg,#4a044e,#a21caf)",
+        cls:"queencard",deco:"👑 👸 👑",prompt:"দরবারে পরের কার্ডটা বড় হবে, নাকি ছোট?",live:false}
+    };
+    var th=TH[g.id]||TH.hilo, viewers=700+Math.floor(Math.random()*800), cur=drawCard();
+    $("stage").innerHTML=
+      '<div class="theme-banner" style="'+th.style+'">'+
+        (th.live?'<span class="live-badge">🔴 LIVE</span> ':"")+th.banner+
+        '<small>'+th.sub+(th.live?' • 👁️ <span id="liveCardViewers">'+fmt(viewers)+'</span> জন দেখছে':"")+'</small></div>'+
+      '<div style="font-size:24px;margin-bottom:6px">'+th.deco+'</div>'+
+      (th.live?'<div id="liveCardHost" style="font-weight:800;color:#e2e8f0;margin-bottom:8px">🎙️ উপস্থাপক: লাইভ তাসে স্বাগতম!</div>':"")+
+      '<div id="cardWrap">'+cardHTML(cur,th.cls)+'</div>'+
+      '<div style="color:var(--muted);font-size:15px;margin-top:8px">'+th.prompt+'</div>';
+    $("controls").innerHTML=
+      '<div class="choice-row"><button class="choice" id="guessLow">🔻 ছোট হবে</button>'+
+      '<button class="choice" id="guessHigh">🔺 বড় হবে</button></div>';
+    $("paytable").innerHTML=th.banner+" • ঠিক অনুমান করলে বেটের ১.৯ গুণ কয়েন।";
+    function guess(high){
+      if(busy||!takeBet()) return;
+      busy=true; renderBetChips(); $("guessLow").disabled=true; $("guessHigh").disabled=true;
+      setResult(g.name+"-এ কার্ড উল্টাচ্ছে… 🃏");
+      later(function(){
+        var next=drawCard(); $("cardWrap").innerHTML=cardHTML(next,th.cls);
+        if(th.live){
+          var hh=$("liveCardHost"); if(hh) hh.textContent="🎙️ উপস্থাপক: কার্ড উল্টালো — "+cur.rank+" থেকে "+next.rank+"!";
+          var vv=$("liveCardViewers"); if(vv){ viewers+=Math.floor(Math.random()*90); vv.textContent=fmt(viewers); }
+        }
+        $("playCard").classList.add("flip");
+        busy=false; renderBetChips(); $("guessLow").disabled=false; $("guessHigh").disabled=false;
+        if(next.v===cur.v) payOut(bet,"🤝 একই কার্ড ("+next.rank+")! বেট ফেরত পেলে।");
+        else if((next.v>cur.v)===high) payOut(bet*1.9,"🎉 ঠিক! "+cur.rank+" → "+next.rank+"। +"+fmt(bet*1.9)+" কয়েন");
+        else payOut(0,"😢 "+cur.rank+" → "+next.rank+"। এবার হলো না!");
+        cur=next;
+      },480);
+    }
+    $("guessHigh").onclick=function(){ guess(true); };
+    $("guessLow").onclick=function(){ guess(false); };
+  }
+};
+
+/* ================= events ================= */
+document.addEventListener("click",function(e){
+  var play=e.target.closest("[data-play]");
+  var fav=e.target.closest("[data-fav]");
+  var cat=e.target.closest("[data-cat]");
+  var scroll=e.target.closest("[data-scroll]");
+  var chip=e.target.closest("[data-bet]");
+  var slide=e.target.closest("[data-slide]");
+  var dot=e.target.closest("[data-dot]");
+  if(fav){
+    var id=fav.getAttribute("data-fav");
+    var i=favorites.indexOf(id);
+    if(i>-1){ favorites.splice(i,1); toast("প্রিয় থেকে সরানো হয়েছে।"); }
+    else { favorites.unshift(id); toast("⭐ "+ALL_GAMES[id].name+" প্রিয়তে যোগ হয়েছে!"); sndCoin(); }
+    store.set("favorites",favorites); renderSections(); return;
+  }
+  if(play){ openGame(play.getAttribute("data-play")); return; }
+  if(cat){
+    var cid=cat.getAttribute("data-cat");
+    document.querySelectorAll("#rail button").forEach(function(b){ b.classList.toggle("active",b===cat); });
+    sndClick(); scrollToSec(cid); return;
+  }
+  if(scroll){ sndClick(); scrollToSec(scroll.getAttribute("data-scroll")); return; }
+  if(chip&&!busy){ bet=parseInt(chip.getAttribute("data-bet"),10); renderBetChips(); sndClick(); return; }
+  if(dot){ goSlide(parseInt(dot.getAttribute("data-dot"),10)); return; }
+  if(slide){
+    var act=slide.getAttribute("data-slide");
+    if(act==="bonus") claimBonus();
+    else openGame(act);
+  }
+});
+
+$("bonusBtn").onclick=claimBonus;
+$("giftBtn").onclick=function(){ sndClick(); claimBonus(); };
+$("mailBtn").onclick=function(){ toast("✉️ নতুন বার্তা: প্রতিদিন বোনাস নিতে ভুলো না! 🎁"); sndClick(); };
+$("menuBtn").onclick=function(){ openDrawer(); sndClick(); };
+$("drawerClose").onclick=closeAll;
+$("drawerClose2").onclick=closeAll;
+$("overlay").onclick=closeAll;
+$("stripAuthBtn").onclick=function(){
+  if(currentUser) openDrawer();
+  else openAuthModal("login", null);
+};
+$("drawerAuth").onclick=function(){ closeAll(); openAuthModal("login", null); };
+$("drawerDeposit").onclick=openDepositModal;
+$("drawerLogout").onclick=function(){
+  if(fbReady && auth){
+    auth.signOut().then(function(){
+      closeAll();
+      toast("👋 লগআউট সম্পন্ন হয়েছে।");
+    });
+  }else{
+    currentUser = null;
+    userProfile = null;
+    balance = 0;
+    myDepositRequests = [];
+    store.set("localUserEmail", "");
+    closeAll();
+    renderUserUI();
+    toast("👋 লগআউট সম্পন্ন হয়েছে।");
+  }
+};
+$("sheetClose").onclick=function(){
+  if(busy&&crashState&&crashState.phase==="waiting"&&crashState.refundAll){
+    crashState.refundAll(); toast("↩️ অপেক্ষার বাজি ফেরত দিয়ে বন্ধ করা হলো।"); closeAll(); return;
+  }
+  if(busy&&crashState){ toast("রাউন্ড চলছে! আগে ক্যাশ আউট করো, তারপর বন্ধ করো 🚀"); return; }
+  if(plinkoState&&plinkoState.autoRisk&&plinkoState.stopAuto){
+    plinkoState.stopAuto(); toast("⏸️ স্বয়ংক্রিয় বন্ধ হলো — বল পড়া শেষ হলে আবার ✕ চাপ দাও।"); return;
+  }
+  if(busy&&plinkoState){ toast("বল পড়ছে, এক মুহূর্ত অপেক্ষা করো… 🔵"); return; }
+  if(busy){ toast("খেলা চলছে, একটু অপেক্ষা করো…"); return; }
+  closeAll();
+};
+$("sheetMute").onclick=toggleMute;
+$("lobbyMute").onclick=toggleMute;
+$("lobbyBack").onclick=function(){ sndClick(); closeLobby(); };
+$("stripClose").onclick=function(){ $("topStrip").style.display="none"; };
+$("drawerBonus").onclick=function(){ closeAll(); claimBonus(); };
+$("drawerMission").onclick=function(){ toast("🎯 আজকের মিশন: যেকোনো ৩টি গেম খেলো!"); };
+$("drawerVip").onclick=function(){ toast("👑 VIP লেভেল শীঘ্রই চালু হবে!"); };
+$("drawerFav").onclick=function(){ closeAll(); scrollToSec("fav"); };
+$("drawerLang").onclick=function(){ toast("🌐 ভাষা: বাংলা"); };
+function renderSoundBtn(){
+  $("drawerSound").innerHTML=(muted?"🔇 শব্দ বন্ধ":"🔊 শব্দ চালু")+' <span class="arr">›</span>';
+}
+$("drawerSound").onclick=function(){
+  muted=!muted; store.set("muted",muted); renderSoundBtn();
+  toast(muted?"🔇 শব্দ বন্ধ করা হয়েছে।":"🔊 শব্দ চালু করা হয়েছে।");
+  if(!muted) sndClick();
+};
+
+$("bottomNav").addEventListener("click",function(e){
+  var btn=e.target.closest("[data-tab]"); if(!btn) return;
+  var tab=btn.getAttribute("data-tab");
+  document.querySelectorAll("#bottomNav button").forEach(function(b){ b.classList.toggle("active",b===btn); });
+  sndClick();
+  if(tab==="home") window.scrollTo({top:0,behavior:"smooth"});
+  else if(tab==="offer"){ window.scrollTo({top:0,behavior:"smooth"}); later(claimBonus,450); }
+  else if(tab==="slot") scrollToSec("slot");
+  else if(tab==="fav") scrollToSec("fav");
+  else if(tab==="profile") openDrawer();
+});
+
+/* ================= floating dock, notifications & support chat ================= */
+var userNotifs = [];
+var supportMsgs = [];
+var groupLinks = { telegram: "", whatsapp: "" };
+
+function updateFloatDockVisibility(){
+  var dock = $("floatDock");
+  if(!dock) return;
+  var inGame = $("sheet").classList.contains("show") || $("lobby").classList.contains("show");
+  var show = !!currentUser && !inGame;
+  dock.classList.toggle("visible", show);
+  if(!show){
+    dock.classList.remove("open");
+    $("floatArrowBtn").textContent = "‹";
+  }
+}
+
+function renderNotifBar(){
+  var barTxt = $("notifBarText");
+  var badge = $("notifBadge");
+  var listEl = $("notifModalList");
+  if(!barTxt || !badge) return;
+  var seenCount = store.get("seenNotifCount", 0);
+  var unread = Math.max(0, userNotifs.length - seenCount);
+  if(userNotifs.length){
+    barTxt.textContent = userNotifs[0].title + " — " + userNotifs[0].message;
+  }else{
+    barTxt.textContent = "নতুন কোনো নোটিফিকেশন নেই";
+  }
+  if(unread > 0){
+    badge.style.display = "inline-block";
+    badge.textContent = unread;
+  }else{
+    badge.style.display = "none";
+  }
+  if(listEl){
+    if(!userNotifs.length){
+      listEl.innerHTML = '<div style="text-align:center;color:var(--muted);padding:18px;font-size:13.5px">এখনো কোনো নোটিফিকেশন আসেনি।</div>';
+    }else{
+      listEl.innerHTML = userNotifs.map(function(n){
+        var ts = n.timeText || (n.createdAt && n.createdAt.toDate ? n.createdAt.toDate().toLocaleString("bn-BD") : "এইমাত্র");
+        return '<div class="notif-card"><b>'+escapeHtml(n.title)+'</b><p>'+escapeHtml(n.message)+'</p><small>'+escapeHtml(ts)+'</small></div>';
+      }).join("");
+    }
+  }
+}
+
+function escapeHtml(s){
+  return String(s||"").replace(/[&<>"']/g,function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+
+function renderSupportChat(){
+  var box = $("chatBox");
+  if(!box || !currentUser) return;
+  var mine = supportMsgs.filter(function(m){ return m.uid === currentUser.uid; });
+  if(!mine.length){
+    box.innerHTML = '<div style="text-align:center;color:var(--muted);font-size:13px;padding:16px">যেকোনো প্রশ্ন বা সমস্যার কথা নিচে লিখুন।</div>';
+    return;
+  }
+  box.innerHTML = mine.map(function(m){
+    var isSupport = m.sender === "support";
+    var ts = m.timeText || (m.createdAt && m.createdAt.toDate ? m.createdAt.toDate().toLocaleString("bn-BD") : "");
+    return '<div class="chat-msg '+(isSupport?'sup':'me')+'">'+
+      escapeHtml(m.text)+'<small>'+(isSupport?'সাপোর্ট টিম':'আপনি')+(ts?' • '+escapeHtml(ts):'')+'</small></div>';
+  }).join("");
+  box.scrollTop = box.scrollHeight;
+}
+
+function loadLocalExtras(){
+  userNotifs = store.get("notifications", []);
+  supportMsgs = store.get("supportMessages", []);
+  var stg = store.get("settings", {});
+  groupLinks.telegram = stg.telegram || "";
+  groupLinks.whatsapp = stg.whatsapp || "";
+  renderNotifBar();
+  renderSupportChat();
+}
+
+if(fbReady && db){
+  db.collection("notifications").orderBy("createdAt","desc").limit(30).onSnapshot(function(snap){
+    userNotifs = [];
+    snap.forEach(function(doc){ userNotifs.push(doc.data()); });
+    renderNotifBar();
+  }, function(){});
+  db.collection("settings").doc("links").onSnapshot(function(doc){
+    if(doc.exists){
+      groupLinks.telegram = doc.data().telegram || "";
+      groupLinks.whatsapp = doc.data().whatsapp || "";
+    }
+  }, function(){});
+  db.collection("supportMessages").orderBy("createdAt","asc").limit(100).onSnapshot(function(snap){
+    supportMsgs = [];
+    snap.forEach(function(doc){ supportMsgs.push(doc.data()); });
+    renderSupportChat();
+  }, function(){});
+}else{
+  loadLocalExtras();
+  window.addEventListener("storage", function(ev){
+    if(ev.key === "sonarcoin_notifications" || ev.key === "sonarcoin_supportMessages" || ev.key === "sonarcoin_settings"){
+      loadLocalExtras();
+    }
+  });
+}
+
+$("floatArrowBtn").onclick = function(){
+  var dock = $("floatDock");
+  var isOpen = dock.classList.toggle("open");
+  $("floatArrowBtn").textContent = isOpen ? "›" : "‹";
+  sndClick();
+};
+
+$("floatBonusBtn").onclick = function(){
+  sndClick();
+  claimBonus();
+};
+
+$("floatTgBtn").onclick = function(){
+  if(groupLinks.telegram){
+    window.open(groupLinks.telegram, "_blank", "noopener");
+  }else{
+    toast("টেলিগ্রাম গ্রুপ লিংক এখনো যুক্ত করা হয়নি।");
+  }
+};
+
+$("floatWaBtn").onclick = function(){
+  if(groupLinks.whatsapp){
+    window.open(groupLinks.whatsapp, "_blank", "noopener");
+  }else{
+    toast("হোয়াটসঅ্যাপ গ্রুপ লিংক এখনো যুক্ত করা হয়নি।");
+  }
+};
+
+$("floatSupportBtn").onclick = function(){
+  if(!requireLogin(null)) return;
+  $("floatDock").classList.remove("open");
+  $("floatArrowBtn").textContent = "‹";
+  renderSupportChat();
+  $("supportModal").classList.add("show");
+};
+$("supportClose").onclick = function(){ $("supportModal").classList.remove("show"); };
+$("supportModal").addEventListener("click", function(e){
+  if(e.target === $("supportModal")) $("supportModal").classList.remove("show");
+});
+
+$("chatForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  if(!currentUser) return;
+  var txt = $("chatInput").value.trim();
+  if(!txt) return;
+  var msg = {
+    uid: currentUser.uid,
+    name: (userProfile && userProfile.name) || currentUser.displayName || currentUser.email,
+    sender: "user",
+    text: txt,
+    timeText: new Date().toLocaleString("bn-BD")
+  };
+  if(fbReady && db){
+    msg.createdAt = firebase.firestore.FieldValue.serverTimestamp();
+    db.collection("supportMessages").add(msg).then(function(){
+      $("chatInput").value = "";
+    });
+  }else{
+    var all = store.get("supportMessages", []);
+    all.push(msg);
+    store.set("supportMessages", all.slice(-150));
+    supportMsgs = all.slice(-150);
+    $("chatInput").value = "";
+    renderSupportChat();
+  }
+});
+
+$("notifBar").onclick = function(){
+  store.set("seenNotifCount", userNotifs.length);
+  renderNotifBar();
+  $("notifModal").classList.add("show");
+  sndClick();
+};
+$("mailBtn").onclick = function(){
+  store.set("seenNotifCount", userNotifs.length);
+  renderNotifBar();
+  $("notifModal").classList.add("show");
+  sndClick();
+};
+$("notifClose").onclick = function(){ $("notifModal").classList.remove("show"); };
+$("notifModal").addEventListener("click", function(e){
+  if(e.target === $("notifModal")) $("notifModal").classList.remove("show");
+});
+
+/* ================= init ================= */
+renderRail();
+renderHero();
+renderSections();
+renderWins();
+renderSoundBtn();
+renderUserUI();
+renderMute();
+</script>
+</body>
+</html>
