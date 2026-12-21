@@ -1028,6 +1028,7 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
     <button class="auth-close" id="depClose" aria-label="বন্ধ করো">✕</button>
     <div class="auth-logo" id="depModalTitle"><span class="sonar">ডিপো</span><span class="coin">জিট</span></div>
     <p class="auth-sub" id="depModalSub">পেমেন্ট মাধ্যম বেছে নিন (বিকাশ, নগদ বা রকেট)</p>
+    <div id="depFirstBonusBanner" style="display:none;margin:0 0 12px;padding:9px 11px;border-radius:12px;background:linear-gradient(135deg,rgba(245,158,11,.22),rgba(16,185,129,.18));border:1px solid rgba(255,210,63,.48);font-size:12.5px;font-weight:800;color:#fef08a;text-align:center;line-height:1.4"></div>
 
     <!-- Step 1: Method selector -->
     <div id="depMethodPicker">
@@ -1072,6 +1073,7 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
         <div class="auth-field">
           <label for="depAmount">টাকার পরিমাণ (সর্বনিম্ন <span id="depMinAmt">100</span>৳)</label>
           <input id="depAmount" type="number" inputmode="numeric" placeholder="যেমন: 500" min="1" required />
+          <div id="depLiveBonusCalc" style="display:none;margin-top:5px;font-size:12px;font-weight:800;color:#4ade80"></div>
         </div>
         <div class="auth-field">
           <label for="depSender" id="depSenderLabel">যে বিকাশ নম্বর থেকে পাঠিয়েছেন</label>
@@ -1379,7 +1381,11 @@ var paymentSettings = {
   rocketLogo: "",
   withdrawLogo: "",
   minDeposit: 100,
-  minWithdraw: 100
+  minWithdraw: 100,
+  firstDepEnabled: true,
+  firstDepBonusType: "percent",
+  firstDepMinAmount: 200,
+  firstDepBonus: 10
 };
 var DEP_METHODS = {
   bKash:  { key: "bKash",  cls: "bkash",  icon: "💗", bn: "বিকাশ", en: "bKash",  numKey: "bkashNumber",  typeKey: "bkashType",  logoKey: "bkashLogo" },
@@ -1806,6 +1812,10 @@ if(fbReady){
       paymentSettings.nagadLogo = String(d.nagadLogo || "");
       paymentSettings.rocketLogo = String(d.rocketLogo || "");
       paymentSettings.withdrawLogo = String(d.withdrawLogo || "");
+      paymentSettings.firstDepEnabled = d.firstDepEnabled !== false;
+      paymentSettings.firstDepBonusType = d.firstDepBonusType === "fixed" ? "fixed" : "percent";
+      paymentSettings.firstDepMinAmount = Math.max(1, Number(d.firstDepMinAmount || 200));
+      paymentSettings.firstDepBonus = Math.max(0, Number(d.firstDepBonus !== undefined ? d.firstDepBonus : 50));
       applyPaymentLogos();
       renderDepositUI();
       renderWithdrawUI();
@@ -1847,6 +1857,10 @@ if(fbReady){
   paymentSettings.nagadLogo = String(savedSettings.nagadLogo || "");
   paymentSettings.rocketLogo = String(savedSettings.rocketLogo || "");
   paymentSettings.withdrawLogo = String(savedSettings.withdrawLogo || "");
+  paymentSettings.firstDepEnabled = savedSettings.firstDepEnabled !== false;
+  paymentSettings.firstDepBonusType = savedSettings.firstDepBonusType === "fixed" ? "fixed" : "percent";
+  paymentSettings.firstDepMinAmount = Math.max(1, Number(savedSettings.firstDepMinAmount || 200));
+  paymentSettings.firstDepBonus = Math.max(0, Number(savedSettings.firstDepBonus !== undefined ? savedSettings.firstDepBonus : 50));
   applyPaymentLogos();
 
   var savedEmail = store.get("localUserEmail", TEST_ACCOUNT.email);
@@ -1892,6 +1906,10 @@ if(fbReady){
       if(stg.nagadLogo !== undefined) paymentSettings.nagadLogo = String(stg.nagadLogo || "");
       if(stg.rocketLogo !== undefined) paymentSettings.rocketLogo = String(stg.rocketLogo || "");
       if(stg.withdrawLogo !== undefined) paymentSettings.withdrawLogo = String(stg.withdrawLogo || "");
+      if(stg.firstDepEnabled !== undefined) paymentSettings.firstDepEnabled = stg.firstDepEnabled !== false;
+      if(stg.firstDepBonusType !== undefined) paymentSettings.firstDepBonusType = stg.firstDepBonusType === "fixed" ? "fixed" : "percent";
+      if(stg.firstDepMinAmount !== undefined) paymentSettings.firstDepMinAmount = Math.max(1, Number(stg.firstDepMinAmount || 200));
+      if(stg.firstDepBonus !== undefined) paymentSettings.firstDepBonus = Math.max(0, Number(stg.firstDepBonus || 0));
       applyPaymentLogos();
       renderDepositUI();
       renderWithdrawUI();
@@ -1964,7 +1982,40 @@ function fallbackCopy(text, label){
   }
 }
 
+
+function updateDepLiveBonus(){
+  var el = $("depLiveBonusCalc"), inp = $("depAmount");
+  if(!el || !inp) return;
+  var already = !!(userProfile && userProfile.firstDepositRewarded);
+  var amt = Math.round(Number(inp.value || 0));
+  var minA = Math.max(1, Number(paymentSettings.firstDepMinAmount || 200));
+  var bonVal = Math.max(0, Number(paymentSettings.firstDepBonus || 0));
+  if(!paymentSettings.firstDepEnabled || already || bonVal <= 0 || amt < minA){
+    el.style.display = "none";
+    return;
+  }
+  var extra = paymentSettings.firstDepBonusType === "fixed" ? Math.round(bonVal) : Math.round(amt * bonVal / 100);
+  el.style.display = "block";
+  el.textContent = "🎁 বোনাস পাবেন: +" + fmt(extra) + "৳ • মোট যোগ হবে: " + fmt(amt + extra) + "৳";
+}
+if($("depAmount")) $("depAmount").addEventListener("input", updateDepLiveBonus);
 function renderDepositUI(){
+  var fbEl = $("depFirstBonusBanner");
+  updateDepLiveBonus();
+  if(fbEl){
+    var already = !!(userProfile && userProfile.firstDepositRewarded);
+    var bonVal = Math.max(0, Math.round(Number(paymentSettings.firstDepBonus || 0)));
+    var minVal = Math.max(1, Math.round(Number(paymentSettings.firstDepMinAmount || 200)));
+    if(paymentSettings.firstDepEnabled && bonVal > 0 && !already){
+      fbEl.style.display = "block";
+      var isFixed = paymentSettings.firstDepBonusType === "fixed";
+      fbEl.textContent = isFixed
+        ? "🎉 প্রথম ডিপোজিটে বোনাস: কমপক্ষে " + fmt(minVal) + "৳ ডিপোজিট করলেই পাবেন ফিক্সড " + fmt(bonVal) + "৳ বোনাস!"
+        : "🎉 প্রথম ডিপোজিটে " + bonVal + "% বোনাস: কমপক্ষে " + fmt(minVal) + "৳ থেকে যত বেশি ডিপোজিট করবেন, তত " + bonVal + "% বেশি পাবেন!";
+    }else{
+      fbEl.style.display = "none";
+    }
+  }
   var picker = $("depMethodPicker");
   var detail = $("depDetailView");
   var subEl = $("depModalSub");
