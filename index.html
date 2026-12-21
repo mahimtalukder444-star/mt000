@@ -760,6 +760,18 @@ footer .flogo{font-size:19px;font-weight:900;color:#fff;margin-bottom:6px}
 .chat-form input{flex:1;background:rgba(0,0,0,.42);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;color:#fff;font-family:inherit;font-size:14px;outline:none}
 .chat-form input:focus{border-color:var(--gold)}
 .chat-form button{background:var(--grad-orange);color:#fff;font-weight:900;border-radius:12px;padding:0 16px;font-size:14px}
+.to-box{margin:8px 0 10px;padding:9px 11px;border-radius:12px;background:rgba(15,23,42,.65);border:1px solid rgba(148,163,184,.25);font-size:12px;font-weight:700}
+.to-box.ok{border-color:rgba(16,185,129,.45);background:rgba(16,185,129,.12);color:#a7f3d0}
+.to-box.lock{border-color:rgba(245,158,11,.45);background:rgba(245,158,11,.12);color:#fde68a}
+.to-bar{height:7px;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden;margin-top:6px}
+.to-bar i{display:block;height:100%;background:linear-gradient(90deg,#f59e0b,#10b981);transition:width .25s}
+.ref-link-box{display:flex;gap:6px;margin:10px 0}
+.ref-link-box input{flex:1;min-width:0;padding:10px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:#fff;font-size:12px}
+.ref-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.ref-stat{padding:10px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);text-align:center}
+.ref-stat b{display:block;font-size:18px;color:var(--gold)}
+.ref-stat span{font-size:11.5px;color:var(--muted)}
+
 </style>
 </head>
 <body>
@@ -861,6 +873,7 @@ footer .flogo{font-size:19px;font-weight:900;color:#fff;margin-bottom:6px}
     <button id="drawerAuth">🔐 লগইন / রেজিস্ট্রেশন <span class="arr">›</span></button>
     <button id="drawerDeposit" class="dep-nav-btn">💰 ডিপোজিট <span class="arr">›</span></button>
     <button id="drawerWithdraw" class="wd-nav-btn">💸 উইথড্র <span class="arr">›</span></button>
+    <button id="drawerRefer" class="wd-nav-btn" style="border-color:rgba(168,85,247,.42);background:rgba(168,85,247,.12)">🎁 রেফার ও ইনভাইট <span class="arr">›</span></button>
     <button id="drawerBonus">🎁 দৈনিক বোনাস <span class="arr">›</span></button>
     <button id="drawerMission">🎯 মিশন <span class="arr">›</span></button>
     <button id="drawerVip">👑 VIP <span class="arr">›</span></button>
@@ -998,6 +1011,29 @@ footer .flogo{font-size:19px;font-weight:900;color:#fff;margin-bottom:6px}
 </div>
 
 <!-- withdraw modal -->
+<div class="auth-overlay" id="referModal" role="dialog" aria-modal="true" aria-labelledby="refModalTitle">
+  <div class="auth-card">
+    <button class="auth-close" id="refClose" aria-label="বন্ধ করো">✕</button>
+    <div class="auth-logo" id="refModalTitle"><span class="sonar">রেফার</span><span class="coin">বোনাস</span></div>
+    <p class="auth-sub" id="refRuleText">বন্ধু প্রথমবার ২০০৳+ ডিপোজিট করলে আপনি পাবেন ৫০৳ ও বন্ধু পাবে ২০৳!</p>
+    <div class="ref-stats">
+      <div class="ref-stat"><b id="refCountVal">0</b><span>মোট সফল রেফার</span></div>
+      <div class="ref-stat"><b id="refEarnVal">🪙 0</b><span>মোট রেফার আয়</span></div>
+    </div>
+    <div class="auth-field" style="margin-top:6px">
+      <label for="refLinkInput">আপনার ইনভাইট / রেফার লিংক</label>
+      <div class="ref-link-box">
+        <input id="refLinkInput" type="text" readonly value="" />
+        <button type="button" class="dep-copy-btn" id="refCopyBtn">📋 কপি</button>
+      </div>
+    </div>
+    <button type="button" class="auth-submit" id="refShareBtn" style="margin-top:4px">📤 বন্ধুদের শেয়ার করুন</button>
+    <div class="to-box ok" id="refTurnoverBox" style="margin-top:12px">
+      <div id="refTurnoverText">টার্নওভার স্ট্যাটাস</div>
+      <div class="to-bar"><i id="refTurnoverFill" style="width:100%"></i></div>
+    </div>
+  </div>
+</div>
 <div class="auth-overlay" id="withdrawModal" role="dialog" aria-modal="true" aria-labelledby="wdModalTitle">
   <div class="auth-card">
     <button class="auth-close" id="wdClose" aria-label="বন্ধ করো">✕</button>
@@ -1007,6 +1043,24 @@ footer .flogo{font-size:19px;font-weight:900;color:#fff;margin-bottom:6px}
     <div class="wd-bal-chip">
       <span>আপনার বর্তমান ব্যালেন্স</span>
       <b id="wdAvailBal">🪙 0</b>
+    </div>
+    <div class="to-box ok" id="wdTurnoverBox" style="display:block">
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center;margin-bottom:7px">
+        <div style="background:rgba(0,0,0,.22);border-radius:8px;padding:5px 4px">
+          <div style="font-size:10.5px;color:#cbd5e1">মোট টার্নওভার</div>
+          <b id="wdToReq" style="font-size:13.5px;color:#fff">🪙 0</b>
+        </div>
+        <div style="background:rgba(0,0,0,.22);border-radius:8px;padding:5px 4px">
+          <div style="font-size:10.5px;color:#cbd5e1">সম্পন্ন</div>
+          <b id="wdToDone" style="font-size:13.5px;color:#4ade80">🪙 0</b>
+        </div>
+        <div style="background:rgba(0,0,0,.22);border-radius:8px;padding:5px 4px">
+          <div style="font-size:10.5px;color:#cbd5e1">বাকি আছে</div>
+          <b id="wdToRem" style="font-size:13.5px;color:#fbbf24">🪙 0</b>
+        </div>
+      </div>
+      <div id="wdTurnoverText" style="text-align:center">✅ টার্নওভার পূরণ হয়েছে!</div>
+      <div class="to-bar"><i id="wdTurnoverFill" style="width:100%"></i></div>
     </div>
 
     <div class="dep-methods" id="wdMethodPicker">
@@ -1118,6 +1172,98 @@ var gameStatuses = {}; // admin panel থেকে Firestore 'gameControls' এ�
 var dailyBonusAmount = 500;
 
 /* payment / deposit state (admin panel থেকে Firestore 'settings/payment' এর মাধ্যমে কন্ট্রোল হবে) */
+var refSettings = {
+  turnoverMultiplier: 1,
+  referralEnabled: true,
+  refMinDeposit: 200,
+  referrerBonus: 50,
+  refereeBonus: 20
+};
+var _lastKnownBalance = null;
+var _pendingRefUid = "";
+(function(){
+  try{
+    var params = new URLSearchParams(window.location.search);
+    var rf = (params.get("ref") || "").trim();
+    if(rf){ localStorage.setItem("sonarcoin_pendingRef", rf); _pendingRefUid = rf; }
+    else { _pendingRefUid = localStorage.getItem("sonarcoin_pendingRef") || ""; }
+  }catch(e){}
+})();
+function getTurnoverInfo(){
+  var mult = Math.max(0, Number(refSettings.turnoverMultiplier || 0));
+  var req = Math.max(0, Math.round(Number((userProfile && userProfile.turnoverRequired) || store.get("turnoverRequired", 0)) || 0));
+  var done = Math.max(0, Math.round(Number((userProfile && userProfile.turnoverDone) || store.get("turnoverDone", 0)) || 0));
+  var rem = mult > 0 ? Math.max(0, req - done) : 0;
+  var pct = req > 0 ? Math.min(100, Math.round((done / req) * 100)) : 100;
+  return { mult: mult, req: req, done: done, rem: rem, pct: pct };
+}
+function addTurnoverBet(amt){
+  if(amt <= 0) return;
+  var done = Math.max(0, Math.round(Number((userProfile && userProfile.turnoverDone) || store.get("turnoverDone", 0)) || 0)) + Math.round(amt);
+  store.set("turnoverDone", done);
+  if(userProfile) userProfile.turnoverDone = done;
+  if(fbReady && currentUser && db){
+    db.collection("users").doc(currentUser.uid).update({
+      turnoverDone: firebase.firestore.FieldValue.increment(Math.round(amt))
+    }).catch(function(){});
+  }else if(!fbReady && currentUser && currentUser.email){
+    var us = getLocalUsers();
+    if(us[currentUser.email]){
+      us[currentUser.email].turnoverDone = done;
+      store.set("localUsers", us);
+    }
+  }
+}
+function renderTurnoverUI(){
+  var info = getTurnoverInfo();
+  if($("wdToReq")) $("wdToReq").textContent = "🪙 " + fmt(info.req);
+  if($("wdToDone")) $("wdToDone").textContent = "🪙 " + fmt(info.done);
+  if($("wdToRem")) $("wdToRem").textContent = "🪙 " + fmt(info.rem);
+  [["wdTurnoverBox","wdTurnoverText","wdTurnoverFill"],["refTurnoverBox","refTurnoverText","refTurnoverFill"]].forEach(function(ids){
+    var box = $(ids[0]), txt = $(ids[1]), fill = $(ids[2]);
+    if(!box || !txt || !fill) return;
+    box.style.display = "block";
+    if(info.mult <= 0 || info.req <= 0){
+      box.className = "to-box ok";
+      txt.textContent = info.mult <= 0 ? "✅ টার্নওভার বন্ধ আছে — বাকি 0৳ (উইথড্র চালু)" : "✅ কোনো বাকি টার্নওভার নেই — বাকি 0৳ (উইথড্র চালু)";
+      fill.style.width = "100%";
+      return;
+    }
+    if(info.rem > 0){
+      box.className = "to-box lock";
+      txt.textContent = "⏳ উইথড্রর জন্য বাকি টার্নওভার: 🪙 " + fmt(info.rem) + " (সম্পন্ন: " + fmt(info.done) + " / " + fmt(info.req) + ")";
+    }else{
+      box.className = "to-box ok";
+      txt.textContent = "✅ টার্নওভার পূরণ হয়েছে (" + fmt(info.done) + " / " + fmt(info.req) + ") — বাকি 0৳!";
+    }
+    fill.style.width = info.pct + "%";
+  });
+}
+function renderReferUI(){
+  var base = window.location.origin + window.location.pathname;
+  var uid = (currentUser && currentUser.uid) ? currentUser.uid : "GUEST";
+  var link = base + "?ref=" + encodeURIComponent(uid);
+  if($("refLinkInput")) $("refLinkInput").value = link;
+  if($("refCountVal")) $("refCountVal").textContent = fmt((userProfile && userProfile.referralCount) || 0);
+  if($("refEarnVal")) $("refEarnVal").textContent = "🪙 " + fmt((userProfile && userProfile.referralEarnings) || 0);
+  if($("refRuleText")){
+    if(refSettings.referralEnabled){
+      $("refRuleText").textContent = "বন্ধু প্রথমবার " + fmt(refSettings.refMinDeposit) + "৳+ ডিপোজিট করলে আপনি পাবেন " + fmt(refSettings.referrerBonus) + "৳ ও বন্ধু পাবে " + fmt(refSettings.refereeBonus) + "৳! (টার্নওভার: " + refSettings.turnoverMultiplier + "×)";
+    }else{
+      $("refRuleText").textContent = "রেফারেল বোনাস আপাতত বন্ধ আছে।";
+    }
+  }
+  renderTurnoverUI();
+}
+function openReferModal(){
+  closeAll();
+  if(!requireLogin(null)) return;
+  renderReferUI();
+  $("referModal").classList.add("show");
+  sndClick();
+}
+function closeReferModal(){ $("referModal").classList.remove("show"); }
+
 var paymentSettings = {
   bkashNumber: "",
   bkashType: "সেন্ড মানি",
@@ -1250,6 +1396,10 @@ function fmt(n){ return Math.round(n).toLocaleString("en-IN"); }
 function $(id){ return document.getElementById(id); }
 
 function saveBalance(){
+  if(_lastKnownBalance !== null && balance < _lastKnownBalance && typeof activeGame !== "undefined" && activeGame){
+    addTurnoverBet(_lastKnownBalance - balance);
+  }
+  _lastKnownBalance = balance;
   store.set("balance",balance);
   renderBalance();
   if(fbReady && currentUser && db){
@@ -1383,7 +1533,14 @@ $("authForm").addEventListener("submit", async function(e){
       store.set("localUserEmail", u.email);
       toast("✅ লগইন সফল হয়েছে! ID: " + u.uid);
     }
-    loadLocalDeposits();
+    var savedRef = store.get("refSettings", {});
+  if(savedRef.turnoverMultiplier !== undefined) refSettings.turnoverMultiplier = Math.max(0, Number(savedRef.turnoverMultiplier));
+  if(savedRef.referralEnabled !== undefined) refSettings.referralEnabled = !!savedRef.referralEnabled;
+  if(savedRef.refMinDeposit !== undefined) refSettings.refMinDeposit = Math.max(1, Number(savedRef.refMinDeposit));
+  if(savedRef.referrerBonus !== undefined) refSettings.referrerBonus = Math.max(0, Number(savedRef.referrerBonus));
+  if(savedRef.refereeBonus !== undefined) refSettings.refereeBonus = Math.max(0, Number(savedRef.refereeBonus));
+  _lastKnownBalance = balance;
+  loadLocalDeposits();
   loadLocalWithdraws();
     closeAuthModal();
     renderUserUI();
@@ -1515,6 +1672,17 @@ if(fbReady){
     }
   }, function(){});
 
+  db.collection("settings").doc("referral").onSnapshot(function(doc){
+    if(doc.exists){
+      var rd = doc.data();
+      refSettings.turnoverMultiplier = Math.max(0, Number(rd.turnoverMultiplier !== undefined ? rd.turnoverMultiplier : 1));
+      refSettings.referralEnabled = rd.referralEnabled !== false;
+      refSettings.refMinDeposit = Math.max(1, Number(rd.refMinDeposit || 200));
+      refSettings.referrerBonus = Math.max(0, Number(rd.referrerBonus !== undefined ? rd.referrerBonus : 50));
+      refSettings.refereeBonus = Math.max(0, Number(rd.refereeBonus !== undefined ? rd.refereeBonus : 20));
+      renderReferUI();
+    }
+  }, function(){});
   // Admin panel থেকে বিকাশ, নগদ ও রকেট নম্বর, টাইপ ও মিনিমাম ডিপোজিট লোড
   db.collection("settings").doc("payment").onSnapshot(function(doc){
     if(doc.exists){
@@ -1892,6 +2060,7 @@ function renderWithdrawUI(){
   balEl.textContent = "🪙 " + fmt(balance);
   if(minEl) minEl.textContent = fmt(minWd);
   if(lblEl) lblEl.textContent = "আপনার " + m.bn + " নম্বর";
+  renderTurnoverUI();
 
   ["wdPickBkash","wdPickNagad","wdPickRocket"].forEach(function(id){
     var el = $(id);
@@ -1969,6 +2138,11 @@ $("withdrawForm").addEventListener("submit", function(e){
   }
   if(isNaN(amt) || amt < minWd){
     errEl.textContent = "সর্বনিম্ন উইথড্র " + fmt(minWd) + "৳ হতে হবে।";
+    return;
+  }
+  var _toInfo = getTurnoverInfo();
+  if(_toInfo.rem > 0){
+    errEl.textContent = "উইথড্র করার আগে আরও 🪙 " + fmt(_toInfo.rem) + " টার্নওভার পূরণ করুন (" + fmt(_toInfo.done) + " / " + fmt(_toInfo.req) + ")।";
     return;
   }
   if(amt > balance){
@@ -3139,6 +3313,8 @@ ENGINES.crash={
     }
     function genFake(){
       st.totalCount=215+Math.floor(Math.random()*145); // প্রতি রাউন্ডে ২১৫–৩৫৯ জন প্লেয়ার
+      st.joinedCount=1;
+      st.shownRows=1;
       st.wonTotal=0; st.lostTotal=0;
       var names=pickEnPlayers(12,16);
       st.fake=names.map(function(nm){
@@ -3156,6 +3332,7 @@ ENGINES.crash={
       var sumEl=$("crashSummary");
       if(sumEl){
         var tot=st.totalCount||st.fake.length;
+        var curTot=(st.phase==="waiting") ? Math.min(tot, st.joinedCount||1) : tot;
         var scaledWon=st.fake.length?Math.round((wonCnt/st.fake.length)*tot):0;
         if(st.phase==="crashed"){
           var wDisp=st.wonTotal||scaledWon;
@@ -3166,8 +3343,8 @@ ENGINES.crash={
           sumEl.innerHTML='<span class="ls-tot">👥 মোট '+tot+' জন ধরছে</span>'+
             '<span class="ls-win">✅ '+scaledWon+' জন তুললো</span>';
         }else{
-          sumEl.innerHTML='<span class="ls-tot">👥 এই রাউন্ডে '+tot+' জন ধরছে</span>'+
-            '<span style="color:#cbd5e1">অপেক্ষায়…</span>';
+          sumEl.innerHTML='<span class="ls-tot">👥 ধরছে: '+curTot+' জন…</span>'+
+            '<span style="color:#cbd5e1">নতুন প্লেয়ার যোগ হচ্ছে</span>';
         }
       }
       var head='<div class="brow head"><span>খেলোয়াড়</span><span>বাজি</span><span>গুণ</span><span>জয়</span></div>';
@@ -3179,7 +3356,8 @@ ENGINES.crash={
             '<span class="'+(m.win?'win-amt':'lose-amt')+'">'+(m.win?'+'+fmt(m.win):'-'+fmt(m.bet))+'</span></div>';
         }).join(""):'<div class="brow"><span>এখনো বাজি ধরোনি</span></div>';
       }else{
-        var list=st.fake.slice();
+        var visibleN=(st.phase==="waiting") ? Math.min(st.fake.length, st.shownRows||1) : st.fake.length;
+        var list=st.fake.slice(0, visibleN);
         if(st.tab==="top") list.sort(function(a,b){return b.win-a.win;});
         rows=list.map(function(f){
           var multTxt=f.status==="win"?f.cash.toFixed(2)+'x':(f.status==="lose"?'💥':'—');
@@ -3254,9 +3432,15 @@ ENGINES.crash={
       var iv=every(function(){
         if(!st.alive){ clearInterval(iv); return; }
         st.count-=0.1;
+        var elapsed=Math.min(1, Math.max(0, (5-st.count)/4.7));
+        // শুরুতে ১, ২, ৩ করে ধরে, তারপর দ্রুত ১০০ → ২০০ → ৩০০+ এ ওঠে
+        var eased=Math.pow(elapsed, 1.85);
+        st.joinedCount=Math.max(1, Math.min(st.totalCount, Math.round(1 + eased*(st.totalCount-1))));
+        st.shownRows=Math.max(1, Math.min(st.fake.length, Math.round(1 + elapsed*(st.fake.length-1))));
+        renderList();
         var f=$("countFill"); if(f) f.style.width=Math.max(0,st.count/5*100)+"%";
         var s=$("skySub"); if(s&&st.phase==="waiting") s.textContent="পরের রাউন্ড শুরু হতে "+Math.max(0,st.count).toFixed(1)+" সেকেন্ড…";
-        if(st.count<=0){ clearInterval(iv); startFlight(); }
+        if(st.count<=0){ clearInterval(iv); st.joinedCount=st.totalCount; st.shownRows=st.fake.length; startFlight(); }
       },100);
     }
     function drawAviatorCurve(xPct, yPct){
@@ -3474,6 +3658,9 @@ ENGINES.mines={
     }
     function genMinesPlayers(){
       st.totalCount=210+Math.floor(Math.random()*135); // প্রতি রাউন্ডে ২১০–৩৪৪ জন প্লেয়ার
+      st.joinedCount=1;
+      st.shownRows=1;
+      st.joinStep=0;
       st.wonTotal=0; st.lostTotal=0;
       var names=pickEnPlayers(12,15);
       st.ended=false;
@@ -3505,11 +3692,13 @@ ENGINES.mines={
         sumEl.innerHTML='<span class="ls-tot">👥 মোট '+tot+' জন</span>'+
           '<span><span class="ls-win">✅ '+st.wonTotal+' জন পাইছে</span> • <span class="ls-lose">❌ '+st.lostTotal+' জন পায় নাই</span></span>';
       }else{
-        sumEl.innerHTML='<span class="ls-tot">👥 এই রাউন্ডে '+tot+' জন ধরছে</span>'+
+        var curM=Math.min(tot, st.joinedCount||1);
+        sumEl.innerHTML='<span class="ls-tot">👥 ধরছে: '+curM+' জন…</span>'+
           '<span style="color:#cbd5e1">চলছে…</span>';
       }
       var head='<div class="lf-row head"><span>খেলোয়াড়</span><span>বাজি</span><span>অবস্থা</span><span style="text-align:right">জয়/হার</span></div>';
-      var rows=st.players.map(function(p){
+      var mVisList=st.ended ? st.players : st.players.slice(0, Math.min(st.players.length, st.shownRows||1));
+      var rows=mVisList.map(function(p){
         var stTxt=p.status==="win"?(p.mult.toFixed(2)+'x'):(p.status==="lose"?'💣 বোমা':'খেলছে');
         var rCls=p.status==="win"?'lf-win':(p.status==="lose"?'lf-lose':'lf-wait');
         var rTxt=p.status==="win"?('+'+fmt(p.win)):(p.status==="lose"?('-'+fmt(p.bet)):'—');
@@ -3533,6 +3722,17 @@ ENGINES.mines={
     $("paytable").innerHTML="💎 প্রতিটি হীরা বের করলেই গুণ বাড়বে। বোমা পড়ার আগে যেকোনো সময় ক্যাশআউট করো!";
     genMinesPlayers();
     renderBoard();
+    every(function(){
+      if(!st.alive || st.ended) return;
+      if((st.joinedCount||1) < (st.totalCount||250)){
+        st.joinStep=(st.joinStep||0)+1;
+        var p=Math.min(1, st.joinStep/22);
+        var e=Math.pow(p, 1.65);
+        st.joinedCount=Math.max(1, Math.min(st.totalCount, Math.round(1 + e*(st.totalCount-1))));
+        st.shownRows=Math.max(1, Math.min(st.players.length, Math.round(1 + p*(st.players.length-1))));
+        renderMinesPlayers();
+      }
+    }, 350);
 
     $("stage").querySelectorAll("[data-mbet]").forEach(function(b){
       b.onclick=function(){ if(st.playing) return; st.bet=Number(b.getAttribute("data-mbet")); sndClick(); renderBoard(); };
@@ -3653,6 +3853,8 @@ ENGINES.color={
     }
     function genCTPlayers(){
       st.totalCount=220+Math.floor(Math.random()*150); // প্রতি রাউন্ডে ২২০–৩৬৯ জন প্লেয়ার
+      st.joinedCount=1;
+      st.shownRows=1;
       var names=pickEnPlayers(12,16);
       var picks=[
         {type:"green",val:"green",label:"সবুজ"},
@@ -3697,7 +3899,10 @@ ENGINES.color={
         sumEl.innerHTML='<span class="ls-tot">রেজাল্ট '+st.lastResult.num+' ('+resTot+' জন)</span>'+
           '<span><span class="ls-win">✅ '+wTot+' জন পাইছে</span> • <span class="ls-lose">❌ '+lTot+' জন পায় নাই</span></span>';
       }else{
-        sumEl.innerHTML='<span class="ls-tot">👥 এই রাউন্ডে '+totDisp+' জন ধরছে</span>'+
+        var curCT=Math.min(totDisp, st.joinedCount||1);
+        var visCT=Math.min(srcList.length, st.shownRows||1);
+        srcList=srcList.slice(0, visCT);
+        sumEl.innerHTML='<span class="ls-tot">👥 ধরছে: '+curCT+' জন…</span>'+
           '<span style="color:#cbd5e1">'+(st.sec<=5?'ড্র হচ্ছে…':'বাজি চলছে…')+'</span>';
       }
       var head='<div class="lf-row head"><span>খেলোয়াড়</span><span>পছন্দ</span><span>বাজি</span><span style="text-align:right">জয়/হার</span></div>';
@@ -3815,6 +4020,10 @@ ENGINES.color={
     every(function(){
       if(!st.alive) return;
       st.sec--;
+      var ctElapsed=Math.min(1, Math.max(0, (30-st.sec)/24));
+      var ctEased=Math.pow(ctElapsed, 1.55);
+      st.joinedCount=Math.max(1, Math.min(st.totalCount||260, Math.round(1 + ctEased*((st.totalCount||260)-1))));
+      st.shownRows=Math.max(1, Math.min(st.players.length||1, Math.round(1 + ctElapsed*((st.players.length||1)-1))));
       if(st.sec<=5 && st.sec>0){
         var rn=Math.floor(Math.random()*10);
         var rv=$("ctReveal");
@@ -4328,6 +4537,23 @@ $("stripAuthBtn").onclick=function(){
 $("drawerAuth").onclick=function(){ closeAll(); openAuthModal("login", null); };
 $("drawerDeposit").onclick=openDepositModal;
 $("drawerWithdraw").onclick=openWithdrawModal;
+if($("drawerRefer")) $("drawerRefer").onclick=openReferModal;
+if($("refClose")) $("refClose").onclick=closeReferModal;
+if($("referModal")) $("referModal").addEventListener("click", function(e){ if(e.target===$("referModal")) closeReferModal(); });
+if($("refCopyBtn")) $("refCopyBtn").onclick=function(){
+  var inp=$("refLinkInput"); if(!inp) return;
+  inp.select();
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(inp.value).then(function(){ toast("📋 রেফার লিংক কপি হয়েছে!"); }).catch(function(){ document.execCommand("copy"); toast("📋 রেফার লিংক কপি হয়েছে!"); });
+  }else{ document.execCommand("copy"); toast("📋 রেফার লিংক কপি হয়েছে!"); }
+};
+if($("refShareBtn")) $("refShareBtn").onclick=function(){
+  var link=$("refLinkInput")?$("refLinkInput").value:"";
+  var msg="সোনারকয়েন প্লে-তে খেলো ও বোনাস জেতো! আমার লিংকে জয়েন করো: "+link;
+  if(navigator.share){ navigator.share({title:"সোনারকয়েন প্লে",text:msg,url:link}).catch(function(){}); }
+  else if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(msg).then(function(){ toast("📤 শেয়ার মেসেজ কপি হয়েছে!"); }); }
+  else { toast("লিংক কপি করে বন্ধুদের পাঠান!"); }
+};
 $("drawerLogout").onclick=function(){
   if(fbReady && auth){
     auth.signOut().then(function(){
