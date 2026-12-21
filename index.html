@@ -2,7 +2,11 @@
 <html lang="bn">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="theme-color" content="#04231e" />
 <title>সোনারকয়েন প্লে</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -772,6 +776,75 @@ footer .flogo{font-size:19px;font-weight:900;color:#fff;margin-bottom:6px}
 .ref-stat b{display:block;font-size:18px;color:var(--gold)}
 .ref-stat span{font-size:11.5px;color:var(--muted)}
 
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+@media (max-width:768px){
+  body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+  .app{max-width:100%!important;width:100%!important;margin:0!important;box-shadow:none!important;border-radius:0!important;min-height:100vh;min-height:100dvh;min-height:100svh}
+  header{padding-top:max(8px,env(safe-area-inset-top,0px));padding-left:max(10px,env(safe-area-inset-left,0px));padding-right:max(10px,env(safe-area-inset-right,0px))}
+  .bottom-nav{max-width:100%!important;width:100%!important;left:0!important;right:0!important;transform:none!important;padding-bottom:max(6px,env(safe-area-inset-bottom,0px))}
+  .auth-overlay{padding:10px}
+  .auth-card{max-width:100%!important;width:100%!important}
+  .stage{border-radius:14px}
+}
+
+
+/* ---------- universal mobile overflow & clipping fix ---------- */
+.stage,.crash-wrap,.mines-wrap,.ct-wrap,.plinko-wrap,.slot-wrap,.wheel-wrap,.dice-wrap,.hilo-wrap,.fish-wrap{max-width:100%;min-width:0;overflow:hidden;box-sizing:border-box}
+.hist-row,.ct-hist{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.bet-panels{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:6px!important;width:100%;min-width:0}
+.bet-panel{min-width:0!important;max-width:100%!important;overflow:hidden!important;padding:8px 6px 9px!important;box-sizing:border-box}
+.bp-tabs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;min-width:0}
+.bp-tabs button{min-width:0!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px!important;padding:5px 2px!important}
+.amt-row{width:100%;min-width:0;gap:4px!important}
+.amt-row .pm{width:30px!important;height:30px!important;min-width:30px!important;font-size:16px!important;flex:none}
+.amt-row input{flex:1 1 auto!important;width:100%!important;min-width:0!important;max-width:68px;font-size:14px!important;padding:6px 2px!important}
+.bp-chips{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:4px!important}
+.bp-chips button{min-width:0!important;font-size:12px!important;padding:6px 2px!important}
+.auto-row{flex-wrap:wrap;font-size:11px!important}
+.auto-row input{max-width:52px;min-width:0}
+.bp-btn{font-size:14px!important;padding:10px 4px!important;white-space:normal;word-break:break-word}
+.bp-btn small{font-size:10.5px!important;line-height:1.25}
+.bets-list .brow,.lf-row{grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr) minmax(0,.7fr) minmax(0,.9fr)!important;font-size:11.5px!important;padding:6px 6px!important}
+.bets-list .brow span,.lf-row span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.crash-tabs button{min-width:0;font-size:12px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mines-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:5px!important}
+.ct-colors{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}
+.ct-nums{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:5px!important}
+@media (max-width:390px){
+  .crash-wrap{padding:10px 7px!important}
+  .bet-panels{gap:5px!important}
+  .bet-panel{padding:7px 5px 8px!important;border-width:1.5px!important}
+  .amt-row .pm{width:26px!important;height:26px!important;min-width:26px!important;font-size:15px!important}
+  .amt-row input{font-size:13px!important;padding:5px 1px!important}
+  .bp-tabs button{font-size:10px!important}
+  .bp-chips button{font-size:11px!important;padding:5px 1px!important}
+  .bp-btn{font-size:13px!important;padding:9px 3px!important}
+  .bp-btn small{font-size:9.8px!important}
+  .sky-mult{font-size:44px!important}
+  .crash-head{font-size:12px!important}
+}
+
+
+/* ---------- edge-to-edge full-width game screen (no side gaps) ---------- */
+@media (max-width:768px){
+  .sheet{
+    width:100%!important;max-width:100%!important;left:0!important;right:0!important;
+    padding-left:0!important;padding-right:0!important;border-radius:0!important;
+    transform:translate(0,105%)!important;
+  }
+  .sheet.open{transform:translate(0,0)!important}
+  .sheet-head{padding-left:10px!important;padding-right:10px!important;padding-top:max(10px,env(safe-area-inset-top,0px))!important}
+  .bet-row{padding-left:8px!important;padding-right:8px!important}
+  .stage{
+    margin:6px 0 0 0!important;border-radius:0!important;border-left:none!important;border-right:none!important;
+    padding:6px 4px!important;width:100%!important;max-width:100%!important;
+  }
+  .crash-wrap,.mines-wrap,.ct-wrap,.plinko-wrap,.slot-wrap,.wheel-wrap,.dice-wrap,.hilo-wrap,.fish-wrap{
+    border-radius:12px!important;padding-left:6px!important;padding-right:6px!important;margin:0!important;width:100%!important;max-width:100%!important;
+  }
+  .result,#controls,.paytable{padding-left:10px!important;padding-right:10px!important}
+}
+
 </style>
 </head>
 <body>
@@ -1202,6 +1275,7 @@ function addTurnoverBet(amt){
   var done = Math.max(0, Math.round(Number((userProfile && userProfile.turnoverDone) || store.get("turnoverDone", 0)) || 0)) + Math.round(amt);
   store.set("turnoverDone", done);
   if(userProfile) userProfile.turnoverDone = done;
+  renderTurnoverUI();
   if(fbReady && currentUser && db){
     db.collection("users").doc(currentUser.uid).update({
       turnoverDone: firebase.firestore.FieldValue.increment(Math.round(amt))
@@ -1396,7 +1470,7 @@ function fmt(n){ return Math.round(n).toLocaleString("en-IN"); }
 function $(id){ return document.getElementById(id); }
 
 function saveBalance(){
-  if(_lastKnownBalance !== null && balance < _lastKnownBalance && typeof activeGame !== "undefined" && activeGame){
+  if(_lastKnownBalance !== null && balance < _lastKnownBalance && typeof currentGame !== "undefined" && currentGame){
     addTurnoverBet(_lastKnownBalance - balance);
   }
   _lastKnownBalance = balance;
@@ -1611,7 +1685,11 @@ if(fbReady){
         if(doc.exists){
           userProfile = doc.data();
           balance = Number(userProfile.balance || 0);
+          _lastKnownBalance = balance;
+          if(userProfile.turnoverRequired !== undefined) store.set("turnoverRequired", Number(userProfile.turnoverRequired || 0));
+          if(userProfile.turnoverDone !== undefined) store.set("turnoverDone", Number(userProfile.turnoverDone || 0));
           renderUserUI();
+          renderTurnoverUI();
         }
       }, function(err){ console.warn("Profile listener error:", err); });
 
@@ -1759,8 +1837,13 @@ if(fbReady){
     }else if(ev.key === "sonarcoin_localUsers" && currentUser && currentUser.email){
       var uMap = getLocalUsers();
       if(uMap[currentUser.email]){
+        userProfile = uMap[currentUser.email];
         balance = Number(uMap[currentUser.email].balance);
+        _lastKnownBalance = balance;
+        store.set("turnoverRequired", Number(userProfile.turnoverRequired || 0));
+        store.set("turnoverDone", Number(userProfile.turnoverDone || 0));
         renderBalance();
+        renderTurnoverUI();
       }
     }else if(ev.key === "sonarcoin_settings"){
       var stg = store.get("settings", {});
@@ -2098,6 +2181,7 @@ function openWithdrawModal(){
   $("wdErr").textContent = "";
   if(!fbReady) loadLocalWithdraws();
   renderWithdrawUI();
+  renderTurnoverUI();
   $("withdrawModal").classList.add("show");
   sndClick();
 }
