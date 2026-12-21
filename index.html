@@ -840,10 +840,20 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
     padding:6px 4px!important;width:100%!important;max-width:100%!important;
   }
   .crash-wrap,.mines-wrap,.ct-wrap,.plinko-wrap,.slot-wrap,.wheel-wrap,.dice-wrap,.hilo-wrap,.fish-wrap{
-    border-radius:12px!important;padding-left:6px!important;padding-right:6px!important;margin:0!important;width:100%!important;max-width:100%!important;
+    border-radius:12px!important;padding-left:6px!important;padding-right:6px!important;margin:0 auto!important;width:100%!important;max-width:100%!important;
   }
   .result,#controls,.paytable{padding-left:10px!important;padding-right:10px!important}
 }
+
+
+/* ---------- center all game boards inside stage ---------- */
+.stage{text-align:center}
+.wheel-wrap,.wheel-box,.wheel{margin-left:auto!important;margin-right:auto!important}
+.wheel-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.dice-face,.playing-card,.reels,.plinko-canvas,.fish-canvas{margin-left:auto!important;margin-right:auto!important;display:block}
+.dice-face{display:grid!important;place-items:center}
+.reels{display:flex!important;justify-content:center;align-items:center}
+.pointer{left:50%!important;transform:translateX(-50%)!important}
 
 </style>
 </head>
