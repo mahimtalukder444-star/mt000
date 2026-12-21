@@ -4747,15 +4747,36 @@ function updateFloatDockVisibility(){
   }
 }
 
+var _pendingSeenNotifs = [];
+function notifKey(n){
+  if(!n) return "";
+  if(n._id) return String(n._id);
+  return String(n.title||"")+"|"+String(n.message||"")+"|"+String(n.timeText||"");
+}
+function getUnseenNotifs(){
+  var seen = store.get("seenNotifIds", {});
+  return userNotifs.filter(function(n){
+    var k = notifKey(n);
+    return k && !seen[k];
+  });
+}
+function markShownNotifsSeen(){
+  if(!_pendingSeenNotifs.length) return;
+  var seen = store.get("seenNotifIds", {});
+  _pendingSeenNotifs.forEach(function(k){ seen[k] = 1; });
+  _pendingSeenNotifs = [];
+  store.set("seenNotifIds", seen);
+  renderNotifBar();
+}
 function renderNotifBar(){
   var barTxt = $("notifBarText");
   var badge = $("notifBadge");
   var listEl = $("notifModalList");
   if(!barTxt || !badge) return;
-  var seenCount = store.get("seenNotifCount", 0);
-  var unread = Math.max(0, userNotifs.length - seenCount);
-  if(userNotifs.length){
-    barTxt.textContent = userNotifs[0].title + " — " + userNotifs[0].message;
+  var unseen = getUnseenNotifs();
+  var unread = unseen.length;
+  if(unseen.length){
+    barTxt.textContent = unseen[0].title + " — " + unseen[0].message;
   }else{
     barTxt.textContent = "নতুন কোনো নোটিফিকেশন নেই";
   }
@@ -4766,10 +4787,10 @@ function renderNotifBar(){
     badge.style.display = "none";
   }
   if(listEl){
-    if(!userNotifs.length){
-      listEl.innerHTML = '<div style="text-align:center;color:var(--muted);padding:18px;font-size:13.5px">এখনো কোনো নোটিফিকেশন আসেনি।</div>';
+    if(!unseen.length){
+      listEl.innerHTML = '<div style="text-align:center;color:var(--muted);padding:18px;font-size:13.5px">নতুন কোনো নোটিফিকেশন নেই।</div>';
     }else{
-      listEl.innerHTML = userNotifs.map(function(n){
+      listEl.innerHTML = unseen.map(function(n){
         var ts = n.timeText || (n.createdAt && n.createdAt.toDate ? n.createdAt.toDate().toLocaleString("bn-BD") : "এইমাত্র");
         return '<div class="notif-card"><b>'+escapeHtml(n.title)+'</b><p>'+escapeHtml(n.message)+'</p><small>'+escapeHtml(ts)+'</small></div>';
       }).join("");
@@ -4813,7 +4834,7 @@ function loadLocalExtras(){
 if(fbReady && db){
   db.collection("notifications").orderBy("createdAt","desc").limit(30).onSnapshot(function(snap){
     userNotifs = [];
-    snap.forEach(function(doc){ userNotifs.push(doc.data()); });
+    snap.forEach(function(doc){ var nd=doc.data()||{}; nd._id=doc.id; userNotifs.push(nd); });
     renderNotifBar();
   }, function(){});
   db.collection("settings").doc("links").onSnapshot(function(doc){
@@ -4903,21 +4924,22 @@ $("chatForm").addEventListener("submit", function(e){
   }
 });
 
-$("notifBar").onclick = function(){
-  store.set("seenNotifCount", userNotifs.length);
+function openNotifModal(){
+  var unseen = getUnseenNotifs();
+  _pendingSeenNotifs = unseen.map(notifKey);
   renderNotifBar();
   $("notifModal").classList.add("show");
   sndClick();
-};
-$("mailBtn").onclick = function(){
-  store.set("seenNotifCount", userNotifs.length);
-  renderNotifBar();
-  $("notifModal").classList.add("show");
-  sndClick();
-};
-$("notifClose").onclick = function(){ $("notifModal").classList.remove("show"); };
+}
+function closeNotifModal(){
+  $("notifModal").classList.remove("show");
+  markShownNotifsSeen();
+}
+$("notifBar").onclick = openNotifModal;
+$("mailBtn").onclick = openNotifModal;
+$("notifClose").onclick = closeNotifModal;
 $("notifModal").addEventListener("click", function(e){
-  if(e.target === $("notifModal")) $("notifModal").classList.remove("show");
+  if(e.target === $("notifModal")) closeNotifModal();
 });
 
 /* ================= init ================= */
