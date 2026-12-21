@@ -832,7 +832,7 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
     padding-left:0!important;padding-right:0!important;border-radius:0!important;
     transform:translate(0,105%)!important;
   }
-  .sheet.open{transform:translate(0,0)!important}
+  .sheet.show{transform:translate(0,0)!important;visibility:visible!important}
   .sheet-head{padding-left:10px!important;padding-right:10px!important;padding-top:max(10px,env(safe-area-inset-top,0px))!important}
   .bet-row{padding-left:8px!important;padding-right:8px!important}
   .stage{
@@ -1284,6 +1284,25 @@ function addTurnoverBet(amt){
     var us = getLocalUsers();
     if(us[currentUser.email]){
       us[currentUser.email].turnoverDone = done;
+      store.set("localUsers", us);
+    }
+  }
+}
+function addTurnoverRequired(amt){
+  var inc = Math.max(0, Math.round(Number(amt) || 0));
+  if(inc <= 0) return;
+  var req = Math.max(0, Math.round(Number((userProfile && userProfile.turnoverRequired) || store.get("turnoverRequired", 0)) || 0)) + inc;
+  store.set("turnoverRequired", req);
+  if(userProfile) userProfile.turnoverRequired = req;
+  renderTurnoverUI();
+  if(fbReady && currentUser && db){
+    db.collection("users").doc(currentUser.uid).update({
+      turnoverRequired: firebase.firestore.FieldValue.increment(inc)
+    }).catch(function(){});
+  }else if(!fbReady && currentUser && currentUser.email){
+    var us = getLocalUsers();
+    if(us[currentUser.email]){
+      us[currentUser.email].turnoverRequired = req;
       store.set("localUsers", us);
     }
   }
@@ -2617,6 +2636,10 @@ function claimBonus(){
   }
   store.set("bonusDate",todayStr());
   balance+=dailyBonusAmount;
+  var _bMult = Math.max(0, Number(refSettings.turnoverMultiplier || 0));
+  if(_bMult > 0){
+    addTurnoverRequired(dailyBonusAmount * _bMult);
+  }
   saveBalance();
   if(fbReady && db && currentUser){
     db.collection("users").doc(currentUser.uid).update({
@@ -2626,7 +2649,7 @@ function claimBonus(){
   logPrizeEvent("🎁 দৈনিক বোনাস", 0, "দৈনিক বোনাস", dailyBonusAmount);
   renderBonus();
   sndWin();
-  toast("🎉 অভিনন্দন! "+fmt(dailyBonusAmount)+" কয়েন বোনাস যোগ হয়েছে।");
+  toast("🎉 অভিনন্দন! "+fmt(dailyBonusAmount)+" কয়েন বোনাস যোগ হয়েছে।"+(_bMult>0?" (টার্নওভার +"+fmt(Math.round(dailyBonusAmount*_bMult))+")":""));
 }
 
 /* ================= drawer / sheet ================= */
