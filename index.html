@@ -99,6 +99,128 @@ section{padding:14px 14px 2px;scroll-margin-top:70px}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .tile{position:relative;border-radius:16px;overflow:hidden;padding:0;text-align:center;border:1px solid rgba(255,255,255,.12);display:block;width:100%}
+/* ---------- animated video-style thumbnails ---------- */
+.vid-thumb{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:inherit}
+.vid-badge{position:absolute;top:5px;left:5px;background:rgba(0,0,0,.62);border:1px solid rgba(255,255,255,.28);color:#ff5d73;font-size:8.5px;font-weight:900;padding:1px 5px;border-radius:999px;letter-spacing:.3px;display:flex;align-items:center;gap:3px;z-index:2}
+.vid-badge i{width:5px;height:5px;border-radius:50%;background:#ff3b5c;display:inline-block;animation:recBlink 1s infinite}
+@keyframes recBlink{0%,100%{opacity:1}50%{opacity:.2}}
+.vt-mines{display:grid;grid-template-columns:repeat(3,20px);gap:4px;transform:rotate(-4deg)}
+.vt-mines span{width:20px;height:20px;border-radius:5px;background:#0d4036;border:1px solid rgba(46,230,168,.35);display:grid;place-items:center;font-size:11px;box-shadow:inset 0 2px 4px rgba(0,0,0,.35)}
+.vt-mines .t1{animation:mPop1 4.2s infinite}
+.vt-mines .t2{animation:mPop2 4.2s infinite}
+.vt-mines .t3{animation:mPop3 4.2s infinite}
+.vt-mines .t4{animation:mBomb 4.2s infinite}
+@keyframes mPop1{0%,10%{transform:scale(1);background:#0d4036}16%,72%{transform:scale(1.08);background:#0f766e;border-color:#2ee6a8}85%,100%{transform:scale(1);background:#0d4036}}
+@keyframes mPop2{0%,28%{transform:scale(1);background:#0d4036}34%,72%{transform:scale(1.08);background:#0f766e;border-color:#2ee6a8}85%,100%{transform:scale(1);background:#0d4036}}
+@keyframes mPop3{0%,45%{transform:scale(1);background:#0d4036}52%,72%{transform:scale(1.08);background:#0f766e;border-color:#2ee6a8}85%,100%{transform:scale(1);background:#0d4036}}
+@keyframes mBomb{0%,62%{transform:scale(1);background:#0d4036}68%,82%{transform:scale(1.12);background:#991b1b;border-color:#ff5d73}90%,100%{transform:scale(1);background:#0d4036}}
+.vt-mult{position:absolute;bottom:5px;right:6px;background:rgba(46,230,168,.2);border:1px solid rgba(46,230,168,.55);color:#ffd23f;font-size:10px;font-weight:900;padding:1px 6px;border-radius:999px;z-index:2;animation:mPulse 1.6s infinite}
+@keyframes mPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.vt-color{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%}
+.vt-orbs{display:flex;gap:7px;align-items:center;justify-content:center}
+.vt-orb{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:900;color:#fff;box-shadow:0 3px 10px rgba(0,0,0,.4)}
+.vt-orb.g{background:linear-gradient(145deg,#22c55e,#15803d);animation:orbBeat 2.4s infinite 0s}
+.vt-orb.v{background:linear-gradient(145deg,#a855f7,#6b21a8);animation:orbBeat 2.4s infinite .8s}
+.vt-orb.r{background:linear-gradient(145deg,#ef4444,#991b1b);animation:orbBeat 2.4s infinite 1.6s}
+@keyframes orbBeat{0%,100%{transform:scale(.92);opacity:.78}33%{transform:scale(1.22);opacity:1;box-shadow:0 0 12px rgba(255,210,63,.75)}}
+.vt-bar{width:62%;height:4px;background:rgba(255,255,255,.18);border-radius:999px;overflow:hidden}
+.vt-bar i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#a855f7,#ef4444);animation:ctProg 3s linear infinite}
+@keyframes ctProg{0%{width:100%}100%{width:0%}}
+
+.vt-crash{position:relative;width:100%;height:100%;overflow:hidden}
+.vt-crash svg{position:absolute;inset:0;width:100%;height:100%}
+.vt-crash .vt-cline{stroke:#ff2e55;stroke-width:3;fill:none;stroke-dasharray:140;stroke-dashoffset:140;animation:vtLine 2.8s ease-in-out infinite}
+.vt-crash .vt-flyer{position:absolute;font-size:20px;left:10%;bottom:14%;animation:vtFly 2.8s ease-in-out infinite;filter:drop-shadow(0 2px 6px rgba(0,0,0,.55))}
+@keyframes vtLine{0%{stroke-dashoffset:140;opacity:.9}78%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes vtFly{0%{left:8%;bottom:12%;transform:rotate(-8deg) scale(.9);opacity:1}76%{left:66%;bottom:58%;transform:rotate(-24deg) scale(1.12);opacity:1}100%{left:96%;bottom:84%;transform:rotate(-32deg) scale(.85);opacity:0}}
+
+.vt-slot{display:flex;gap:3px;padding:4px 6px;border-radius:10px;background:rgba(0,0,0,.42);border:1px solid rgba(255,210,63,.45);overflow:hidden;height:44px}
+.vt-reel{width:22px;height:36px;overflow:hidden;position:relative;border-radius:5px;background:rgba(255,255,255,.08)}
+.vt-reel-in{display:flex;flex-direction:column;align-items:center;font-size:17px;line-height:36px;animation:vtSpin 2.2s cubic-bezier(.45,.05,.55,.95) infinite}
+.vt-reel.r2 .vt-reel-in{animation-delay:.22s}
+.vt-reel.r3 .vt-reel-in{animation-delay:.44s}
+@keyframes vtSpin{0%,12%{transform:translateY(0)}45%,58%{transform:translateY(-72px)}88%,100%{transform:translateY(-108px)}}
+
+.vt-wheel{position:relative;width:54px;height:54px;border-radius:50%;background:conic-gradient(#ef4444 0 45deg,#f59e0b 45deg 90deg,#10b981 90deg 135deg,#3b82f6 135deg 180deg,#a855f7 180deg 225deg,#ec4899 225deg 270deg,#eab308 270deg 315deg,#06b6d4 315deg 360deg);border:2.5px solid #ffd23f;box-shadow:0 4px 12px rgba(0,0,0,.45);animation:vtWheelSpin 3.6s linear infinite;display:grid;place-items:center}
+.vt-wheel::after{content:"";position:absolute;top:-5px;left:50%;transform:translateX(-50%);border-left:5px solid transparent;border-right:5px solid transparent;border-top:8px solid #fff}
+.vt-wheel span{font-size:18px;background:#0f172a;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;border:1px solid #ffd23f;animation:vtWheelCounter 3.6s linear infinite}
+@keyframes vtWheelSpin{to{transform:rotate(360deg)}}
+@keyframes vtWheelCounter{to{transform:rotate(-360deg)}}
+
+.vt-dice{font-size:32px;display:inline-block;animation:vtDiceRoll 2.2s ease-in-out infinite;filter:drop-shadow(0 6px 8px rgba(0,0,0,.48))}
+@keyframes vtDiceRoll{0%,100%{transform:translateY(0) rotate(0deg) scale(1)}25%{transform:translateY(-8px) rotate(-18deg) scale(1.08)}50%{transform:translateY(0) rotate(12deg) scale(.96)}75%{transform:translateY(-5px) rotate(-8deg) scale(1.05)}}
+
+.vt-cards{position:relative;width:54px;height:46px}
+.vt-card{position:absolute;width:30px;height:42px;border-radius:6px;background:linear-gradient(155deg,#fff,#e2e8f0);border:1.5px solid #ffd23f;display:grid;place-items:center;font-size:16px;font-weight:900;color:#b91c1c;box-shadow:0 4px 10px rgba(0,0,0,.45)}
+.vt-card.c1{left:4px;top:3px;transform:rotate(-12deg);animation:vtCardL 2.6s ease-in-out infinite}
+.vt-card.c2{right:4px;top:1px;color:#0f172a;transform:rotate(10deg);animation:vtCardR 2.6s ease-in-out infinite}
+@keyframes vtCardL{0%,100%{transform:rotate(-12deg) translateX(0)}50%{transform:rotate(-22deg) translateX(-4px) translateY(-3px)}}
+@keyframes vtCardR{0%,100%{transform:rotate(10deg) translateX(0)}50%{transform:rotate(20deg) translateX(4px) translateY(-3px)}}
+
+.vt-fish{position:relative;width:100%;height:100%;overflow:hidden}
+.vt-fish .swimmer{position:absolute;font-size:28px;top:30%;animation:vtSwim 3.4s ease-in-out infinite;filter:drop-shadow(0 4px 8px rgba(0,0,0,.45))}
+.vt-fish .bub{position:absolute;bottom:8px;width:6px;height:6px;border-radius:50%;border:1px solid rgba(255,255,255,.7);animation:vtBub 2.2s linear infinite}
+.vt-fish .bub.b1{left:22%;animation-delay:0s}
+.vt-fish .bub.b2{left:58%;animation-delay:.7s;width:5px;height:5px}
+.vt-fish .bub.b3{left:78%;animation-delay:1.3s;width:4px;height:4px}
+@keyframes vtSwim{0%{left:-14%;transform:translateY(0) scaleX(1)}48%{left:62%;transform:translateY(-8px) scaleX(1)}50%{left:62%;transform:translateY(-8px) scaleX(-1)}98%{left:-14%;transform:translateY(4px) scaleX(-1)}100%{left:-14%;transform:translateY(0) scaleX(1)}}
+@keyframes vtBub{0%{transform:translateY(0);opacity:.9}100%{transform:translateY(-44px);opacity:0}}
+
+.vt-plinko{position:relative;width:64px;height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.vt-pegs{display:flex;flex-direction:column;gap:5px;align-items:center}
+.vt-pegs div{display:flex;gap:8px}
+.vt-pegs i{width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.75);display:block}
+.vt-pball{position:absolute;top:2px;left:50%;width:9px;height:9px;border-radius:50%;background:#ffd23f;box-shadow:0 0 8px #ffd23f;animation:vtDrop 2s ease-in infinite}
+@keyframes vtDrop{0%{transform:translate(-4px,0);opacity:1}35%{transform:translate(8px,16px)}68%{transform:translate(-10px,32px)}92%{transform:translate(6px,46px);opacity:1}100%{transform:translate(6px,48px);opacity:0}}
+
+/* ---------- mines game ---------- */
+.mines-wrap{background:radial-gradient(120% 90% at 50% 0%,#0f3b32,#06221c 65%,#031410);border:1.5px solid rgba(46,230,168,.38);border-radius:18px;padding:12px 10px}
+.mines-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;font-size:13px}
+.mines-head .mult-pill{background:rgba(255,210,63,.16);border:1px solid rgba(255,210,63,.45);color:var(--gold);font-weight:900;padding:4px 10px;border-radius:999px;font-size:14px}
+.mines-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-bottom:12px}
+.m-cell{aspect-ratio:1/1;border-radius:12px;background:linear-gradient(160deg,#0f4c40,#093028);border:1.5px solid rgba(46,230,168,.28);font-size:24px;display:grid;place-items:center;box-shadow:0 4px 0 #041914;transition:transform .1s,background .15s}
+.m-cell:active{transform:translateY(2px);box-shadow:0 2px 0 #041914}
+.m-cell.gem{background:linear-gradient(150deg,#0f766e,#064e3b);border-color:#2ee6a8;box-shadow:0 0 12px rgba(46,230,168,.38)}
+.m-cell.bomb{background:linear-gradient(150deg,#dc2626,#7f1d1d);border-color:#ff5d73;box-shadow:0 0 14px rgba(255,93,115,.5)}
+.m-cell.dim{opacity:.52}
+.m-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:9px}
+.m-row .lbl{font-size:12.5px;color:var(--muted);font-weight:700;margin-right:2px}
+.m-chip{background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:999px;padding:6px 11px;font-size:12.5px;font-weight:800;color:#d9f2e9;min-height:32px}
+.m-chip.on{background:var(--grad-orange);border-color:transparent;color:#fff}
+.m-action{width:100%;padding:13px;border-radius:14px;font-size:16px;font-weight:900;background:var(--grad-orange);color:#fff;box-shadow:0 6px 18px rgba(255,122,0,.35)}
+.m-action.cash{background:linear-gradient(135deg,#10b981,#059669);box-shadow:0 6px 18px rgba(16,185,129,.4)}
+.m-action:disabled{opacity:.55;box-shadow:none}
+
+/* ---------- color prediction game ---------- */
+.ct-wrap{background:radial-gradient(120% 90% at 50% 0%,#1f1842,#0e0d24 65%,#070614);border:1.5px solid rgba(168,85,247,.42);border-radius:18px;padding:12px 10px}
+.ct-top{display:flex;align-items:center;justify-content:space-between;gap:8px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:10px 12px;margin-bottom:10px}
+.ct-timer{font-size:28px;font-weight:900;color:var(--gold);line-height:1;font-variant-numeric:tabular-nums}
+.ct-timer.lock{color:#ff5d73}
+.ct-reveal{height:58px;border-radius:12px;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:10px;font-size:18px;font-weight:900}
+.ct-ball{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:18px;font-weight:900;color:#fff;box-shadow:0 3px 10px rgba(0,0,0,.45)}
+.ct-ball.green{background:linear-gradient(145deg,#22c55e,#15803d)}
+.ct-ball.red{background:linear-gradient(145deg,#ef4444,#991b1b)}
+.ct-ball.violet{background:linear-gradient(145deg,#a855f7,#6b21a8)}
+.ct-ball.gv{background:linear-gradient(135deg,#22c55e 50%,#a855f7 50%)}
+.ct-ball.rv{background:linear-gradient(135deg,#ef4444 50%,#a855f7 50%)}
+.ct-hist{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px;scrollbar-width:none}
+.ct-hist::-webkit-scrollbar{display:none}
+.ct-hball{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:900;color:#fff}
+.ct-colors{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.ct-cbtn{padding:11px 6px;border-radius:12px;font-weight:900;font-size:14px;color:#fff;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.ct-cbtn small{display:block;font-size:11px;opacity:.9;font-weight:700}
+.ct-cbtn.g{background:linear-gradient(145deg,#22c55e,#15803d)}
+.ct-cbtn.v{background:linear-gradient(145deg,#a855f7,#6b21a8)}
+.ct-cbtn.r{background:linear-gradient(145deg,#ef4444,#991b1b)}
+.ct-nums{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:10px}
+.ct-nbtn{padding:9px 0;border-radius:10px;font-size:16px;font-weight:900;color:#fff;border:1px solid rgba(255,255,255,.2)}
+.ct-nbtn.n0{background:linear-gradient(135deg,#ef4444 50%,#a855f7 50%)}
+.ct-nbtn.n5{background:linear-gradient(135deg,#22c55e 50%,#a855f7 50%)}
+.ct-nbtn.odd{background:linear-gradient(145deg,#22c55e,#15803d)}
+.ct-nbtn.even{background:linear-gradient(145deg,#ef4444,#991b1b)}
+.ct-mybets{background:rgba(0,0,0,.32);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:12.5px;max-height:110px;overflow-y:auto}
+.ct-cbtn:disabled,.ct-nbtn:disabled{opacity:.48;cursor:default}
+
 .tile .art.has-img{padding:0;overflow:hidden}
 .tile .art .custom-thumb{width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit}
 .tile .art{position:relative;display:grid;place-items:center}
@@ -186,6 +308,8 @@ footer .flogo{font-size:19px;font-weight:900;color:#fff;margin-bottom:6px}
 .dep-method-card.bkash{background:linear-gradient(145deg,#e2136e,#9d0d4d)}
 .dep-method-card.nagad{background:linear-gradient(145deg,#f26522,#c71e2b)}
 .dep-method-card.rocket{background:linear-gradient(145deg,#8c3494,#561a5e)}
+.pay-custom-logo{width:28px;height:28px;object-fit:contain;border-radius:7px;display:inline-block;vertical-align:middle}
+.pay-custom-logo.sm{width:20px;height:20px;border-radius:5px;margin-right:4px}
 .dep-method-card .m-ic{font-size:28px;line-height:1}
 .dep-method-card .m-name{font-size:15px;line-height:1.15}
 .dep-method-card .m-en{font-size:11px;font-weight:700;opacity:.88;letter-spacing:.3px}
@@ -437,6 +561,18 @@ footer .flogo{font-size:19px;font-weight:900;color:#fff;margin-bottom:6px}
 .bets-list{margin-top:8px;text-align:left}
 .bets-list .brow{display:grid;grid-template-columns:1.2fr 1fr .8fr 1fr;gap:6px;padding:7px 9px;border-radius:10px;font-size:13px;font-weight:700;color:#dbeafe}
 .bets-list .brow:nth-child(odd){background:rgba(255,255,255,.06)}
+.live-summary{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin-top:8px;padding:7px 10px;border-radius:11px;background:rgba(15,23,42,.72);border:1px solid rgba(148,163,184,.22);font-size:12px;font-weight:800;color:#e2e8f0}
+.live-summary .ls-tot{color:#93c5fd}
+.live-summary .ls-win{color:#4ade80}
+.live-summary .ls-lose{color:#f87171}
+.live-summary .ls-crash{color:#fb7185}
+.live-feed-box{margin-top:10px;padding:8px;border-radius:12px;background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.1);text-align:left}
+.lf-rows{margin-top:6px;display:flex;flex-direction:column;gap:3px;max-height:170px;overflow-y:auto}
+.lf-row{display:grid;grid-template-columns:1.25fr .9fr .95fr .9fr;gap:4px;padding:5px 8px;border-radius:8px;font-size:12px;font-weight:700;color:#e2e8f0;background:rgba(255,255,255,.04)}
+.lf-row.head{color:#94a3b8;font-size:11px;background:transparent;padding-bottom:2px}
+.lf-row .lf-win{color:#4ade80;text-align:right}
+.lf-row .lf-lose{color:#f87171;text-align:right}
+.lf-row .lf-wait{color:#cbd5e1;text-align:right}
 .bets-list .brow.head{color:#93b8e8;font-size:11.5px;letter-spacing:.4px}
 .bets-list .win-amt{color:#2ee6a8;font-weight:900}
 .bets-list .lose-amt{color:#ff8fa3}
@@ -985,18 +1121,51 @@ var dailyBonusAmount = 500;
 var paymentSettings = {
   bkashNumber: "",
   bkashType: "সেন্ড মানি",
+  bkashLogo: "",
   nagadNumber: "",
   nagadType: "ক্যাশআউট (এজেন্ট)",
+  nagadLogo: "",
   rocketNumber: "",
   rocketType: "সেন্ড মানি",
+  rocketLogo: "",
+  withdrawLogo: "",
   minDeposit: 100,
   minWithdraw: 100
 };
 var DEP_METHODS = {
-  bKash:  { key: "bKash",  cls: "bkash",  icon: "💗", bn: "বিকাশ", en: "bKash",  numKey: "bkashNumber",  typeKey: "bkashType" },
-  Nagad:  { key: "Nagad",  cls: "nagad",  icon: "🧡", bn: "নগদ",   en: "Nagad",  numKey: "nagadNumber",  typeKey: "nagadType" },
-  Rocket: { key: "Rocket", cls: "rocket", icon: "💜", bn: "রকেট",  en: "Rocket", numKey: "rocketNumber", typeKey: "rocketType" }
+  bKash:  { key: "bKash",  cls: "bkash",  icon: "💗", bn: "বিকাশ", en: "bKash",  numKey: "bkashNumber",  typeKey: "bkashType",  logoKey: "bkashLogo" },
+  Nagad:  { key: "Nagad",  cls: "nagad",  icon: "🧡", bn: "নগদ",   en: "Nagad",  numKey: "nagadNumber",  typeKey: "nagadType",  logoKey: "nagadLogo" },
+  Rocket: { key: "Rocket", cls: "rocket", icon: "💜", bn: "রকেট",  en: "Rocket", numKey: "rocketNumber", typeKey: "rocketType", logoKey: "rocketLogo" }
 };
+function methodLogoHTML(key, small){
+  var m = DEP_METHODS[key]; if(!m) return "";
+  var url = paymentSettings[m.logoKey] || "";
+  if(url) return '<img class="pay-custom-logo'+(small?' sm':'')+'" src="'+url+'" alt="'+m.en+'" />';
+  return m.icon;
+}
+function applyPaymentLogos(){
+  [
+    ["pickBkash", "bKash"], ["pickNagad", "Nagad"], ["pickRocket", "Rocket"],
+    ["wdPickBkash", "bKash"], ["wdPickNagad", "Nagad"], ["wdPickRocket", "Rocket"]
+  ].forEach(function(pair){
+    var el = $(pair[0]); if(!el) return;
+    var ic = el.querySelector(".m-ic");
+    if(ic) ic.innerHTML = methodLogoHTML(pair[1], false);
+  });
+  var wdBtn = $("drawerWithdraw");
+  if(wdBtn){
+    var ico = paymentSettings.withdrawLogo
+      ? '<img class="pay-custom-logo sm" src="'+paymentSettings.withdrawLogo+'" alt="Withdraw" />'
+      : '💸 ';
+    wdBtn.innerHTML = ico + 'উইথড্র <span class="arr">›</span>';
+  }
+  var wdTitle = $("wdModalTitle");
+  if(wdTitle){
+    wdTitle.innerHTML = (paymentSettings.withdrawLogo
+      ? '<img class="pay-custom-logo" src="'+paymentSettings.withdrawLogo+'" alt="Withdraw" style="margin-right:6px" />'
+      : '') + '<span class="sonar">উইথ</span><span class="coin">ড্র</span>';
+  }
+}
 var selectedDepMethod = null;
 var myDepositRequests = [];
 var depUnsub = null;
@@ -1358,6 +1527,11 @@ if(fbReady){
       paymentSettings.rocketType = String(d.rocketType || "সেন্ড মানি").trim();
       paymentSettings.minDeposit = Math.max(1, Number(d.minDeposit || 100));
       paymentSettings.minWithdraw = Math.max(1, Number(d.minWithdraw || 100));
+      paymentSettings.bkashLogo = String(d.bkashLogo || "");
+      paymentSettings.nagadLogo = String(d.nagadLogo || "");
+      paymentSettings.rocketLogo = String(d.rocketLogo || "");
+      paymentSettings.withdrawLogo = String(d.withdrawLogo || "");
+      applyPaymentLogos();
       renderDepositUI();
       renderWithdrawUI();
     }
@@ -1394,6 +1568,11 @@ if(fbReady){
   paymentSettings.minWithdraw = savedSettings.minWithdraw !== undefined
     ? Math.max(1, Number(savedSettings.minWithdraw || 100))
     : 100;
+  paymentSettings.bkashLogo = String(savedSettings.bkashLogo || "");
+  paymentSettings.nagadLogo = String(savedSettings.nagadLogo || "");
+  paymentSettings.rocketLogo = String(savedSettings.rocketLogo || "");
+  paymentSettings.withdrawLogo = String(savedSettings.withdrawLogo || "");
+  applyPaymentLogos();
 
   var savedEmail = store.get("localUserEmail", TEST_ACCOUNT.email);
   if(savedEmail){
@@ -1429,6 +1608,11 @@ if(fbReady){
       if(stg.rocketType !== undefined) paymentSettings.rocketType = String(stg.rocketType || "সেন্ড মানি").trim();
       if(stg.minDeposit !== undefined) paymentSettings.minDeposit = Math.max(1, Number(stg.minDeposit || 100));
       if(stg.minWithdraw !== undefined) paymentSettings.minWithdraw = Math.max(1, Number(stg.minWithdraw || 100));
+      if(stg.bkashLogo !== undefined) paymentSettings.bkashLogo = String(stg.bkashLogo || "");
+      if(stg.nagadLogo !== undefined) paymentSettings.nagadLogo = String(stg.nagadLogo || "");
+      if(stg.rocketLogo !== undefined) paymentSettings.rocketLogo = String(stg.rocketLogo || "");
+      if(stg.withdrawLogo !== undefined) paymentSettings.withdrawLogo = String(stg.withdrawLogo || "");
+      applyPaymentLogos();
       renderDepositUI();
       renderWithdrawUI();
     }else if(ev.key === "sonarcoin_depositRequests"){
@@ -1518,6 +1702,7 @@ function renderDepositUI(){
     if(card) card.classList.toggle("unset", !info.number);
     if(tEl) tEl.textContent = info.number ? info.type : "নম্বর নেই";
   });
+  applyPaymentLogos();
 
   if(picker && detail){
     if(selectedDepMethod && DEP_METHODS[selectedDepMethod]){
@@ -1530,7 +1715,7 @@ function renderDepositUI(){
         box.className = "dep-box " + cur.meta.cls;
       }
       if(subEl) subEl.textContent = cur.meta.bn + "-এ টাকা পাঠিয়ে ট্রানজেকশন আইডি (TrxID) সাবমিট করুন";
-      $("depBrandLabel").textContent = cur.meta.icon + " " + cur.meta.bn + " (" + cur.meta.en + ")";
+      $("depBrandLabel").innerHTML = methodLogoHTML(cur.meta.key, true) + " " + cur.meta.bn + " (" + cur.meta.en + ")";
       $("depTypeBadge").textContent = cur.type;
       $("depTypeText").textContent = cur.type;
       $("depTipMethod").textContent = cur.meta.bn;
@@ -1924,6 +2109,8 @@ var SECTIONS=[
     G("pirate","সমুদ্রের ধন","🏴‍☠️","slot","linear-gradient(150deg,#0369a1,#082f49)","স্লট মেশিন")
   ]},
   {id:"mini",title:"🎲 মিনি গেমস",layout:"grid2",games:[
+    G("mines","মাইনস","💎","mines","linear-gradient(150deg,#0f766e,#042f2e)","হীরা খুঁজো, ক্যাশআউট"),
+    G("colortrade","কালার ট্রেড","🎨","color","linear-gradient(150deg,#6b21a8,#1e1b4b)","৩০ সেকেন্ডের রঙের খেলা"),
     G("plinko","প্লিঙ্কো","🔵","plinko","linear-gradient(150deg,#4f46e5,#1e1b4b)","বল ফেলো, গুণ জেতো"),
     G("ufo","রকেট রাইড","🛸","crash","linear-gradient(150deg,#7c3aed,#2e1065)","ক্র্যাশ গেম"),
     G("coinwheel","কয়েন চাকা","🪙","wheel","linear-gradient(150deg,#d97706,#78350f)","ভাগ্যের চাকা"),
@@ -1964,9 +2151,70 @@ function tileHTML(g){
   var fav = favorites.indexOf(g.id)>-1;
   var disabled = isGameDisabled(g.id);
   var customImg = gameStatuses[g.id] && gameStatuses[g.id].image ? String(gameStatuses[g.id].image) : "";
-  var artHTML = customImg
-    ? '<span class="art has-img" style="background:'+g.grad+'"><img class="custom-thumb" src="'+customImg+'" alt="'+g.name+'" /></span>'
-    : '<span class="art" style="background:'+g.grad+'"><span class="emo">'+g.emo+'</span></span>';
+  var customVid = gameStatuses[g.id] && gameStatuses[g.id].video ? String(gameStatuses[g.id].video).trim() : "";
+  var artHTML;
+  if(customVid){
+    artHTML = '<span class="art has-img" style="background:'+g.grad+'">'+
+      '<span class="vid-thumb"><span class="vid-badge"><i></i>LIVE</span>'+
+      '<video class="custom-thumb" src="'+escapeHtml(customVid)+'" autoplay loop muted playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit"></video>'+
+      '</span></span>';
+  }else if(customImg){
+    artHTML = '<span class="art has-img" style="background:'+g.grad+'"><img class="custom-thumb" src="'+customImg+'" alt="'+g.name+'" /></span>';
+  }else if(g.id === "mines"){
+    artHTML = '<span class="art has-img" style="background:radial-gradient(circle at 50% 40%,#0f5132,#041c18)">'+
+      '<span class="vid-thumb"><span class="vid-badge"><i></i>LIVE</span>'+
+      '<span class="vt-mines">'+
+        '<span class="t1">💎</span><span></span><span class="t3">💎</span>'+
+        '<span></span><span class="t4">💣</span><span></span>'+
+        '<span class="t2">💎</span><span></span><span></span>'+
+      '</span><span class="vt-mult">×3.2</span></span></span>';
+  }else if(g.id === "colortrade"){
+    artHTML = '<span class="art has-img" style="background:radial-gradient(circle at 50% 35%,#3b1764,#0d0820)">'+
+      '<span class="vid-thumb"><span class="vid-badge"><i></i>30s</span>'+
+      '<span class="vt-color"><span class="vt-orbs">'+
+        '<span class="vt-orb g">3</span><span class="vt-orb v">5</span><span class="vt-orb r">8</span>'+
+      '</span><span class="vt-bar"><i></i></span></span></span></span>';
+  }else if(g.engine === "crash"){
+    var multLbl = g.id === "balloon" ? "3.8x" : (g.id === "ufo" ? "5.2x" : "2.4x");
+    artHTML = '<span class="art has-img" style="background:'+g.grad+'">'+
+      '<span class="vid-thumb"><span class="vid-badge"><i></i>LIVE</span>'+
+      '<span class="vt-crash"><svg viewBox="0 0 100 80" preserveAspectRatio="none"><path class="vt-cline" d="M8,68 Q48,60 88,16"/></svg>'+
+      '<span class="vt-flyer">'+g.emo+'</span></span><span class="vt-mult">'+multLbl+'</span></span></span>';
+  }else if(g.engine === "slot"){
+    var rSyms = g.emo+"|7️⃣|💎|"+g.emo;
+    var items = rSyms.split("|").map(function(x){ return '<span>'+x+'</span>'; }).join("");
+    artHTML = '<span class="art has-img" style="background:'+g.grad+'">'+
+      '<span class="vid-thumb"><span class="vid-badge"><i></i>LIVE</span>'+
+      '<span class="vt-slot"><span class="vt-reel"><span class="vt-reel-in">'+items+'</span></span>'+
+      '<span class="vt-reel r2"><span class="vt-reel-in">'+items+'</span></span>'+
+      '<span class="vt-reel r3"><span class="vt-reel-in">'+items+'</span></span></span></span></span>';
+  }else if(g.engine === "wheel"){
+    artHTML = '<span class="art has-img" style="background:'+g.grad+'">'+
+      '<span class="vid-thumb"><span class="vid-badge"><i></i>LIVE</span>'+
+      '<span class="vt-wheel"><span>'+g.emo+'</span></span></span></span>';
+  }else if(g.engine === "dice"){
+    artHTML = '<span class="art has-img" style="background:'+g.grad+'">'+
+      '<span class="vid-thumb"><span class="vid-badge"><i></i>LIVE</span>'+
+      '<span class="vt-dice">'+g.emo+'</span></span></span>';
+  }else if(g.engine === "hilo"){
+    artHTML = '<span class="art has-img" style="background:'+g.grad+'">'+
+      '<span class="vid-thumb"><span class="vid-badge"><i></i>LIVE</span>'+
+      '<span class="vt-cards"><span class="vt-card c1">'+g.emo+'</span><span class="vt-card c2">A♠</span></span></span></span>';
+  }else if(g.engine === "fish"){
+    artHTML = '<span class="art has-img" style="background:'+g.grad+'">'+
+      '<span class="vid-thumb"><span class="vid-badge"><i></i>LIVE</span>'+
+      '<span class="vt-fish"><span class="swimmer">'+g.emo+'</span>'+
+      '<i class="bub b1"></i><i class="bub b2"></i><i class="bub b3"></i></span></span></span>';
+  }else if(g.engine === "plinko"){
+    artHTML = '<span class="art has-img" style="background:'+g.grad+'">'+
+      '<span class="vid-thumb"><span class="vid-badge"><i></i>LIVE</span>'+
+      '<span class="vt-plinko"><span class="vt-pball"></span><span class="vt-pegs">'+
+      '<div><i></i><i></i></div><div><i></i><i></i><i></i></div><div><i></i><i></i><i></i><i></i></div>'+
+      '</span></span><span class="vt-mult">×10</span></span></span>';
+  }else{
+    artHTML = '<span class="art has-img" style="background:'+g.grad+'">'+
+      '<span class="vid-thumb"><span class="vid-badge"><i></i>LIVE</span><span class="vt-dice">'+g.emo+'</span></span></span>';
+  }
   return '<div style="position:relative">'+
     '<button class="tile'+(disabled?' locked-game':'')+'" data-play="'+g.id+'" aria-label="'+g.name+' খেলো">'+
     '<span class="hot-badge'+(disabled?' off':'')+'">'+(disabled?'বন্ধ':'HOT')+'</span>'+
@@ -2166,6 +2414,8 @@ function cleanupGame(){
   if(typeof fishState!=="undefined"&&fishState){ fishState.alive=false; fishState=null; }
   if(typeof plinkoState!=="undefined"&&plinkoState){ plinkoState.alive=false; plinkoState.autoRisk=null; plinkoState=null; }
   if(typeof aceState!=="undefined"&&aceState){ aceState.auto=false; aceState=null; }
+  if(typeof minesState!=="undefined"&&minesState){ minesState.alive=false; minesState=null; }
+  if(typeof colorState!=="undefined"&&colorState){ colorState.alive=false; colorState=null; }
 }
 function setResult(msg,cls){
   var r=$("result");
@@ -2226,6 +2476,8 @@ var LOBBY_RULES={
   slot:"বাম থেকে ৩+ কলামে একই অক্ষর ও রঙের কার্ড মিললেই জয়। জেতা কার্ড পড়ে গিয়ে নতুন কার্ড আসবে, ধাপ বাড়বে ×1 → ×2 → ×3 → ×5।",
   crash:"ওড়ার আগে বাজি ধরো, উড়ে যাওয়ার আগে ক্যাশ আউট করো। যত দেরি, গুণ তত বেশি — কিন্তু উড়ে গেলে সব হার!",
   plinko:"বলটা পেগে ধাক্কা খেতে খেতে নিচের ঘরে পড়বে। ধারের ঘরে সবচেয়ে বেশি গুণ, মাঝখানে সবচেয়ে কম!",
+  mines:"৫×৫ বক্সে হীরা খুঁজো! বোমা এড়িয়ে যত বেশি হীরা বের করবে গুণ তত বাড়বে—যেকোনো সময় ক্যাশআউট করো!",
+  color:"প্রতি ৩০ সেকেন্ডে সবুজ (২×), বেগুনি (৪.৫×), লাল (২×) বা ০–৯ নম্বর (৯×) ধরে বাজি ধরো!",
   fish:"মাছের গায়ে ট্যাপ করলেই কামান গুলি ছুড়বে। বড় পুরস্কারের প্রাণীটা ধরলে সবচেয়ে বেশি কয়েন!",
   wheel:"চাকা ঘোরাও — উপরের চিহ্ন যেই ঘরে থামবে, বেটের সেই গুণ কয়েন জিতবে। সর্বোচ্চ ১০ গুণ!",
   dice:"ডাইসে ছোট (১–৩) আসবে নাকি বড় (৪–৬) — ঠিক অনুমান করলেই ১.৯ গুণ জয়!",
@@ -2259,7 +2511,7 @@ function openGame(id){
 
   var isAce=g.engine==="slot";
   var stheme=isAce?SLOT_THEMES[g.id]:null;
-  var engineSub={crash:"ক্র্যাশ গেম",plinko:"মিনি গেম",wheel:"ভাগ্যের চাকা",dice:"ছোট না বড়",fish:"কামান-শুটার",hilo:"বড় না ছোট"};
+  var engineSub={crash:"ক্র্যাশ গেম",mines:"মাইনস গেম",color:"কালার ট্রেড",plinko:"মিনি গেম",wheel:"ভাগ্যের চাকা",dice:"ছোট না বড়",fish:"কামান-শুটার",hilo:"বড় না ছোট"};
 
   var html=
     (gameStatuses[g.id] && gameStatuses[g.id].image
@@ -2799,6 +3051,26 @@ ENGINES.slot={
 
 /* ---- crash (aviator style, dual panels) ---- */
 var crashState=null;
+var SHARED_EN_NAMES=[
+  "has***san","rak***ib","tan***vir","saj***id","fah***im","mah***mud","ash***raf","sha***riar",
+  "sam***ir","raf***i","na***im","kam***al","jub***ayer","meh***edi","im***ran","ar***if",
+  "sum***on","riy***ad","sal***im","shu***vo","nir***ob","al***ex","da***vid","jo***hn",
+  "ma***rk","ri***yan","za***id","fa***ris","om***ar","bi***lal","ad***am","li***am",
+  "no***ah","le***o","em***il","to***ny","ch***ris","ra***yan","sa***kib","ta***mi",
+  "na***bil","ab***ir","tu***shar","mo***hin","sh***ahin","ra***sel","so***hel","ru***bel"
+];
+function pickEnPlayers(minN, maxN){
+  var pool=SHARED_EN_NAMES.slice();
+  for(var i=pool.length-1;i>0;i--){
+    var j=Math.floor(Math.random()*(i+1));
+    var tmp=pool[i]; pool[i]=pool[j]; pool[j]=tmp;
+  }
+  var cnt=minN+Math.floor(Math.random()*(maxN-minN+1));
+  return pool.slice(0,cnt).map(function(nm){
+    var tag=Math.random()<0.4?String(10+Math.floor(Math.random()*89)):"";
+    return nm+tag;
+  });
+}
 ENGINES.crash={
   setup:function(g){
     $("betRow").style.display="none";
@@ -2841,6 +3113,7 @@ ENGINES.crash={
         '</div></div>'+
       '<div class="bet-panels">'+panelHTML(1)+panelHTML(2)+'</div>'+
       '<div class="crash-tabs"><button id="ctAll" class="on">সকল বাজি</button><button id="ctMine">আমার</button><button id="ctTop">শীর্ষ</button></div>'+
+      '<div class="live-summary" id="crashSummary"></div>'+
       '<div class="bets-list" id="betsList"></div></div>';
     $("controls").innerHTML="";
     $("paytable").innerHTML=th.vehicle+" "+g.name+" • দুটো প্যানেলেই আলাদা বাজি ধরা যায়। ওড়ার সময় কমলা ক্যাশ আউট বাটনে চাপ দিলে বাজি × গুণ কয়েন জিতবে।";
@@ -2865,20 +3138,38 @@ ENGINES.crash={
       var row=$("histRow"); row.scrollLeft=row.scrollWidth;
     }
     function genFake(){
-      var pool=FAKE_NAMES.slice();
-      for(var i=pool.length-1;i>0;i--){
-        var j=Math.floor(Math.random()*(i+1));
-        var tmp=pool[i]; pool[i]=pool[j]; pool[j]=tmp;
-      }
-      var count=8+Math.floor(Math.random()*3); // 8–10 নতুন প্লেয়ার প্রতি রাউন্ডে
-      st.fake=pool.slice(0,count).map(function(nm){
-        var tag=Math.random()<0.35?String(10+Math.floor(Math.random()*89)):"";
+      st.totalCount=215+Math.floor(Math.random()*145); // প্রতি রাউন্ডে ২১৫–৩৫৯ জন প্লেয়ার
+      st.wonTotal=0; st.lostTotal=0;
+      var names=pickEnPlayers(12,16);
+      st.fake=names.map(function(nm){
         var betAmt=[20,50,100,200,500,1000][Math.floor(Math.random()*6)];
-        var cash=Math.random()<0.62?Math.round((1.1+Math.random()*4.5)*100)/100:0;
-        return {name:nm+tag,bet:betAmt,cash:cash,win:cash?Math.round(betAmt*cash):0};
+        var target=Math.random()<0.65?Math.round((1.12+Math.random()*3.8)*100)/100:0;
+        return {name:nm,bet:betAmt,target:target,cash:0,win:0,status:"wait"};
       });
     }
     function renderList(){
+      var wonCnt=0, lostCnt=0;
+      st.fake.forEach(function(f){
+        if(f.status==="win") wonCnt++;
+        else if(f.status==="lose") lostCnt++;
+      });
+      var sumEl=$("crashSummary");
+      if(sumEl){
+        var tot=st.totalCount||st.fake.length;
+        var scaledWon=st.fake.length?Math.round((wonCnt/st.fake.length)*tot):0;
+        if(st.phase==="crashed"){
+          var wDisp=st.wonTotal||scaledWon;
+          var lDisp=Math.max(0,tot-wDisp);
+          sumEl.innerHTML='<span class="ls-crash">💥 ফাইটা গেছে '+st.crashAt.toFixed(2)+'x ('+tot+' জন)</span>'+
+            '<span><span class="ls-win">✅ '+wDisp+' জন পাইছে</span> • <span class="ls-lose">❌ '+lDisp+' জন পায় নাই</span></span>';
+        }else if(st.phase==="flying"){
+          sumEl.innerHTML='<span class="ls-tot">👥 মোট '+tot+' জন ধরছে</span>'+
+            '<span class="ls-win">✅ '+scaledWon+' জন তুললো</span>';
+        }else{
+          sumEl.innerHTML='<span class="ls-tot">👥 এই রাউন্ডে '+tot+' জন ধরছে</span>'+
+            '<span style="color:#cbd5e1">অপেক্ষায়…</span>';
+        }
+      }
       var head='<div class="brow head"><span>খেলোয়াড়</span><span>বাজি</span><span>গুণ</span><span>জয়</span></div>';
       var rows="";
       if(st.tab==="mine"){
@@ -2891,9 +3182,12 @@ ENGINES.crash={
         var list=st.fake.slice();
         if(st.tab==="top") list.sort(function(a,b){return b.win-a.win;});
         rows=list.map(function(f){
+          var multTxt=f.status==="win"?f.cash.toFixed(2)+'x':(f.status==="lose"?'💥':'—');
+          var resCls=f.status==="win"?'win-amt':(f.status==="lose"?'lose-amt':'');
+          var resTxt=f.status==="win"?'+'+fmt(f.win):(f.status==="lose"?'-'+fmt(f.bet):'—');
           return '<div class="brow"><span>'+f.name+'</span><span>🪙'+fmt(f.bet)+'</span>'+
-            '<span>'+(f.cash?f.cash.toFixed(2)+'x':'—')+'</span>'+
-            '<span class="'+(f.win?'win-amt':'lose-amt')+'">'+(f.win?'+'+fmt(f.win):'—')+'</span></div>';
+            '<span>'+multTxt+'</span>'+
+            '<span class="'+resCls+'">'+resTxt+'</span></div>';
         }).join("");
       }
       $("betsList").innerHTML=head+rows;
@@ -3008,6 +3302,16 @@ ENGINES.crash={
           pl.style.transform="rotate("+tilt.toFixed(1)+"deg)";
         }
         drawAviatorCurve(xPct+1.5, yPct+3.5);
+        var anyFakeCash=false;
+        st.fake.forEach(function(f){
+          if(f.status==="wait" && f.target>0 && st.mult>=f.target){
+            f.status="win";
+            f.cash=Math.round(st.mult*100)/100;
+            f.win=Math.round(f.bet*f.cash);
+            anyFakeCash=true;
+          }
+        });
+        if(anyFakeCash) renderList();
         [1,2].forEach(function(n){
           var p=st.panels[n];
           if(p.auto&&p.placed>0&&!p.cashed){
@@ -3036,7 +3340,15 @@ ENGINES.crash={
         pl.style.opacity="0";
       }
       var m=$("skyMult"); m.textContent=cp.toFixed(2)+"x"; m.classList.add("crashed");
-      var sub=$("skySub"); sub.className="sky-sub red"; sub.textContent="উড়ে গেছে!";
+      var _fw=0;
+      st.fake.forEach(function(f){
+        if(f.status==="wait") f.status="lose";
+        else if(f.status==="win") _fw++;
+      });
+      var _tot=st.totalCount||260;
+      st.wonTotal=Math.max(85,Math.min(_tot-40,Math.round((_fw/(st.fake.length||1))*_tot)));
+      st.lostTotal=_tot-st.wonTotal;
+      var sub=$("skySub"); sub.className="sky-sub red"; sub.textContent="ফাইটা গেছে! ("+cp.toFixed(2)+"x)";
       sndCrash();
       var lost=[];
       [1,2].forEach(function(n){
@@ -3092,6 +3404,429 @@ ENGINES.crash={
       saveBalance(); busy=false;
     };
     renderHist(); genFake(); renderList(); startWaiting();
+  }
+};
+
+/* ---- mines ---- */
+var minesState=null;
+function minesComb(n,k){
+  if(k<0||k>n) return 0;
+  var r=1;
+  for(var i=1;i<=k;i++) r=r*(n-i+1)/i;
+  return r;
+}
+function minesMult(minesCount, gemsFound){
+  if(gemsFound<=0) return 1;
+  var total=minesComb(25, gemsFound);
+  var safe=minesComb(25-minesCount, gemsFound);
+  if(safe<=0) return 1;
+  return Math.max(1.01, Math.floor((0.97*(total/safe))*100)/100);
+}
+ENGINES.mines={
+  setup:function(g){
+    $("betRow").style.display="none"; $("stage").style.padding="10px 8px";
+    var st={alive:true,playing:false,bet:50,minesCount:3,bombs:[],revealed:[],gems:0,players:[],ended:false};
+    minesState=st;
+
+    function renderBoard(){
+      var grid=$("minesGrid"); if(!grid) return;
+      var html="";
+      for(var i=0;i<25;i++){
+        var rev=st.revealed.indexOf(i)>-1;
+        var isBomb=st.bombs.indexOf(i)>-1;
+        var cls="m-cell", ico="";
+        if(rev){
+          if(isBomb){ cls+=" bomb"; ico="💣"; }
+          else{ cls+=" gem"; ico="💎"; }
+        }else if(!st.playing && st.bombs.length){
+          if(isBomb){ cls+=" bomb dim"; ico="💣"; }
+          else{ cls+=" dim"; ico="💎"; }
+        }
+        html+='<button type="button" class="'+cls+'" data-mcell="'+i+'" '+(st.playing && !rev ? '' : 'disabled')+'>'+ico+'</button>';
+      }
+      grid.innerHTML=html;
+
+      var mult=minesMult(st.minesCount, st.gems);
+      var mp=$("minesMultPill"); if(mp) mp.textContent=mult.toFixed(2)+"x";
+      var mb=$("minesBal"); if(mb) mb.textContent=fmt(balance);
+      var ab=$("minesActionBtn");
+      if(ab){
+        if(st.playing){
+          var cashWin=Math.round(st.bet*mult);
+          ab.className="m-action cash";
+          ab.disabled=st.gems===0;
+          ab.textContent=st.gems>0 ? "💰 ক্যাশ আউট (+"+fmt(cashWin)+" কয়েন)" : "💎 একটি ঘর খোলো…";
+        }else{
+          ab.className="m-action";
+          ab.disabled=false;
+          ab.textContent="🎮 খেলা শুরু করো (🪙 "+fmt(st.bet)+")";
+        }
+      }
+      document.querySelectorAll("[data-mbet]").forEach(function(b){
+        b.classList.toggle("on", Number(b.getAttribute("data-mbet"))===st.bet);
+        b.disabled=st.playing;
+      });
+      document.querySelectorAll("[data-mcnt]").forEach(function(b){
+        b.classList.toggle("on", Number(b.getAttribute("data-mcnt"))===st.minesCount);
+        b.disabled=st.playing;
+      });
+      renderMinesPlayers();
+    }
+    function genMinesPlayers(){
+      st.totalCount=210+Math.floor(Math.random()*135); // প্রতি রাউন্ডে ২১০–৩৪৪ জন প্লেয়ার
+      st.wonTotal=0; st.lostTotal=0;
+      var names=pickEnPlayers(12,15);
+      st.ended=false;
+      st.players=names.map(function(nm){
+        var bet=[20,50,100,200,500][Math.floor(Math.random()*5)];
+        return {name:nm,bet:bet,mult:0,win:0,status:"wait"};
+      });
+    }
+    function settleMinesPlayers(){
+      st.ended=true;
+      var _mw=0;
+      st.players.forEach(function(p){
+        if(Math.random()<0.58){
+          var mult=Math.round((1.22+Math.random()*2.6)*100)/100;
+          p.status="win"; p.mult=mult; p.win=Math.round(p.bet*mult); _mw++;
+        }else{
+          p.status="lose"; p.mult=0; p.win=0;
+        }
+      });
+      var _tot=st.totalCount||250;
+      st.wonTotal=Math.max(80,Math.min(_tot-40,Math.round((_mw/(st.players.length||1))*_tot)));
+      st.lostTotal=_tot-st.wonTotal;
+    }
+    function renderMinesPlayers(){
+      var sumEl=$("minesSummary"), listEl=$("minesPlayersList");
+      if(!sumEl || !listEl) return;
+      var tot=st.totalCount||st.players.length;
+      if(st.ended){
+        sumEl.innerHTML='<span class="ls-tot">👥 মোট '+tot+' জন</span>'+
+          '<span><span class="ls-win">✅ '+st.wonTotal+' জন পাইছে</span> • <span class="ls-lose">❌ '+st.lostTotal+' জন পায় নাই</span></span>';
+      }else{
+        sumEl.innerHTML='<span class="ls-tot">👥 এই রাউন্ডে '+tot+' জন ধরছে</span>'+
+          '<span style="color:#cbd5e1">চলছে…</span>';
+      }
+      var head='<div class="lf-row head"><span>খেলোয়াড়</span><span>বাজি</span><span>অবস্থা</span><span style="text-align:right">জয়/হার</span></div>';
+      var rows=st.players.map(function(p){
+        var stTxt=p.status==="win"?(p.mult.toFixed(2)+'x'):(p.status==="lose"?'💣 বোমা':'খেলছে');
+        var rCls=p.status==="win"?'lf-win':(p.status==="lose"?'lf-lose':'lf-wait');
+        var rTxt=p.status==="win"?('+'+fmt(p.win)):(p.status==="lose"?('-'+fmt(p.bet)):'—');
+        return '<div class="lf-row"><span>'+p.name+'</span><span>🪙'+fmt(p.bet)+'</span><span>'+stTxt+'</span><span class="'+rCls+'">'+rTxt+'</span></div>';
+      }).join("");
+      listEl.innerHTML=head+rows;
+    }
+
+    $("stage").innerHTML='<div class="mines-wrap">'+
+      '<div class="mines-head"><b>💎 '+escapeHtml(getGameName(g))+'</b><span class="mult-pill" id="minesMultPill">1.00x</span><span style="color:var(--gold);font-weight:800">🪙 <span id="minesBal">'+fmt(balance)+'</span></span></div>'+
+      '<div class="mines-grid" id="minesGrid"></div>'+
+      '<div class="m-row"><span class="lbl">বাজি:</span>'+[10,50,100,500,1000].map(function(v){return '<button type="button" class="m-chip" data-mbet="'+v+'">'+v+'</button>';}).join("")+'</div>'+
+      '<div class="m-row"><span class="lbl">বোমা:</span>'+[1,3,5,10].map(function(v){return '<button type="button" class="m-chip" data-mcnt="'+v+'">💣 '+v+'</button>';}).join("")+'</div>'+
+      '<button type="button" class="m-action" id="minesActionBtn">🎮 খেলা শুরু করো</button>'+
+      '<div class="live-feed-box" id="minesLiveBox">'+
+        '<div class="live-summary" id="minesSummary" style="margin-top:0"></div>'+
+        '<div class="lf-rows" id="minesPlayersList"></div>'+
+      '</div>'+
+    '</div>';
+    $("controls").innerHTML="";
+    $("paytable").innerHTML="💎 প্রতিটি হীরা বের করলেই গুণ বাড়বে। বোমা পড়ার আগে যেকোনো সময় ক্যাশআউট করো!";
+    genMinesPlayers();
+    renderBoard();
+
+    $("stage").querySelectorAll("[data-mbet]").forEach(function(b){
+      b.onclick=function(){ if(st.playing) return; st.bet=Number(b.getAttribute("data-mbet")); sndClick(); renderBoard(); };
+    });
+    $("stage").querySelectorAll("[data-mcnt]").forEach(function(b){
+      b.onclick=function(){ if(st.playing) return; st.minesCount=Number(b.getAttribute("data-mcnt")); sndClick(); renderBoard(); };
+    });
+    $("minesActionBtn").onclick=function(){
+      if(!st.alive) return;
+      if(st.playing){
+        if(st.gems<=0) return;
+        var mult=minesMult(st.minesCount, st.gems);
+        var win=Math.round(st.bet*mult);
+        st.playing=false;
+        settleMinesPlayers();
+        balance+=win; saveBalance(); renderBalance();
+        sndWin();
+        logPrizeEvent("💎 "+getGameName(g), st.bet, st.gems+" হীরা • "+mult.toFixed(2)+"x", win);
+        setResult("🎉 ক্যাশ আউট! "+mult.toFixed(2)+"x = +"+fmt(win)+" কয়েন জিতেছ!","win");
+        renderBoard();
+      }else{
+        if(balance<st.bet){ toast("পর্যাপ্ত কয়েন নেই!"); return; }
+        balance-=st.bet; saveBalance(); renderBalance();
+        var pool=[]; for(var i=0;i<25;i++) pool.push(i);
+        st.bombs=[];
+        for(var k=0;k<st.minesCount;k++){
+          var idx=Math.floor(Math.random()*pool.length);
+          st.bombs.push(pool.splice(idx,1)[0]);
+        }
+        genMinesPlayers();
+        st.revealed=[]; st.gems=0; st.playing=true;
+        setResult("💎 হীরা খুঁজে বের করো! বোমা আছে "+st.minesCount+"টি।");
+        sndClick();
+        renderBoard();
+      }
+    };
+    $("minesGrid").addEventListener("click", function(e){
+      var cell=e.target.closest("[data-mcell]");
+      if(!cell || !st.playing) return;
+      var i=Number(cell.getAttribute("data-mcell"));
+      if(st.revealed.indexOf(i)>-1) return;
+      st.revealed.push(i);
+      if(st.bombs.indexOf(i)>-1){
+        st.playing=false;
+        settleMinesPlayers();
+        sndCrash();
+        logPrizeEvent("💎 "+getGameName(g), st.bet, "💣 বোমায় শেষ ("+st.gems+" হীরা)", 0);
+        setResult("💥 ওহ! বোমায় পড়ে গেছো। হারলে 🪙 "+fmt(st.bet)+"।","lose");
+      }else{
+        st.gems++;
+        beep(520+st.gems*45, .12, "triangle");
+        var mult=minesMult(st.minesCount, st.gems);
+        if(st.gems>=25-st.minesCount){
+          var win=Math.round(st.bet*mult);
+          st.playing=false;
+          settleMinesPlayers();
+          balance+=win; saveBalance(); renderBalance();
+          sndWin();
+          logPrizeEvent("💎 "+getGameName(g), st.bet, "সব হীরা জয়! "+mult.toFixed(2)+"x", win);
+          setResult("🏆 অসাধারণ! সব হীরা বের করেছ! +"+fmt(win)+" কয়েন!","win");
+        }else{
+          setResult("💎 দারুণ! বর্তমান গুণ "+mult.toFixed(2)+"x (সম্ভাব্য জয় 🪙 "+fmt(Math.round(st.bet*mult))+")");
+        }
+      }
+      renderBoard();
+    });
+  }
+};
+
+/* ---- color prediction ---- */
+var colorState=null;
+function colorClassFor(num){
+  if(num===0) return "rv";
+  if(num===5) return "gv";
+  return (num%2===1) ? "green" : "red";
+}
+function colorLabelFor(num){
+  if(num===0) return "লাল+বেগুনি";
+  if(num===5) return "সবুজ+বেগুনি";
+  return (num%2===1) ? "সবুজ" : "লাল";
+}
+ENGINES.color={
+  setup:function(g){
+    $("betRow").style.display="none"; $("stage").style.padding="10px 8px";
+    var st={alive:true,sec:30,round:1001+Math.floor(Math.random()*900),bet:50,bets:[],history:[3,8,5,2,7,0,4,9,1,6],players:[],lastResult:null,showResultUntil:0};
+    colorState=st;
+
+    function renderCT(){
+      var tm=$("ctTimer");
+      if(tm){
+        tm.textContent="00:"+(st.sec<10?"0":"")+st.sec;
+        tm.classList.toggle("lock", st.sec<=5);
+      }
+      var cb=$("ctBal"); if(cb) cb.textContent=fmt(balance);
+      var hr=$("ctHist");
+      if(hr){
+        hr.innerHTML=st.history.slice(-12).map(function(n){
+          return '<span class="ct-hball ct-ball '+colorClassFor(n)+'">'+n+'</span>';
+        }).join("");
+        hr.scrollLeft=hr.scrollWidth;
+      }
+      var mb=$("ctMyBets");
+      if(mb){
+        if(!st.bets.length){
+          mb.innerHTML='<span style="color:var(--muted)">এই রাউন্ডে এখনো কোনো বাজি ধরোনি।</span>';
+        }else{
+          mb.innerHTML=st.bets.map(function(b){
+            return '<div style="display:flex;justify-content:space-between;padding:2px 0"><span>'+escapeHtml(b.label)+'</span><b>🪙 '+fmt(b.amt)+'</b></div>';
+          }).join("");
+        }
+      }
+      var locked=st.sec<=5;
+      document.querySelectorAll("[data-ctpick]").forEach(function(btn){ btn.disabled=locked; });
+      document.querySelectorAll("[data-ctbet]").forEach(function(btn){
+        btn.classList.toggle("on", Number(btn.getAttribute("data-ctbet"))===st.bet);
+      });
+      renderCTPlayers();
+    }
+    function genCTPlayers(){
+      st.totalCount=220+Math.floor(Math.random()*150); // প্রতি রাউন্ডে ২২০–৩৬৯ জন প্লেয়ার
+      var names=pickEnPlayers(12,16);
+      var picks=[
+        {type:"green",val:"green",label:"সবুজ"},
+        {type:"red",val:"red",label:"লাল"},
+        {type:"violet",val:"violet",label:"বেগুনি"},
+        {type:"green",val:"green",label:"সবুজ"},
+        {type:"red",val:"red",label:"লাল"}
+      ];
+      st.players=names.map(function(nm){
+        var p=Math.random()<0.2 ? (function(){ var n=Math.floor(Math.random()*10); return {type:"num",val:n,label:"নম্বর "+n}; })() : picks[Math.floor(Math.random()*picks.length)];
+        var bet=[20,50,100,200,500][Math.floor(Math.random()*5)];
+        return {name:nm,type:p.type,val:p.val,label:p.label,bet:bet,win:0,status:"wait"};
+      });
+    }
+    function evalCTWin(type, val, amt, num){
+      if(type==="num" && val===num) return Math.round(amt*9);
+      if(type==="green"){
+        if(num===5) return Math.round(amt*1.5);
+        if(num%2===1) return Math.round(amt*2);
+      }
+      if(type==="red"){
+        if(num===0) return Math.round(amt*1.5);
+        if(num%2===0) return Math.round(amt*2);
+      }
+      if(type==="violet" && (num===0 || num===5)) return Math.round(amt*4.5);
+      return 0;
+    }
+    function renderCTPlayers(){
+      var sumEl=$("ctSummary"), listEl=$("ctPlayersList");
+      if(!sumEl || !listEl) return;
+      var srcList=st.players;
+      var won=0, lost=0;
+      var settled=false;
+      var totDisp=st.totalCount||srcList.length;
+      if(st.lastResult && Date.now()<st.showResultUntil){
+        srcList=st.lastResult.players;
+        settled=true;
+        var resTot=st.lastResult.totalCount||totDisp;
+        srcList.forEach(function(p){ if(p.status==="win") won++; else lost++; });
+        var wTot=Math.max(80,Math.min(resTot-40,Math.round((won/(srcList.length||1))*resTot)));
+        var lTot=resTot-wTot;
+        sumEl.innerHTML='<span class="ls-tot">রেজাল্ট '+st.lastResult.num+' ('+resTot+' জন)</span>'+
+          '<span><span class="ls-win">✅ '+wTot+' জন পাইছে</span> • <span class="ls-lose">❌ '+lTot+' জন পায় নাই</span></span>';
+      }else{
+        sumEl.innerHTML='<span class="ls-tot">👥 এই রাউন্ডে '+totDisp+' জন ধরছে</span>'+
+          '<span style="color:#cbd5e1">'+(st.sec<=5?'ড্র হচ্ছে…':'বাজি চলছে…')+'</span>';
+      }
+      var head='<div class="lf-row head"><span>খেলোয়াড়</span><span>পছন্দ</span><span>বাজি</span><span style="text-align:right">জয়/হার</span></div>';
+      var rows=srcList.map(function(p){
+        var rCls=settled?(p.status==="win"?'lf-win':'lf-lose'):'lf-wait';
+        var rTxt=settled?(p.status==="win"?('+'+fmt(p.win)):('-'+fmt(p.bet))):'অপেক্ষা';
+        return '<div class="lf-row"><span>'+p.name+'</span><span>'+p.label+'</span><span>🪙'+fmt(p.bet)+'</span><span class="'+rCls+'">'+rTxt+'</span></div>';
+      }).join("");
+      listEl.innerHTML=head+rows;
+    }
+
+    function placeColorBet(type,val,label){
+      if(!st.alive) return;
+      if(st.sec<=5){ toast("⏳ সময় শেষ! পরের রাউন্ডে বাজি ধরো।"); return; }
+      if(balance<st.bet){ toast("পর্যাপ্ত কয়েন নেই!"); return; }
+      balance-=st.bet; saveBalance(); renderBalance();
+      st.bets.push({type:type,val:val,label:label,amt:st.bet});
+      sndClick();
+      setResult("✅ বাজি ধরা হয়েছে: "+label+" (🪙 "+fmt(st.bet)+")");
+      renderCT();
+    }
+
+    function finishRound(){
+      if(!st.alive) return;
+      var num=Math.floor(Math.random()*10);
+      st.history.push(num);
+      var rv=$("ctReveal");
+      if(rv){
+        rv.innerHTML='<span class="ct-ball '+colorClassFor(num)+'">'+num+'</span><span>'+colorLabelFor(num)+'</span>';
+      }
+      var totalWin=0, totalBet=0;
+      st.bets.forEach(function(b){
+        totalBet+=b.amt;
+        var win=0;
+        if(b.type==="num" && b.val===num){ win=Math.round(b.amt*9); }
+        else if(b.type==="green"){
+          if(num===5) win=Math.round(b.amt*1.5);
+          else if(num%2===1) win=Math.round(b.amt*2);
+        }else if(b.type==="red"){
+          if(num===0) win=Math.round(b.amt*1.5);
+          else if(num%2===0) win=Math.round(b.amt*2);
+        }else if(b.type==="violet"){
+          if(num===0 || num===5) win=Math.round(b.amt*4.5);
+        }
+        totalWin+=win;
+      });
+      if(totalBet>0){
+        if(totalWin>0){
+          balance+=totalWin; saveBalance(); renderBalance(); sndWin();
+          logPrizeEvent("🎨 "+getGameName(g), totalBet, "রেজাল্ট "+num+" ("+colorLabelFor(num)+")", totalWin);
+          setResult("🎉 রাউন্ড #"+st.round+" রেজাল্ট: "+num+" ("+colorLabelFor(num)+")! জিতেছ +"+fmt(totalWin)+" কয়েন!","win");
+        }else{
+          sndCrash();
+          logPrizeEvent("🎨 "+getGameName(g), totalBet, "রেজাল্ট "+num+" ("+colorLabelFor(num)+")", 0);
+          setResult("😔 রাউন্ড #"+st.round+" রেজাল্ট: "+num+" ("+colorLabelFor(num)+")। পরের রাউন্ডে চেষ্টা করো।","lose");
+        }
+      }else{
+        setResult("🔔 রাউন্ড #"+st.round+" রেজাল্ট: "+num+" ("+colorLabelFor(num)+")");
+      }
+      var resPlayers=st.players.map(function(p){
+        var w=evalCTWin(p.type, p.val, p.bet, num);
+        return {name:p.name,label:p.label,bet:p.bet,win:w,status:w>0?"win":"lose"};
+      });
+      st.lastResult={num:num,players:resPlayers,totalCount:st.totalCount||260};
+      st.showResultUntil=Date.now()+4000;
+      genCTPlayers();
+      st.bets=[]; st.round++; st.sec=30;
+      var rn=$("ctRoundNo"); if(rn) rn.textContent="#"+st.round;
+      renderCT();
+    }
+
+    var numsHTML="";
+    for(var n=0;n<=9;n++){
+      var cls=n===0?"n0":(n===5?"n5":(n%2===1?"odd":"even"));
+      numsHTML+='<button type="button" class="ct-nbtn '+cls+'" data-ctpick="num:'+n+'">'+n+'</button>';
+    }
+
+    $("stage").innerHTML='<div class="ct-wrap">'+
+      '<div class="ct-top"><div><div style="font-size:11.5px;color:var(--muted)">রাউন্ড <b id="ctRoundNo">#'+st.round+'</b></div><div style="font-weight:900;color:var(--gold);margin-top:2px">🪙 <span id="ctBal">'+fmt(balance)+'</span></div></div><div class="ct-timer" id="ctTimer">00:30</div></div>'+
+      '<div class="ct-reveal" id="ctReveal"><span style="color:var(--muted);font-size:14px">বাজি ধরো — শেষ ৫ সেকেন্ডে রেজাল্ট!</span></div>'+
+      '<div class="ct-hist" id="ctHist"></div>'+
+      '<div class="m-row"><span class="lbl">বাজি:</span>'+[10,50,100,500,1000].map(function(v){return '<button type="button" class="m-chip" data-ctbet="'+v+'">'+v+'</button>';}).join("")+'</div>'+
+      '<div class="ct-colors">'+
+        '<button type="button" class="ct-cbtn g" data-ctpick="green">সবুজ<small>২× (৫-এ ১.৫×)</small></button>'+
+        '<button type="button" class="ct-cbtn v" data-ctpick="violet">বেগুনি<small>৪.৫×</small></button>'+
+        '<button type="button" class="ct-cbtn r" data-ctpick="red">লাল<small>২× (০-এ ১.৫×)</small></button>'+
+      '</div>'+
+      '<div class="ct-nums">'+numsHTML+'</div>'+
+      '<div class="ct-mybets" id="ctMyBets"></div>'+
+      '<div class="live-feed-box" id="ctLiveBox">'+
+        '<div class="live-summary" id="ctSummary" style="margin-top:0"></div>'+
+        '<div class="lf-rows" id="ctPlayersList"></div>'+
+      '</div>'+
+    '</div>';
+    $("controls").innerHTML="";
+    $("paytable").innerHTML="🎨 সবুজ (১,৩,৭,৯) ২× • লাল (২,৪,৬,৮) ২× • বেগুনি (০,৫) ৪.৫× • সঠিক নম্বর ৯×!";
+    genCTPlayers();
+    renderCT();
+
+    $("stage").querySelectorAll("[data-ctbet]").forEach(function(b){
+      b.onclick=function(){ st.bet=Number(b.getAttribute("data-ctbet")); sndClick(); renderCT(); };
+    });
+    $("stage").querySelectorAll("[data-ctpick]").forEach(function(b){
+      b.onclick=function(){
+        var raw=b.getAttribute("data-ctpick");
+        if(raw.indexOf("num:")===0){
+          var num=Number(raw.slice(4));
+          placeColorBet("num", num, "নম্বর "+num+" (৯×)");
+        }else if(raw==="green"){ placeColorBet("green","green","সবুজ (২×)"); }
+        else if(raw==="violet"){ placeColorBet("violet","violet","বেগুনি (৪.৫×)"); }
+        else if(raw==="red"){ placeColorBet("red","red","লাল (২×)"); }
+      };
+    });
+
+    every(function(){
+      if(!st.alive) return;
+      st.sec--;
+      if(st.sec<=5 && st.sec>0){
+        var rn=Math.floor(Math.random()*10);
+        var rv=$("ctReveal");
+        if(rv) rv.innerHTML='<span class="ct-ball '+colorClassFor(rn)+'">'+rn+'</span><span style="font-size:14px;color:var(--gold)">ড্র হচ্ছে…</span>';
+        beep(650,.06,"sine");
+      }
+      if(st.sec<=0){
+        finishRound();
+      }else{
+        renderCT();
+      }
+    },1000);
   }
 };
 
